@@ -1,0 +1,56 @@
+import { useCallback, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { CustomCursor } from './components/CustomCursor';
+import { Navbar } from './components/Navbar';
+import { PagePreloader } from './components/PagePreloader';
+import { ScrollProgress } from './components/ScrollProgress';
+import { AboutSection } from './sections/AboutSection';
+import { DomainsSection } from './sections/DomainsSection';
+import { EventsSection } from './sections/EventsSection';
+import { Footer } from './sections/Footer';
+import { HeroSection } from './sections/HeroSection';
+import { ImpactSection } from './sections/ImpactSection';
+import { JoinSection } from './sections/JoinSection';
+import { ProjectsSection } from './sections/ProjectsSection';
+import { TeamSection } from './sections/TeamSection';
+
+export function App() {
+  const [ready, setReady] = useState(false);
+
+  const handlePreloaderComplete = useCallback(() => {
+    setReady(true);
+  }, []);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#07080d] text-[#f4f6fb]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[110] focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+        >
+          Skip to main content
+        </a>
+
+        <PagePreloader onComplete={handlePreloaderComplete} />
+        <ScrollProgress />
+        <CustomCursor />
+        <Navbar />
+
+        <main id="main-content">
+          <HeroSection ready={ready} />
+          <AboutSection />
+          <DomainsSection />
+          <EventsSection />
+          <ProjectsSection />
+          <TeamSection />
+          <ImpactSection />
+          <JoinSection />
+        </main>
+
+        <Footer />
+      </div>
+    </MotionConfig>
+  );
+}
+
+export default App;
