@@ -73,16 +73,16 @@ export function DomainsSection() {
           <div className="max-w-2xl">
             <motion.span
               variants={fadeInUp}
-              className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.22em] text-blue-300"
+              className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.22em] text-emerald-300"
             >
-              <span className="h-px w-6 bg-blue-400/70" />
-              02 // ENGINEERING TRACKS
+              <span className="h-px w-6 bg-emerald-400/70" />
+              Explore
             </motion.span>
             <motion.h2
               variants={fadeInUp}
               className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]"
             >
-              SEVEN DOMAINS. ONE SHARED CRAFT.
+              Find your area.
             </motion.h2>
           </div>
 
@@ -90,7 +90,7 @@ export function DomainsSection() {
             variants={fadeInUp}
             className="max-w-md text-sm leading-relaxed text-slate-300 sm:text-base"
           >
-            Select any domain to inspect its technical stack, core engineering focus, and member project pathways.
+            Pick an area that interests you to see what you can learn and which tools you might use.
           </motion.p>
         </motion.div>
 
@@ -119,7 +119,7 @@ export function DomainsSection() {
                 }}
                 data-cursor="OPEN"
                 className={cn(
-                  'group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e17] p-6 text-left transition-all duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-blue-400',
+                  'forge-card group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border p-6 text-left transition-all duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-emerald-400',
                   palette.ring,
                   isSeventh && 'sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:gap-8'
                 )}
@@ -134,7 +134,7 @@ export function DomainsSection() {
 
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                 />
 
                 <div className={cn('relative z-10', isSeventh && 'lg:max-w-xl')}>
@@ -147,8 +147,8 @@ export function DomainsSection() {
                     >
                       <Icon className={cn('h-5 w-5', palette.icon)} />
                     </div>
-                    <span className="font-mono text-[11px] tracking-[0.2em] text-slate-400">
-                      {domain.code}
+                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                      Explore
                     </span>
                   </div>
 
@@ -206,7 +206,7 @@ export function DomainsSection() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.24, ease: FORGE_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/15 bg-[#0b0e18] p-6 shadow-2xl sm:p-8"
+              className="forge-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border p-6 shadow-2xl sm:p-8"
             >
               <button
                 type="button"
@@ -217,8 +217,8 @@ export function DomainsSection() {
                 <X className="h-4 w-4" />
               </button>
 
-              <span className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-300">
-                {selectedDomain.code} // DOMAIN BRIEF
+              <span className="font-mono text-xs uppercase tracking-[0.22em] text-emerald-300">
+                About this area
               </span>
               <h3
                 id="domain-modal-title"

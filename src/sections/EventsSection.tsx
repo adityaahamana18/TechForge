@@ -29,10 +29,10 @@ const filterTabs: FilterTab[] = [
 ];
 
 const bannerGradients: Record<ClubEvent['bannerTone'], string> = {
-  blue: 'from-blue-600/25 via-cyan-500/12 to-[#0b0e17]',
-  violet: 'from-violet-600/25 via-blue-500/12 to-[#0b0e17]',
-  cyan: 'from-cyan-500/25 via-blue-600/12 to-[#0b0e17]',
-  indigo: 'from-indigo-600/25 via-violet-500/12 to-[#0b0e17]',
+  blue: 'from-emerald-900/40 via-emerald-950/20 to-[#111411]',
+  violet: 'from-amber-900/35 via-amber-950/15 to-[#111411]',
+  cyan: 'from-emerald-800/35 via-emerald-950/20 to-[#111411]',
+  indigo: 'from-amber-900/25 via-emerald-950/20 to-[#111411]',
 };
 
 export function EventsSection() {
@@ -82,7 +82,8 @@ export function EventsSection() {
     };
   }, []);
 
-  const filteredEvents = events.filter((event) => {
+  const publishedEvents = events.filter((event) => !event.isPlaceholder);
+  const filteredEvents = publishedEvents.filter((event) => {
     if (activeFilter === 'All') return true;
     if (activeFilter === 'Upcoming') return event.status === 'upcoming';
     if (activeFilter === 'Past') return event.status === 'past';
@@ -111,26 +112,27 @@ export function EventsSection() {
           <div className="max-w-2xl">
             <motion.span
               variants={fadeInUp}
-              className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.22em] text-violet-300"
+              className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.22em] text-amber-300"
             >
-              <span className="h-px w-6 bg-violet-400/70" />
-              03 // EVENTS &amp; HACKATHONS
+              <span className="h-px w-6 bg-amber-400/70" />
+              Events
             </motion.span>
             <motion.h2
               variants={fadeInUp}
               className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]"
             >
-              WHERE BUILDERS CONVERGE.
+              Meet, learn and build together.
             </motion.h2>
             <motion.p
               variants={fadeInUp}
               className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base"
             >
-              Flagship build sprints, technical workshops, coding competitions, and peer community sessions. Dates and registration links are published here as each cycle opens.
+              Workshops, meetups and other club events will be listed here once dates are confirmed.
             </motion.p>
           </div>
 
-          <motion.div variants={fadeInUp} className="hidden items-center gap-2.5 lg:flex">
+          {publishedEvents.length > 0 && (
+            <motion.div variants={fadeInUp} className="hidden items-center gap-2.5 lg:flex">
             <button
               type="button"
               onClick={() => scrollRail('left')}
@@ -147,11 +149,13 @@ export function EventsSection() {
             >
               <ArrowRight className="h-4 w-4" />
             </button>
-          </motion.div>
+            </motion.div>
+          )}
         </motion.div>
 
-        <div className="mt-8 flex flex-wrap gap-2">
-          {filterTabs.map((tab) => {
+        {publishedEvents.length > 0 && (
+          <div className="mt-8 flex flex-wrap gap-2">
+            {filterTabs.map((tab) => {
             const active = activeFilter === tab;
             return (
               <button
@@ -175,16 +179,19 @@ export function EventsSection() {
                 <span className="relative z-10">{tab}</span>
               </button>
             );
-          })}
-        </div>
+            })}
+          </div>
+        )}
 
         <div
           ref={railRef}
           className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4"
         >
           {!loadError && filteredEvents.length === 0 && (
-            <p role="status" className="text-sm text-slate-400">
-              No published events match this filter yet.
+            <p role="status" className="forge-card rounded-xl border px-5 py-4 text-sm text-slate-300">
+              {publishedEvents.length === 0
+                ? 'No confirmed events yet. Check back when the next date is announced.'
+                : 'No events match this filter.'}
             </p>
           )}
           <AnimatePresence mode="popLayout">
@@ -196,7 +203,7 @@ export function EventsSection() {
                 initial="hidden"
                 animate="visible"
                 exit={{ opacity: 0, scale: 0.96 }}
-                className="group relative flex w-[84vw] max-w-[380px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e17] transition-all duration-300 hover:border-blue-400/40 sm:w-[370px]"
+                className="forge-card group relative flex w-[84vw] max-w-[380px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border transition-all duration-300 sm:w-[370px]"
               >
                 <div
                   className={cn(
@@ -242,7 +249,7 @@ export function EventsSection() {
                   </svg>
 
                   <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-white/15 bg-[#07080d]/85 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-widest text-cyan-200">
+                    <span className="rounded-full border border-white/15 bg-[#090b09]/85 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-widest text-cyan-200">
                       {event.category}
                     </span>
                     <span
@@ -258,7 +265,7 @@ export function EventsSection() {
                   </div>
 
                   {event.isPlaceholder && (
-                    <div className="relative z-10 mt-12 inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-[#07080d]/75 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-300">
+                    <div className="relative z-10 mt-12 inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-[#090b09]/75 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-300">
                       <Clock className="h-3 w-3 text-cyan-300" />
                       <span>Schedule Pending</span>
                     </div>
@@ -321,7 +328,7 @@ export function EventsSection() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.24, ease: FORGE_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-white/15 bg-[#0b0e18] p-6 shadow-2xl sm:p-8"
+              className="forge-card relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border p-6 shadow-2xl sm:p-8"
             >
               <button
                 type="button"
@@ -332,7 +339,7 @@ export function EventsSection() {
                 <X className="h-4 w-4" />
               </button>
 
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-300">
                 {selectedEvent.category} • {selectedEvent.status}
               </span>
               <h3

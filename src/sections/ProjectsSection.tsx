@@ -52,6 +52,8 @@ export function ProjectsSection() {
     };
   }, []);
 
+  const publishedProjects = projects.filter((project) => !project.isTemplate);
+
   return (
     <section
       id="projects"
@@ -73,16 +75,16 @@ export function ProjectsSection() {
           <div className="max-w-3xl">
             <motion.span
               variants={fadeInUp}
-              className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.22em] text-cyan-300"
+              className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.22em] text-emerald-300"
             >
-              <span className="h-px w-6 bg-cyan-400/70" />
-              04 // PROJECT SHOWCASE
+              <span className="h-px w-6 bg-emerald-400/70" />
+              Projects
             </motion.span>
             <motion.h2
               variants={fadeInUp}
               className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]"
             >
-              IDEAS ARE CHEAP. EXECUTION IS EVERYTHING.
+              Projects made by students.
             </motion.h2>
           </div>
 
@@ -90,7 +92,7 @@ export function ProjectsSection() {
             variants={fadeInUp}
             className="max-w-md text-sm leading-relaxed text-slate-300 sm:text-base"
           >
-            Reference engineering showcases built to highlight product craft, full-stack systems, and upcoming MITS Gwalior student releases.
+            Student projects will appear here once they are ready to share.
           </motion.p>
         </motion.div>
 
@@ -107,14 +109,14 @@ export function ProjectsSection() {
           viewport={viewportConfig}
           className="mt-12 grid grid-cols-1 gap-6 lg:mt-14 lg:grid-cols-12"
         >
-          {projects.map((project, index) => {
+          {publishedProjects.map((project, index) => {
             const isHeroSpan = index === 0 || index === 3;
             return (
               <motion.article
                 key={project.id}
                 variants={cardReveal}
                 className={cn(
-                  'group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0b0e17] transition-all duration-300 hover:border-blue-400/40',
+                  'forge-card group relative flex flex-col overflow-hidden rounded-3xl border transition-all duration-300',
                   isHeroSpan ? 'lg:col-span-7' : 'lg:col-span-5'
                 )}
               >
@@ -123,7 +125,7 @@ export function ProjectsSection() {
                   onClick={() => setSelectedProject(project)}
                   data-cursor="VIEW"
                   aria-label={`Inspect ${project.title}`}
-                  className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden border-b border-white/[0.08] bg-[#07080d] text-left focus-visible:outline-2 focus-visible:outline-blue-400"
+                  className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden border-b border-white/[0.08] bg-[#090b09] text-left focus-visible:outline-2 focus-visible:outline-emerald-400"
                 >
                   <img
                     src={project.coverImage}
@@ -136,11 +138,11 @@ export function ProjectsSection() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#0b0e17] via-transparent to-black/20"
+                    className="absolute inset-0 bg-gradient-to-t from-[#111411] via-transparent to-black/20"
                   />
 
                   <div className="absolute top-4 right-4 left-4 flex items-center justify-between gap-2">
-                    <span className="rounded-full border border-white/15 bg-[#07080d]/85 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-widest text-cyan-200">
+                    <span className="rounded-full border border-white/15 bg-[#090b09]/85 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-widest text-emerald-200">
                       {project.code} • {project.domain}
                     </span>
                   </div>
@@ -220,7 +222,7 @@ export function ProjectsSection() {
                             className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1.5 text-xs font-medium text-blue-200 transition-colors hover:border-blue-400/60 hover:bg-blue-500/20 hover:text-white"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
-                            <span>Blueprint</span>
+                            <span>Project details</span>
                           </button>
                         )}
                       </div>
@@ -230,7 +232,7 @@ export function ProjectsSection() {
                         onClick={() => setSelectedProject(project)}
                         className="inline-flex cursor-pointer items-center gap-1 font-mono text-xs text-slate-300 transition-colors hover:text-cyan-300"
                       >
-                        <span>Specs</span>
+                        <span>Details</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </button>
                     </div>
@@ -240,9 +242,9 @@ export function ProjectsSection() {
             );
           })}
         </motion.div>
-        {!loadError && projects.length === 0 && (
-          <p role="status" className="mt-8 text-sm text-slate-400">
-            No published projects yet.
+        {!loadError && publishedProjects.length === 0 && (
+          <p role="status" className="forge-card mt-8 rounded-xl border px-5 py-4 text-sm text-slate-300">
+            No student projects have been published yet. Check back soon.
           </p>
         )}
       </div>
@@ -265,7 +267,7 @@ export function ProjectsSection() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.24, ease: FORGE_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/15 bg-[#0b0e18] shadow-2xl"
+              className="forge-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border shadow-2xl"
             >
               <button
                 type="button"
@@ -287,8 +289,8 @@ export function ProjectsSection() {
               </div>
 
               <div className="p-6 sm:p-8">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">
-                  {selectedProject.code} // {selectedProject.domain}
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-300">
+                  {selectedProject.code} · {selectedProject.domain}
                 </span>
                 <h3
                   id="project-modal-title"

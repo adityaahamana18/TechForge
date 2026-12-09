@@ -23,10 +23,11 @@ export function TeamSection() {
   const [loadError, setLoadError] = useState('');
   const [activeCategory, setActiveCategory] = useState<TeamFilter>('All');
 
+  const publishedMembers = team.filter((member) => !member.isPlaceholder);
   const members =
     activeCategory === 'All'
-      ? team
-      : team.filter((member) => member.category === activeCategory);
+      ? publishedMembers
+      : publishedMembers.filter((member) => member.category === activeCategory);
 
   useEffect(() => {
     if (!supabase) return;
@@ -87,16 +88,16 @@ export function TeamSection() {
           <div className="max-w-3xl">
             <motion.span
               variants={fadeInUp}
-              className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.22em] text-blue-300"
+              className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.22em] text-emerald-300"
             >
-              <span className="h-px w-6 bg-blue-400/70" />
-              05 // DIRECTORY
+              <span className="h-px w-6 bg-emerald-400/70" />
+              The team
             </motion.span>
             <motion.h2
               variants={fadeInUp}
               className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]"
             >
-              THE MINDS BEHIND THE MACHINES.
+              Meet the people behind TechForge.
             </motion.h2>
           </div>
 
@@ -104,7 +105,7 @@ export function TeamSection() {
             variants={fadeInUp}
             className="max-w-md text-sm leading-relaxed text-slate-300 sm:text-base"
           >
-            Faculty mentorship and student engineering leadership. Directory slots update automatically as cohort leads are onboarded.
+            We’ll introduce our coordinators and team members here when their profiles are ready.
           </motion.p>
         </motion.div>
 
@@ -114,8 +115,9 @@ export function TeamSection() {
           </p>
         )}
 
-        <div className="mt-8 flex flex-wrap gap-2">
-          {teamCategories.map((category) => {
+        {publishedMembers.length > 0 && (
+          <div className="mt-8 flex flex-wrap gap-2">
+            {teamCategories.map((category) => {
             const active = activeCategory === category;
             return (
               <button
@@ -133,14 +135,15 @@ export function TeamSection() {
                   <motion.span
                     layoutId="team-filter-pill"
                     transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                    className="absolute inset-0 rounded-full border border-violet-400/45 bg-violet-500/20"
+                    className="absolute inset-0 rounded-full border border-emerald-400/45 bg-emerald-500/20"
                   />
                 )}
                 <span className="relative z-10">{category}</span>
               </button>
             );
-          })}
-        </div>
+            })}
+          </div>
+        )}
 
         <motion.div
           layout
@@ -148,10 +151,6 @@ export function TeamSection() {
         >
           <AnimatePresence mode="popLayout">
             {members.map((member) => {
-              const isLeadership =
-                member.category === 'Faculty Coordinator' ||
-                member.category === 'Club Leadership';
-
               return (
                 <motion.article
                   key={member.id}
@@ -160,14 +159,9 @@ export function TeamSection() {
                   initial="hidden"
                   animate="visible"
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className={cn(
-                    'group relative flex flex-col overflow-hidden rounded-2xl border bg-[#0b0e17] transition-all duration-300 hover:-translate-y-1',
-                    isLeadership
-                      ? 'border-blue-400/25 hover:border-cyan-400/45'
-                      : 'border-white/10 hover:border-blue-400/40'
-                  )}
+                  className="forge-card group relative flex flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/[0.08] bg-gradient-to-br from-[#121629] via-[#0b0e18] to-[#07080d]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/[0.08] bg-gradient-to-br from-[#1a211a] via-[#111411] to-[#090b09]">
                     {member.imageUrl ? (
                       <img
                         src={member.imageUrl}
@@ -190,7 +184,7 @@ export function TeamSection() {
                       </div>
                     )}
 
-                    <span className="absolute top-3 left-3 rounded-full border border-white/12 bg-[#07080d]/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-cyan-200">
+                    <span className="absolute top-3 left-3 rounded-full border border-white/12 bg-[#090b09]/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-cyan-200">
                       {member.category}
                     </span>
                   </div>
@@ -263,8 +257,10 @@ export function TeamSection() {
           </AnimatePresence>
         </motion.div>
         {!loadError && members.length === 0 && (
-          <p role="status" className="mt-8 text-sm text-slate-400">
-            No published team members match this filter yet.
+          <p role="status" className="forge-card mt-8 rounded-xl border px-5 py-4 text-sm text-slate-300">
+            {publishedMembers.length === 0
+              ? 'Team profiles will be added here when they are ready.'
+              : 'No team members in this category yet.'}
           </p>
         )}
       </div>

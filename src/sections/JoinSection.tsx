@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  Clock,
   Github,
   Instagram,
   Linkedin,
@@ -101,7 +100,7 @@ export function JoinSection() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportConfig}
-          className="relative overflow-hidden rounded-[2rem] border border-white/12 bg-gradient-to-b from-[#101425] via-[#0a0d17] to-[#07080d] p-7 shadow-[0_30px_90px_rgba(0,0,0,0.6)] sm:p-12 lg:p-16"
+          className="forge-card relative overflow-hidden rounded-[2rem] border p-7 shadow-[0_30px_90px_rgba(0,0,0,0.6)] sm:p-12 lg:p-16"
         >
           <div
             aria-hidden="true"
@@ -112,18 +111,18 @@ export function JoinSection() {
             <div className="lg:col-span-7">
               <motion.span
                 variants={fadeInUp}
-                className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-200"
+                className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-200"
               >
-                07 // OPEN RECRUITMENT &amp; COMMUNITY
+                JOIN TECHFORGE
               </motion.span>
 
               <motion.h2
                 variants={fadeInUp}
                 className="mt-5 font-display text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.06]"
               >
-                YOUR NEXT BIG IDEA STARTS{' '}
-                <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">
-                  HERE.
+                LET’S BUILD{' '}
+                <span className="bg-gradient-to-r from-emerald-300 via-emerald-400 to-amber-300 bg-clip-text text-transparent">
+                  TOGETHER.
                 </span>
               </motion.h2>
 
@@ -131,12 +130,12 @@ export function JoinSection() {
                 variants={fadeInUp}
                 className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
               >
-                Stop waiting for the perfect opportunity. Find your people, build something meaningful, and become part of the next generation of creators.
+                New to technology or already working on something? Join MITS students who are learning, sharing ideas, and building projects together.
               </motion.p>
 
               <motion.div variants={fadeInUp} className="mt-8 flex flex-wrap items-center gap-4">
                 <MagneticButton onClick={() => setModalOpen(true)} variant="primary">
-                  <span>JOIN THE COMMUNITY</span>
+                  <span>APPLY TO JOIN</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </MagneticButton>
               </motion.div>
@@ -144,11 +143,11 @@ export function JoinSection() {
 
             <motion.div variants={fadeInUp} className="space-y-3 lg:col-span-5">
               <div className="mb-2 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
-                <span>Community Channels</span>
-                <span className="text-cyan-300">MITS Gwalior</span>
+                <span>How to join</span>
+                <span className="text-emerald-300">MITS Gwalior</span>
               </div>
 
-              {communityLinks.map((channel) => {
+              {communityLinks.filter((channel) => channel.url !== null).map((channel) => {
                 const Icon = channelIcons[channel.id];
                 const isModalLink = channel.url === '#join-modal';
 
@@ -158,22 +157,22 @@ export function JoinSection() {
                       key={channel.id}
                       type="button"
                       onClick={() => setModalOpen(true)}
-                      className="group flex w-full cursor-pointer items-center justify-between gap-4 rounded-2xl border border-blue-400/30 bg-blue-500/[0.08] px-4 py-3.5 text-left transition-all duration-200 hover:border-blue-400/55 hover:bg-blue-500/[0.14]"
+                      className="forge-card group flex w-full cursor-pointer items-center justify-between gap-4 rounded-2xl border px-4 py-3.5 text-left transition-all duration-200"
                     >
                       <div className="flex items-center gap-3.5">
-                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-400/30 bg-[#0b0e18] text-cyan-300">
+                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-400/30 bg-[#111411] text-emerald-300">
                           <Icon className="h-4 w-4" />
                         </span>
                         <div>
                           <p className="font-display text-sm font-semibold text-white">
                             {channel.label}
                           </p>
-                          <p className="font-mono text-[11px] text-cyan-200">
+                          <p className="font-mono text-[11px] text-emerald-200">
                             {channel.handle}
                           </p>
                         </div>
                       </div>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-cyan-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-emerald-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </button>
                   );
                 }
@@ -185,10 +184,10 @@ export function JoinSection() {
                       href={channel.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition-all duration-200 hover:border-blue-400/45 hover:bg-blue-500/[0.08]"
+                      className="forge-card group flex items-center justify-between gap-4 rounded-2xl border px-4 py-3.5 transition-all duration-200"
                     >
                       <div className="flex items-center gap-3.5">
-                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#0b0e18] text-cyan-300 transition-colors group-hover:border-cyan-400/40">
+                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#111411] text-emerald-300 transition-colors group-hover:border-emerald-400/40">
                           <Icon className="h-4 w-4" />
                         </span>
                         <div>
@@ -205,30 +204,7 @@ export function JoinSection() {
                   );
                 }
 
-                return (
-                  <div
-                    key={channel.id}
-                    className="flex items-center justify-between gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.02] px-4 py-3.5 opacity-85"
-                  >
-                    <div className="flex items-center gap-3.5">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#0b0e18] text-slate-400">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <p className="font-display text-sm font-semibold text-slate-200">
-                          {channel.label}
-                        </p>
-                        <p className="font-mono text-[11px] text-slate-400">
-                          {channel.handle}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                      <Clock className="h-3 w-3" />
-                      <span>Soon</span>
-                    </span>
-                  </div>
-                );
+                return null;
               })}
             </motion.div>
           </div>
@@ -253,7 +229,7 @@ export function JoinSection() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.24, ease: FORGE_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-white/15 bg-[#0b0e18] p-6 shadow-2xl sm:p-8"
+              className="forge-card relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border p-6 shadow-2xl sm:p-8"
             >
               <button
                 type="button"
@@ -266,8 +242,8 @@ export function JoinSection() {
 
               {!submitted ? (
                 <>
-                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-300">
-                    TECHFORGE // MEMBERSHIP INTAKE
+                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-300">
+                    Membership application
                   </span>
                   <h3
                     id="join-modal-title"
@@ -276,7 +252,7 @@ export function JoinSection() {
                     Apply to Join TechForge
                   </h3>
                   <p className="mt-2 text-sm text-slate-300">
-                    Express your interest for the upcoming MITS Gwalior onboarding cycle.
+                    Tell us a little about yourself and which area interests you.
                   </p>
 
                   {submitError && (

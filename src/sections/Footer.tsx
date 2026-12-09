@@ -11,8 +11,8 @@ const footerSocialIcons = {
 
 export function Footer() {
   const socials = communityLinks.filter(
-    (item): item is typeof item & { id: keyof typeof footerSocialIcons } =>
-      item.id !== 'registration'
+    (item): item is typeof item & { id: keyof typeof footerSocialIcons; url: string } =>
+      item.id !== 'registration' && item.url !== null
   );
 
   const footerNav = [...navItems, { label: 'Join Us', href: '#join', id: 'join' }];
@@ -26,9 +26,9 @@ export function Footer() {
               <ForgeLogo size="lg" />
             </a>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-400">
-              A student-led technical and developer community at{' '}
+              A student club at{' '}
               <span className="text-slate-200">{clubConfig.institution}</span>{' '}
-              dedicated to turning curiosity into real-world engineering.
+              where students learn, share ideas, and build together.
             </p>
             <p className="mt-5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
               {clubConfig.tagline}
@@ -62,51 +62,38 @@ export function Footer() {
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
                 <span>{clubConfig.location}</span>
               </p>
-              <p className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-violet-400" />
-                {clubConfig.email ? (
+              {clubConfig.email && (
+                <p className="flex items-center gap-2.5">
+                  <Mail className="h-4 w-4 shrink-0 text-violet-400" />
                   <a
                     href={`mailto:${clubConfig.email}`}
                     className="transition-colors hover:text-white"
                   >
                     {clubConfig.email}
                   </a>
-                ) : (
-                  <span>Official club email pending setup</span>
-                )}
-              </p>
+                </p>
+              )}
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-2.5">
+            {socials.length > 0 && (
+              <div className="mt-5 flex flex-wrap gap-2.5">
               {socials.map((social) => {
                 const Icon = footerSocialIcons[social.id];
-                if (social.url) {
-                  return (
-                    <a
-                      key={social.id}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.label}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-300 transition-all hover:border-blue-400/50 hover:bg-blue-500/10 hover:text-white"
-                    >
-                      <Icon className="h-4 w-4" />
-                    </a>
-                  );
-                }
-
                 return (
-                  <span
+                  <a
                     key={social.id}
-                    title={`${social.label} — link pending configuration`}
-                    aria-label={`${social.label} pending`}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.02] text-slate-500"
-                  >
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-300 transition-all hover:border-emerald-400/50 hover:bg-emerald-500/10 hover:text-white"
+                    >
                     <Icon className="h-4 w-4" />
-                  </span>
+                  </a>
                 );
               })}
-            </div>
+              </div>
+            )}
           </div>
         </div>
 
@@ -115,7 +102,7 @@ export function Footer() {
             &copy; {clubConfig.copyrightYear} {clubConfig.name} — {clubConfig.institution}. All rights reserved.
           </p>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400">
-            MITS GWALIOR • TECH COMMUNITY
+            {clubConfig.eyebrow}
           </p>
         </div>
       </div>

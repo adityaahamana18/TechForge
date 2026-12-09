@@ -126,8 +126,8 @@ export const clubConfig = {
   name: 'TECHFORGE',
   institution: 'Madhav Institute of Technology & Science (MITS), Gwalior',
   institutionShort: 'MITS Gwalior',
-  eyebrow: 'MITS GWALIOR • TECH COMMUNITY',
-  tagline: 'ENGINEERED TO CREATE. BUILT TO INSPIRE.',
+  eyebrow: 'MITS GWALIOR • STUDENT TECH CLUB',
+  tagline: 'LEARN TOGETHER. BUILD SOMETHING REAL.',
   email: null as string | null,
   location: 'MITS Campus, Gola Ka Mandir, Gwalior, MP',
   copyrightYear: new Date().getFullYear(),
@@ -143,17 +143,17 @@ export const navItems: NavItem[] = [
 ];
 
 export const heroData = {
-  eyebrow: 'MITS GWALIOR • TECH COMMUNITY',
+  eyebrow: 'MITS GWALIOR • STUDENT TECH CLUB',
   headlineLines: [
-    "WE DON'T JUST",
-    'BUILD TECHNOLOGY.',
-    'WE FORGE THE FUTURE.',
+    'LEARN TO BUILD.',
+    'BUILD WITH OTHERS.',
+    'MAKE SOMETHING REAL.',
   ],
-  highlightedWord: 'FORGE',
+  highlightedWord: 'REAL.',
   supportingText:
-    'A community of builders, developers, innovators and problem solvers turning ambitious ideas into real-world technology.',
+    'TechForge is a student-led club at MITS Gwalior. Learn new skills, work with other students, and bring your ideas to life.',
   primaryCta: {
-    label: 'EXPLORE TECHFORGE',
+    label: 'ABOUT THE CLUB',
     href: '#about',
   },
   secondaryCta: {
@@ -163,40 +163,37 @@ export const heroData = {
 };
 
 export const aboutData = {
-  eyebrow: '01 // ECOSYSTEM & ETHOS',
-  heading: 'BUILT BY CURIOSITY. POWERED BY INNOVATION.',
+  eyebrow: 'ABOUT TECHFORGE',
+  heading: 'A place to learn by building.',
   storyLead:
-    'TechForge is the student-led engineering and developer collective at Madhav Institute of Technology & Science, Gwalior — built for peers who prefer shipping real systems over passive theory.',
+    'TechForge is a student-led technology club at Madhav Institute of Technology & Science in Gwalior.',
   storyBody:
-    'Inside TechForge, students across disciplines collaborate in focused engineering pods: architecting web platforms, training applied machine learning models, hardening cloud pipelines, and solving algorithmic challenges together. Every initiative centers on peer mentorship, open-source rigor, and hands-on execution.',
+    'You do not need to be an expert to join. Pick an area that interests you, learn alongside other students, and take part in building projects together.',
   mission: {
-    title: 'Our Mission',
+    title: 'What we do',
     description:
-      'Cultivate a rigorous, builder-first engineering culture on campus where curiosity translates directly into production-grade software, open collaboration, and technical leadership.',
+      'Help students learn technology by sharing what they know and working together on practical projects.',
   },
   vision: {
-    title: 'Our Vision',
+    title: 'Who can join',
     description:
-      'Establish MITS Gwalior as a recognized launchpad for high-caliber developers, systems thinkers, and technical founders shaping modern software ecosystems.',
+      'Anyone at MITS who is curious about technology and willing to learn with others.',
   },
   pillars: [
     {
-      code: 'P-01',
-      title: 'Learning Through Building',
+      title: 'Learn by doing',
       detail:
-        'Concepts stick when deployed. Members transition quickly from foundational syntax to shipping full-stack applications, ML pipelines, and real campus tools.',
+        'Try new tools, make small things, and learn from the process as you go.',
     },
     {
-      code: 'P-02',
-      title: 'Cross-Domain Collaboration',
+      title: 'Work together',
       detail:
-        'Designers, systems engineers, AI researchers, and security enthusiasts work side by side in multidisciplinary squads mirroring real product teams.',
+        'Bring different interests and skills to the same project, and help each other make progress.',
     },
     {
-      code: 'P-03',
-      title: 'Peer Mentorship & Open Source',
+      title: 'Share what you learn',
       detail:
-        'Senior builders review code, lead architecture walkthroughs, and guide incoming batches through version control, clean abstractions, and public shipping.',
+        'Ask questions, give feedback, and make it easier for the next student to get started.',
     },
   ],
 };
@@ -206,127 +203,120 @@ export const domainsData: DomainItem[] = [
     id: 'web',
     code: 'DOM-01',
     name: 'Web Development',
-    shortDesc:
-      'Architecting resilient full-stack applications, modern interfaces, and scalable API platforms.',
+    shortDesc: 'Build websites and web apps, from the first screen to the database.',
     overview:
-      'Focused on production frontend architecture, server-side engineering, API design, database modeling, and web performance optimization.',
+      'Learn how the interface, server, and database fit together. Make sites and apps that are useful and work well on different devices.',
     accent: 'blue',
     focusAreas: [
-      'Component Architecture & Design Systems',
-      'REST & GraphQL API Engineering',
-      'Database Schema Design & Auth Flows',
-      'Core Web Vitals & Edge Deployment',
+      'Building pages and reusable components',
+      'Connecting an app to an API',
+      'Working with databases and sign-in',
+      'Making sites fast and accessible',
     ],
     stack: ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
-    deliverables: 'Campus web portals, developer tooling, and full-stack club platforms.',
+    deliverables: 'Websites, small apps, and tools for the campus community.',
   },
   {
     id: 'aiml',
     code: 'DOM-02',
     name: 'Artificial Intelligence & Machine Learning',
-    shortDesc:
-      'Designing applied neural systems, computer vision pipelines, and intelligent LLM workflows.',
+    shortDesc: 'Explore machine learning and try practical AI projects.',
     overview:
-      'Bridging mathematical foundations with real-world model training, evaluation, retrieval-augmented generation, and inference deployment.',
+      'Start with Python and the basics of machine learning, then explore areas like data analysis, computer vision, or language models.',
     accent: 'violet',
     focusAreas: [
-      'Deep Learning & Representation Models',
-      'LLM Agents & Retrieval Pipelines (RAG)',
-      'Computer Vision & Signal Processing',
-      'Model Evaluation & Inference Serving',
+      'Python and machine learning basics',
+      'Working with data',
+      'Computer vision and language tools',
+      'Testing how well a model works',
     ],
     stack: ['Python', 'PyTorch', 'Transformers', 'Scikit-Learn', 'FastAPI', 'Vector DBs'],
-    deliverables: 'Applied AI prototypes, research study circles, and intelligent campus assistants.',
+    deliverables: 'Small experiments and projects that explore AI and machine learning.',
   },
   {
     id: 'app',
     code: 'DOM-03',
     name: 'App Development',
-    shortDesc:
-      'Crafting fluid cross-platform and native mobile experiences engineered for daily utility.',
+    shortDesc: 'Create mobile apps for Android and iOS, from sketch to prototype.',
     overview:
-      'From offline-first local persistence and native device sensors to crisp 60fps mobile gesture interactions and store-ready builds.',
+      'Learn how mobile apps are designed and built, and try tools for making apps that work across different devices.',
     accent: 'cyan',
     focusAreas: [
-      'Cross-Platform & Native UI Architecture',
-      'State Synchronization & Offline Storage',
-      'Real-Time Notifications & Telemetry',
-      'Mobile Performance Profiling',
+      'Planning screens and navigation',
+      'Saving data on a device',
+      'Working with notifications and APIs',
+      'Testing on different screen sizes',
     ],
     stack: ['React Native', 'Flutter', 'Kotlin', 'Swift', 'Firebase', 'Expo'],
-    deliverables: 'Student utility apps, event companion tools, and mobile-first products.',
+    deliverables: 'Mobile app prototypes and tools for students.',
   },
   {
     id: 'cp',
     code: 'DOM-04',
     name: 'Competitive Programming & DSA',
-    shortDesc:
-      'Sharpening algorithmic reasoning, complexity analysis, and high-pressure problem solving.',
+    shortDesc: 'Practice algorithms and solve coding problems together.',
     overview:
-      'Structured problem-solving tracks covering graph theory, dynamic programming, greedy paradigms, and contest strategy.',
+      'Work through programming problems, learn common data structures, and get ready for coding contests at your own pace.',
     accent: 'blue',
     focusAreas: [
-      'Data Structures & Complexity Optimization',
-      'Dynamic Programming & Graph Algorithms',
-      'Timed Contest Simulation & Upsolving',
-      'Technical Interview Problem Patterns',
+      'Data structures and algorithms',
+      'Breaking a problem into steps',
+      'Practising timed challenges',
+      'Reviewing different solutions',
     ],
     stack: ['C++', 'Python', 'Java', 'STL', 'Algorithms', 'Mathematics'],
-    deliverables: 'Weekly upsolving cohorts, campus coding ladders, and ICPC preparation.',
+    deliverables: 'Practice sessions and friendly programming challenges.',
   },
   {
     id: 'security',
     code: 'DOM-05',
     name: 'Cybersecurity',
-    shortDesc:
-      'Exploring defensive systems, application hardening, network analysis, and ethical CTF challenges.',
+    shortDesc: 'Learn the basics of keeping websites and apps secure.',
     overview:
-      'Hands-on security engineering covering threat modeling, web application vulnerabilities, cryptography primitives, and secure-by-default code.',
+      'Explore common security issues and practice responsible testing in safe, controlled environments.',
     accent: 'cyan',
     focusAreas: [
-      'Web & API Vulnerability Assessment',
-      'Network Forensics & Traffic Analysis',
-      'Applied Cryptography & Auth Hardening',
-      'Capture The Flag (CTF) Engineering',
+      'Common website security issues',
+      'Understanding network traffic',
+      'Safer sign-in and data handling',
+      'Beginner-friendly security challenges',
     ],
     stack: ['Linux', 'Burp Suite', 'Wireshark', 'Python', 'OWASP', 'Docker'],
-    deliverables: 'Security audits for student projects, CTF workshops, and hardening guides.',
+    deliverables: 'Learning exercises and security checklists for student projects.',
   },
   {
     id: 'cloud',
     code: 'DOM-06',
     name: 'Cloud & DevOps',
-    shortDesc:
-      'Automating container orchestration, CI/CD delivery pipelines, and observable cloud infrastructure.',
+    shortDesc: 'Learn how apps are hosted, updated, and kept running.',
     overview:
-      'Making deployments deterministic, reproducible, and observable through modern infrastructure-as-code and Linux systems engineering.',
+      'Try the tools used to run apps online, automate updates, and understand what happens when something goes wrong.',
     accent: 'violet',
     focusAreas: [
-      'Containerization & Multi-Stage Builds',
-      'Automated CI/CD Testing & Release',
-      'Reverse Proxies, TLS & Load Balancing',
-      'Metrics, Logging & System Observability',
+      'Running apps with containers',
+      'Automating tests and updates',
+      'Basic hosting and networking',
+      'Reading logs and fixing issues',
     ],
     stack: ['Docker', 'Kubernetes', 'GitHub Actions', 'Linux', 'Nginx', 'Terraform'],
-    deliverables: 'Zero-downtime hosting pipelines for TechForge and MITS student initiatives.',
+    deliverables: 'Simple deployment setups for student projects.',
   },
   {
     id: 'design',
     code: 'DOM-07',
     name: 'UI/UX Design',
-    shortDesc:
-      'Shaping human-centered digital products with intentional typography, systems, and motion.',
+    shortDesc: 'Design clear, easy-to-use experiences for web and mobile.',
     overview:
-      'Treating design as functional engineering: information architecture, interactive prototyping, accessibility contrast, and tokenized design systems.',
+      'Learn how to plan a user experience, sketch ideas, make prototypes, and improve a design with feedback.',
     accent: 'blue',
     focusAreas: [
-      'Design Systems & Component Tokens',
-      'User Flows & Information Architecture',
-      'Interactive Prototyping & Micro-Motion',
-      'WCAG Accessibility & Visual Hierarchy',
+      'Sketching and prototyping ideas',
+      'Planning clear user journeys',
+      'Choosing type and colour',
+      'Making designs easier to use',
     ],
     stack: ['Figma', 'Design Tokens', 'Prototyping', 'Motion Systems', 'CSS Architecture'],
-    deliverables: 'Product interfaces, brand systems, and interactive prototypes for build teams.',
+    deliverables: 'Wireframes, prototypes, and visual design for projects.',
   },
 ];
 
@@ -414,7 +404,7 @@ export const eventsData: ClubEvent[] = [
 export const projectsData: ProjectItem[] = [
   {
     id: 'proj-01',
-    code: 'PRJ // 01',
+    code: 'PROJECT 01',
     title: 'ForgeCloud Telemetry Console',
     subtitle: 'Cloud & Infrastructure Blueprint',
     description:
@@ -430,7 +420,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'proj-02',
-    code: 'PRJ // 02',
+    code: 'PROJECT 02',
     title: 'NeuralGraph Knowledge Engine',
     subtitle: 'Applied AI & Retrieval Blueprint',
     description:
@@ -446,7 +436,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'proj-03',
-    code: 'PRJ // 03',
+    code: 'PROJECT 03',
     title: 'AegisSec Audit Mesh',
     subtitle: 'Application Security Blueprint',
     description:
@@ -462,7 +452,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'proj-04',
-    code: 'PRJ // 04',
+    code: 'PROJECT 04',
     title: 'CampusPulse Companion',
     subtitle: 'Cross-Platform Mobile Blueprint',
     description:
@@ -647,7 +637,7 @@ export const impactMetrics: ImpactMetric[] = [
 export const timelineMilestones: TimelineMilestone[] = [
   {
     id: 'ms-01',
-    cycle: 'PHASE 01 // FOUNDATION',
+    cycle: 'FOUNDATION',
     title: 'Founding Charter & Domain Setup',
     summary:
       'Establishing TechForge’s core engineering tracks, leadership structure, and peer mentorship model at MITS Gwalior.',
@@ -656,7 +646,7 @@ export const timelineMilestones: TimelineMilestone[] = [
   },
   {
     id: 'ms-02',
-    cycle: 'PHASE 02 // COHORTS',
+    cycle: 'COHORTS',
     title: 'Technical Cohorts & Onboarding',
     summary:
       'Inaugural cycle of hands-on Git workflows, foundational stack labs, and cross-domain squad formation.',
@@ -665,7 +655,7 @@ export const timelineMilestones: TimelineMilestone[] = [
   },
   {
     id: 'ms-03',
-    cycle: 'PHASE 03 // SHIPPING',
+    cycle: 'PROJECTS',
     title: 'Production Builds & Open Source',
     summary:
       'Transitioning student pods into shipping public repositories, campus utilities, and documented architecture.',
@@ -674,7 +664,7 @@ export const timelineMilestones: TimelineMilestone[] = [
   },
   {
     id: 'ms-04',
-    cycle: 'PHASE 04 // HACKATHONS',
+    cycle: 'EVENTS',
     title: 'Flagship Sprints & Campus Impact',
     summary:
       'Hosting collaborative build sprints and representing MITS Gwalior across inter-collegiate hackathons.',
@@ -686,10 +676,10 @@ export const timelineMilestones: TimelineMilestone[] = [
 export const communityLinks: SocialLinkConfig[] = [
   {
     id: 'registration',
-    label: 'Membership Registration',
-    handle: 'Campus Intake Form',
+    label: 'Membership form',
+    handle: 'Start an application',
     url: '#join-modal',
-    description: 'Apply to join a TechForge engineering domain at MITS Gwalior.',
+    description: 'Tell us which area of technology interests you.',
   },
   {
     id: 'whatsapp',
