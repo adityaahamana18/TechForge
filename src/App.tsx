@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { AdminDashboard } from './admin/AdminDashboard';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { PagePreloader } from './components/PagePreloader';
@@ -20,6 +21,10 @@ export function App() {
   const handlePreloaderComplete = useCallback(() => {
     setReady(true);
   }, []);
+
+  if (window.location.pathname.replace(/\/+$/, '') === '/admin') {
+    return <AdminDashboard />;
+  }
 
   return (
     <MotionConfig reducedMotion="user">
