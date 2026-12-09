@@ -1,17 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-forge-bg: #07080d;
-  --color-forge-surface: #0b0e17;
-  --color-forge-elevated: #111626;
-  --color-forge-border: rgba(255, 255, 255, 0.08);
-  --color-forge-blue: #3b82f6;
-  --color-forge-violet: #8b5cf6;
-  --color-forge-cyan: #22d3ee;
+  --color-forge-bg: #090b09;
+  --color-forge-surface: #101310;
+  --color-forge-elevated: #191d19;
+  --color-forge-border: rgba(214, 205, 184, 0.13);
+  --color-forge-blue: #00d77d;
+  --color-forge-violet: #c99a4a;
+  --color-forge-cyan: #38e89a;
+
+  --color-blue-200: #b7f4d0;
+  --color-blue-300: #83e9ad;
+  --color-blue-400: #39d982;
+  --color-blue-500: #12bd68;
+  --color-blue-600: #078c4b;
+  --color-cyan-200: #c6f7d8;
+  --color-cyan-300: #8cf0b4;
+  --color-cyan-400: #40df8a;
+  --color-cyan-500: #14bd69;
+  --color-violet-300: #e4c487;
+  --color-violet-400: #d3a85e;
+  --color-violet-500: #bb8b3e;
+  --color-violet-600: #987036;
 }
 
 @layer base {
@@ -20,7 +34,7 @@
   }
 
   html {
-    background-color: #07080d;
+    background-color: #090b09;
     color: #f4f6fb;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -28,7 +42,9 @@
   }
 
   body {
-    background-color: #07080d;
+    background:
+      radial-gradient(ellipse at 50% -18%, rgba(32, 75, 45, 0.22), transparent 48%),
+      #090b09;
     color: #f4f6fb;
     overflow-x: clip;
     min-height: 100vh;
@@ -45,17 +61,17 @@
   }
 
   ::selection {
-    background: rgba(59, 130, 246, 0.32);
-    color: #e0f2fe;
+    background: rgba(18, 189, 104, 0.32);
+    color: #e7f8ec;
   }
 }
 
-/* Precision architectural grid with soft radial vignette */
+/* Fine engraved grid with soft radial vignette */
 .forge-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(192, 202, 187, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(192, 202, 187, 0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
 .forge-grid-masked {
@@ -64,21 +80,21 @@
 }
 
 .forge-dot-bg {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(177, 190, 174, 0.16) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
-/* Zero-cost atmospheric radial lighting (avoids expensive continuous blur filters) */
+/* Restrained ambient light in the crest's emerald and brass tones. */
 .forge-glow-hero-blue {
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0) 68%);
+  background: radial-gradient(circle, rgba(17, 146, 75, 0.16) 0%, rgba(17, 146, 75, 0) 68%);
 }
 
 .forge-glow-hero-violet {
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.14) 0%, rgba(124, 58, 237, 0) 68%);
+  background: radial-gradient(circle, rgba(178, 126, 48, 0.09) 0%, rgba(178, 126, 48, 0) 68%);
 }
 
 .forge-glow-cyan {
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.1) 0%, rgba(34, 211, 238, 0) 68%);
+  background: radial-gradient(circle, rgba(46, 194, 110, 0.1) 0%, rgba(46, 194, 110, 0) 68%);
 }
 
 ::-webkit-scrollbar {
@@ -87,16 +103,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #07080d;
+  background: #090b09;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e2438;
+  background: #343a32;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b82f6;
+  background: #39d982;
 }
 
 .no-scrollbar::-webkit-scrollbar {

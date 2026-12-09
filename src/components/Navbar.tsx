@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { navItems } from '../data/clubData';
 import { FORGE_EASE } from '../lib/animations';
 import { useModalBehavior } from '../lib/useModalBehavior';
@@ -68,7 +68,7 @@ export function Navbar() {
           className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
           aria-label="TECHFORGE Home"
         >
-          <ForgeLogo size="sm" showSubtext />
+          <ForgeLogo size="sm" />
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -102,18 +102,11 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <a
-            href="#join"
-            className={cn(
-              'hidden items-center gap-1.5 rounded-full border px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-all duration-200 focus-visible:outline-2 focus-visible:outline-blue-400 sm:inline-flex',
-              activeId === 'join'
-                ? 'border-cyan-400/70 bg-blue-500/25 text-white'
-                : 'border-blue-400/35 bg-blue-500/10 text-blue-200 hover:border-blue-400/70 hover:bg-blue-500/20 hover:text-white'
-            )}
-          >
-            <span>Join Us</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+          <img
+            src="/images/mits-crest.png"
+            alt="Madhav Institute of Technology and Science"
+            className="h-10 w-auto object-contain sm:h-12"
+          />
 
           <button
             type="button"

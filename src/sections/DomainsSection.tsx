@@ -30,19 +30,19 @@ const domainIcons: Record<DomainId, typeof Globe> = {
 const accentMap = {
   blue: {
     badge: 'border-blue-400/30 bg-blue-500/10 text-blue-300',
-    glow: 'rgba(59, 130, 246, 0.22)',
+    glow: 'rgba(18, 189, 104, 0.18)',
     ring: 'hover:border-blue-400/45',
     icon: 'text-blue-300',
   },
   violet: {
     badge: 'border-violet-400/30 bg-violet-500/10 text-violet-300',
-    glow: 'rgba(139, 92, 246, 0.22)',
+    glow: 'rgba(211, 168, 94, 0.14)',
     ring: 'hover:border-violet-400/45',
     icon: 'text-violet-300',
   },
   cyan: {
     badge: 'border-cyan-400/30 bg-cyan-500/10 text-cyan-300',
-    glow: 'rgba(34, 211, 238, 0.22)',
+    glow: 'rgba(56, 232, 154, 0.14)',
     ring: 'hover:border-cyan-400/45',
     icon: 'text-cyan-300',
   },

@@ -15,7 +15,7 @@ export function ScrollProgress() {
       aria-hidden="true"
     >
       <motion.div
-        className="h-full origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 shadow-[0_0_12px_rgba(59,130,246,0.75)]"
+        className="h-full origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 shadow-[0_0_10px_rgba(18,189,104,0.45)]"
         style={{ scaleX: reduced ? scrollYProgress : scaleX }}
       />
     </div>

@@ -157,7 +157,7 @@ export const heroData = {
     href: '#about',
   },
   secondaryCta: {
-    label: 'BECOME A MEMBER',
+    label: 'JOIN US',
     href: '#join',
   },
 };

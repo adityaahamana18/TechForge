@@ -23,7 +23,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <a href="#home" aria-label="Back to top">
-              <ForgeLogo size="lg" showSubtext />
+              <ForgeLogo size="lg" />
             </a>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-400">
               A student-led technical and developer community at{' '}
