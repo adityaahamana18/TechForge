@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="background" x1="120" y1="40" x2="1080" y2="750" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17251C"/>
+      <stop offset="1" stop-color="#090B09"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#39D982"/>
+      <stop offset="1" stop-color="#D3A85E"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" stroke="#D6CDB8" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" rx="28" fill="url(#background)"/>
+  <rect width="1200" height="750" rx="28" fill="url(#grid)"/>
+  <circle cx="1030" cy="145" r="220" fill="#12BD68" fill-opacity=".08"/>
+  <rect x="64" y="58" width="1072" height="634" rx="24" fill="#0B100C" stroke="#D6CDB8" stroke-opacity=".17"/>
+  <circle cx="108" cy="104" r="20" fill="#123E28" stroke="#39D982" stroke-opacity=".6"/>
+  <path d="M101 105h14m-7-7v14" stroke="#8CF0B4" stroke-width="2" stroke-linecap="round"/>
+  <text x="144" y="100" fill="#E8EEE7" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2">MITS GWALIOR</text>
+  <text x="144" y="122" fill="#91A194" font-family="Arial, sans-serif" font-size="12" letter-spacing="2">STUDENT EXAMINATION PORTAL</text>
+  <rect x="144" y="168" width="912" height="1" fill="#D6CDB8" fill-opacity=".12"/>
+  <text x="144" y="218" fill="#8CF0B4" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3">E-SITTING MANAGEMENT SYSTEM</text>
+  <text x="144" y="274" fill="#F4F6F1" font-family="Arial, sans-serif" font-size="38" font-weight="700">Examination Seat Finder</text>
+  <text x="144" y="308" fill="#AEB8AE" font-family="Arial, sans-serif" font-size="17">Look up your allotted seat using your exam details.</text>
+  <text x="144" y="365" fill="#D4DAD1" font-family="Arial, sans-serif" font-size="13" font-weight="700">ENROLLMENT NUMBER</text>
+  <rect x="144" y="380" width="912" height="54" rx="9" fill="#101610" stroke="#D6CDB8" stroke-opacity=".2"/>
+  <text x="164" y="414" fill="#778278" font-family="Arial, sans-serif" font-size="15">Enter your enrollment number</text>
+  <text x="144" y="474" fill="#D4DAD1" font-family="Arial, sans-serif" font-size="13" font-weight="700">EXAM DATE</text>
+  <rect x="144" y="489" width="438" height="54" rx="9" fill="#101610" stroke="#D6CDB8" stroke-opacity=".2"/>
+  <text x="164" y="523" fill="#778278" font-family="Arial, sans-serif" font-size="15">Select exam date</text>
+  <text x="618" y="474" fill="#D4DAD1" font-family="Arial, sans-serif" font-size="13" font-weight="700">TIME SLOT</text>
+  <rect x="618" y="489" width="438" height="54" rx="9" fill="#101610" stroke="#D6CDB8" stroke-opacity=".2"/>
+  <text x="638" y="523" fill="#778278" font-family="Arial, sans-serif" font-size="15">Choose time slot</text>
+  <rect x="144" y="579" width="220" height="52" rx="26" fill="url(#accent)"/>
+  <text x="176" y="611" fill="#08100A" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1">FIND MY SEAT</text>
+  <text x="144" y="662" fill="#68766A" font-family="Arial, sans-serif" font-size="12" letter-spacing="1">BUILT BY TECHFORGE · CENTRE FOR CST</text>
+</svg>

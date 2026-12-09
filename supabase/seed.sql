@@ -22,20 +22,36 @@ values
 
 insert into public.projects
   (code, title, subtitle, description, domain, cover_image, stack, github_url, live_url, architecture_note, is_template, is_published, sort_order)
+select
+  'PROJECT 01', 'MITS Examination Seat Finder', 'E-Sitting Management System',
+  'Developed solely by TechForge, Centre for CST, for MITS Gwalior. Students can enter their enrollment number, exam date, and time slot to find their examination seat.',
+  'Campus Utility', '/images/project-esitting.svg', array['Student Portal', 'Seat Finder', 'MITS Gwalior'], null,
+  'https://mcq.esitting.mitsgwalior.in/',
+  'Built solely by TechForge, Centre for CST, for Madhav Institute of Technology & Science, Gwalior.',
+  false, true, 0
+where not exists (
+  select 1
+  from public.projects
+  where live_url = 'https://mcq.esitting.mitsgwalior.in/'
+     or title = 'MITS Examination Seat Finder'
+);
+
+insert into public.projects
+  (code, title, subtitle, description, domain, cover_image, stack, github_url, live_url, architecture_note, is_template, is_published, sort_order)
 values
-  ('PRJ // 01', 'ForgeCloud Telemetry Console', 'Cloud & Infrastructure Blueprint',
+  ('PROJECT 02', 'ForgeCloud Telemetry Console', 'Cloud & Infrastructure Blueprint',
    'Reference showcase architecture for a unified student-project deployment dashboard tracking container health, build pipelines, and service latency in real time.',
    'Cloud & DevOps', '/images/project-cloud.jpg', array['TypeScript', 'React', 'Docker', 'Go', 'Prometheus'], null, null,
    'Reference showcase template — official MITS Gwalior student repository and live deployment URL will be linked upon publication.', true, true, 10),
-  ('PRJ // 02', 'NeuralGraph Knowledge Engine', 'Applied AI & Retrieval Blueprint',
+  ('PROJECT 03', 'NeuralGraph Knowledge Engine', 'Applied AI & Retrieval Blueprint',
    'Reference AI architecture exploring semantic indexing, citation-grounded Q&A, and interactive concept graphs for engineering coursework and labs.',
    'AI & Machine Learning', '/images/project-ai.jpg', array['Python', 'PyTorch', 'FastAPI', 'pgvector', 'Next.js'], null, null,
    'Reference showcase template — link your student AI team repository and hosted endpoint once released.', true, true, 20),
-  ('PRJ // 03', 'AegisSec Audit Mesh', 'Application Security Blueprint',
+  ('PROJECT 04', 'AegisSec Audit Mesh', 'Application Security Blueprint',
    'Reference cybersecurity toolkit designed to inspect student web deployments for misconfigurations, exposed secrets, and TLS hygiene.',
    'Cybersecurity', '/images/project-security.jpg', array['Rust', 'Node.js', 'OWASP', 'Docker', 'Tailwind CSS'], null, null,
    'Reference showcase template — connect club security audit tooling and documentation when published.', true, true, 30),
-  ('PRJ // 04', 'CampusPulse Companion', 'Cross-Platform Mobile Blueprint',
+  ('PROJECT 05', 'CampusPulse Companion', 'Cross-Platform Mobile Blueprint',
    'Reference mobile-first application concept connecting club members with workshop schedules, project teams, and real-time campus notices.',
    'App Development', '/images/project-mobile.jpg', array['React Native', 'TypeScript', 'Expo', 'PostgreSQL', 'Motion'], null, null,
    'Reference showcase template — attach official student mobile builds and release artifacts when ready.', true, true, 40);

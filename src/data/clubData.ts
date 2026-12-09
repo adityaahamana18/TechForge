@@ -404,8 +404,24 @@ export const eventsData: ClubEvent[] = [
 
 export const projectsData: ProjectItem[] = [
   {
-    id: 'proj-01',
+    id: 'proj-esitting',
     code: 'PROJECT 01',
+    title: 'MITS Examination Seat Finder',
+    subtitle: 'E-Sitting Management System',
+    description:
+      'Developed solely by TechForge, Centre for CST, for MITS Gwalior. Students can enter their enrollment number, exam date, and time slot to find their examination seat.',
+    domain: 'Campus Utility',
+    coverImage: '/images/project-esitting.svg',
+    stack: ['Student Portal', 'Seat Finder', 'MITS Gwalior'],
+    githubUrl: null,
+    liveUrl: 'https://mcq.esitting.mitsgwalior.in/',
+    architectureNote:
+      'Built solely by TechForge, Centre for CST, for Madhav Institute of Technology & Science, Gwalior.',
+    isTemplate: false,
+  },
+  {
+    id: 'proj-01',
+    code: 'PROJECT 02',
     title: 'ForgeCloud Telemetry Console',
     subtitle: 'Cloud & Infrastructure Blueprint',
     description:
@@ -421,7 +437,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'proj-02',
-    code: 'PROJECT 02',
+    code: 'PROJECT 03',
     title: 'NeuralGraph Knowledge Engine',
     subtitle: 'Applied AI & Retrieval Blueprint',
     description:
@@ -437,7 +453,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'proj-03',
-    code: 'PROJECT 03',
+    code: 'PROJECT 04',
     title: 'AegisSec Audit Mesh',
     subtitle: 'Application Security Blueprint',
     description:
@@ -453,7 +469,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: 'proj-04',
-    code: 'PROJECT 04',
+    code: 'PROJECT 05',
     title: 'CampusPulse Companion',
     subtitle: 'Cross-Platform Mobile Blueprint',
     description:

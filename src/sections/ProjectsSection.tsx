@@ -92,7 +92,7 @@ export function ProjectsSection() {
             variants={fadeInUp}
             className="max-w-md text-sm leading-relaxed text-slate-300 sm:text-base"
           >
-            Student projects will appear here once they are ready to share.
+            Explore projects built by TechForge for students and the MITS community.
           </motion.p>
         </motion.div>
 
