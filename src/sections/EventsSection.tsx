@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -12,6 +12,8 @@ import {
 import { eventsData, type ClubEvent, type EventCategory } from '../data/clubData';
 import { cardReveal, fadeInUp, FORGE_EASE, staggerContainer, viewportConfig } from '../lib/animations';
 import { useModalBehavior } from '../lib/useModalBehavior';
+import { toClubEvent } from '../lib/contentAdapters';
+import { supabase } from '../lib/supabase';
 import { cn } from '../lib/utils';
 
 type FilterTab = 'All' | 'Upcoming' | 'Past' | EventCategory;
@@ -34,13 +36,53 @@ const bannerGradients: Record<ClubEvent['bannerTone'], string> = {
 };
 
 export function EventsSection() {
+  const [events, setEvents] = useState(eventsData);
+  const [loadError, setLoadError] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterTab>('All');
   const [selectedEvent, setSelectedEvent] = useState<ClubEvent | null>(null);
   const railRef = useRef<HTMLDivElement>(null);
 
   useModalBehavior(Boolean(selectedEvent), () => setSelectedEvent(null));
 
-  const filteredEvents = eventsData.filter((event) => {
+  useEffect(() => {
+    if (!supabase) return;
+    const client = supabase;
+    let active = true;
+
+    const loadEvents = async () => {
+      try {
+        const { data, error } = await client
+          .from('events')
+          .select('*')
+          .eq('is_published', true)
+          .order('sort_order');
+
+        if (!active) return;
+        if (error) {
+          setEvents([]);
+          setLoadError(`Unable to load events from Supabase: ${error.message}`);
+          return;
+        }
+
+        setEvents((data ?? []).map(toClubEvent));
+      } catch (error) {
+        if (!active) return;
+        setEvents([]);
+        setLoadError(
+          error instanceof Error
+            ? `Unable to reach Supabase: ${error.message}`
+            : 'Unable to reach Supabase while loading events.'
+        );
+      }
+    };
+
+    void loadEvents();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const filteredEvents = events.filter((event) => {
     if (activeFilter === 'All') return true;
     if (activeFilter === 'Upcoming') return event.status === 'upcoming';
     if (activeFilter === 'Past') return event.status === 'past';
@@ -140,6 +182,11 @@ export function EventsSection() {
           ref={railRef}
           className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4"
         >
+          {!loadError && filteredEvents.length === 0 && (
+            <p role="status" className="text-sm text-slate-400">
+              No published events match this filter yet.
+            </p>
+          )}
           <AnimatePresence mode="popLayout">
             {filteredEvents.map((event) => (
               <motion.article
@@ -340,6 +387,12 @@ export function EventsSection() {
                 )}
               </div>
             </motion.div>
+
+            {loadError && (
+              <p role="alert" className="mt-6 rounded-xl border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                {loadError}
+              </p>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

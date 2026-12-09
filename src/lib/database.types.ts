@@ -1,0 +1,124 @@
+export type ApplicationStatus = 'pending' | 'reviewed' | 'accepted' | 'rejected';
+export type EventStatus = 'upcoming' | 'past';
+export type EventCategory = 'Hackathon' | 'Workshop' | 'Competition' | 'Community Session';
+export type EventBannerTone = 'blue' | 'violet' | 'cyan' | 'indigo';
+export type TeamCategory =
+  | 'Faculty Coordinator'
+  | 'Club Leadership'
+  | 'Technical Leads'
+  | 'Domain Leads'
+  | 'Core Team';
+
+type Table<Row, Insert, Update = Partial<Insert>> = {
+  Row: Row;
+  Insert: Insert;
+  Update: Update;
+  Relationships: [];
+};
+
+type MembershipApplication = {
+  id: string;
+  full_name: string;
+  email: string;
+  branch_year: string;
+  domain: string;
+  status: ApplicationStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+type EventRecord = {
+  id: string;
+  title: string;
+  event_date: string;
+  status: EventStatus;
+  category: EventCategory;
+  description: string;
+  venue: string;
+  registration_url: string | null;
+  is_placeholder: boolean;
+  banner_tone: EventBannerTone;
+  is_published: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+type ProjectRecord = {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  domain: string;
+  cover_image: string;
+  stack: string[];
+  github_url: string | null;
+  live_url: string | null;
+  architecture_note: string;
+  is_template: boolean;
+  is_published: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+type TeamMemberRecord = {
+  id: string;
+  name: string;
+  initials: string;
+  role: string;
+  domain: string;
+  category: TeamCategory;
+  image_url: string | null;
+  linkedin_url: string | null;
+  github_url: string | null;
+  is_placeholder: boolean;
+  is_published: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+type UserRole = {
+  user_id: string;
+  role: 'admin';
+  created_at: string;
+}
+
+export interface Database {
+  public: {
+    Tables: {
+      membership_applications: Table<
+        MembershipApplication,
+        Pick<MembershipApplication, 'full_name' | 'email' | 'branch_year' | 'domain'> &
+          Partial<Pick<MembershipApplication, 'status'>>
+      >;
+      events: Table<
+        EventRecord,
+        Omit<EventRecord, 'id' | 'created_at' | 'updated_at'>
+      >;
+      projects: Table<
+        ProjectRecord,
+        Omit<ProjectRecord, 'id' | 'created_at' | 'updated_at'>
+      >;
+      team_members: Table<
+        TeamMemberRecord,
+        Omit<TeamMemberRecord, 'id' | 'created_at' | 'updated_at'>
+      >;
+      user_roles: Table<UserRole, Pick<UserRole, 'user_id' | 'role'>>;
+    };
+    Views: { [_ in never]: never };
+    Functions: {
+      is_admin: {
+        Args: Record<string, never>;
+        Returns: boolean;
+      };
+    };
+    Enums: { [_ in never]: never };
+    CompositeTypes: { [_ in never]: never };
+  };
+}
+
+export type Tables<T extends keyof Database['public']['Tables']> =
+  Database['public']['Tables'][T]['Row'];

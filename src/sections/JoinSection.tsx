@@ -16,6 +16,7 @@ import { MagneticButton } from '../components/MagneticButton';
 import { communityLinks, domainsData, type SocialLinkConfig } from '../data/clubData';
 import { fadeInUp, FORGE_EASE, staggerContainer, viewportConfig } from '../lib/animations';
 import { useModalBehavior } from '../lib/useModalBehavior';
+import { supabase, supabaseSetupMessage } from '../lib/supabase';
 
 const channelIcons: Record<SocialLinkConfig['id'], typeof UserPlus> = {
   registration: UserPlus,
@@ -32,6 +33,8 @@ export function JoinSection() {
   const [branchYear, setBranchYear] = useState('');
   const [selectedDomain, setSelectedDomain] = useState(domainsData[0].name);
   const [email, setEmail] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const resetModal = () => {
     setModalOpen(false);
@@ -40,14 +43,46 @@ export function JoinSection() {
       setFullName('');
       setBranchYear('');
       setEmail('');
+      setSubmitError('');
+      setIsSubmitting(false);
     }, 250);
   };
 
   useModalBehavior(modalOpen, resetModal);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitError('');
+    if (!supabase) {
+      setSubmitError(supabaseSetupMessage);
+      return;
+    }
+    const client = supabase;
+
+    setIsSubmitting(true);
+    try {
+      const { error } = await client.from('membership_applications').insert({
+        full_name: fullName.trim(),
+        email: email.trim(),
+        branch_year: branchYear.trim(),
+        domain: selectedDomain,
+      });
+
+      if (error) {
+        setSubmitError(`Unable to submit your application: ${error.message}`);
+        return;
+      }
+
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? `Unable to reach Supabase: ${error.message}`
+          : 'Unable to reach Supabase. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -244,6 +279,15 @@ export function JoinSection() {
                     Express your interest for the upcoming MITS Gwalior onboarding cycle.
                   </p>
 
+                  {submitError && (
+                    <p
+                      role="alert"
+                      className="mt-4 rounded-xl border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+                    >
+                      {submitError}
+                    </p>
+                  )}
+
                   <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                     <div>
                       <label
@@ -332,9 +376,10 @@ export function JoinSection() {
                       </button>
                       <button
                         type="submit"
-                        className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-white hover:brightness-110"
+                        disabled={isSubmitting}
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-white hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
                       >
-                        <span>Submit Request</span>
+                        <span>{isSubmitting ? 'Submitting…' : 'Submit Request'}</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </button>
                     </div>
@@ -346,11 +391,11 @@ export function JoinSection() {
                     <CheckCircle2 className="h-7 w-7" />
                   </div>
                   <h3 className="mt-5 font-display text-2xl font-bold text-white">
-                    Interest Logged
+                    Application Received
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                    Thanks, <span className="font-semibold text-white">{fullName}</span>. Your application preview for{' '}
-                    <span className="text-cyan-300">{selectedDomain}</span> is ready — live submissions will route directly once the club intake endpoint is connected.
+                    Thanks, <span className="font-semibold text-white">{fullName}</span>. Your interest in{' '}
+                    <span className="text-cyan-300">{selectedDomain}</span> has been sent to the TechForge team.
                   </p>
                   <button
                     type="button"

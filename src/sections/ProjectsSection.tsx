@@ -1,14 +1,56 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, Github, Layers, X } from 'lucide-react';
 import { projectsData, type ProjectItem } from '../data/clubData';
 import { cardReveal, fadeInUp, FORGE_EASE, staggerContainer, viewportConfig } from '../lib/animations';
 import { useModalBehavior } from '../lib/useModalBehavior';
+import { toProjectItem } from '../lib/contentAdapters';
+import { supabase } from '../lib/supabase';
 import { cn } from '../lib/utils';
 
 export function ProjectsSection() {
+  const [projects, setProjects] = useState(projectsData);
+  const [loadError, setLoadError] = useState('');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   useModalBehavior(Boolean(selectedProject), () => setSelectedProject(null));
+
+  useEffect(() => {
+    if (!supabase) return;
+    const client = supabase;
+    let active = true;
+
+    const loadProjects = async () => {
+      try {
+        const { data, error } = await client
+          .from('projects')
+          .select('*')
+          .eq('is_published', true)
+          .order('sort_order');
+
+        if (!active) return;
+        if (error) {
+          setProjects([]);
+          setLoadError(`Unable to load projects from Supabase: ${error.message}`);
+          return;
+        }
+
+        setProjects((data ?? []).map(toProjectItem));
+      } catch (error) {
+        if (!active) return;
+        setProjects([]);
+        setLoadError(
+          error instanceof Error
+            ? `Unable to reach Supabase: ${error.message}`
+            : 'Unable to reach Supabase while loading projects.'
+        );
+      }
+    };
+
+    void loadProjects();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <section
@@ -52,6 +94,12 @@ export function ProjectsSection() {
           </motion.p>
         </motion.div>
 
+        {loadError && (
+          <p role="alert" className="mt-6 rounded-xl border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+            {loadError}
+          </p>
+        )}
+
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -59,7 +107,7 @@ export function ProjectsSection() {
           viewport={viewportConfig}
           className="mt-12 grid grid-cols-1 gap-6 lg:mt-14 lg:grid-cols-12"
         >
-          {projectsData.map((project, index) => {
+          {projects.map((project, index) => {
             const isHeroSpan = index === 0 || index === 3;
             return (
               <motion.article
@@ -192,6 +240,11 @@ export function ProjectsSection() {
             );
           })}
         </motion.div>
+        {!loadError && projects.length === 0 && (
+          <p role="status" className="mt-8 text-sm text-slate-400">
+            No published projects yet.
+          </p>
+        )}
       </div>
 
       <AnimatePresence>

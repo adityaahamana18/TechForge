@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Github, Linkedin, UserCheck } from 'lucide-react';
 import { teamData, type TeamCategory } from '../data/clubData';
 import { cardReveal, fadeInUp, staggerContainer, viewportConfig } from '../lib/animations';
+import { toTeamMember } from '../lib/contentAdapters';
+import { supabase } from '../lib/supabase';
 import { cn } from '../lib/utils';
 
 type TeamFilter = 'All' | TeamCategory;
@@ -17,12 +19,52 @@ const teamCategories: TeamFilter[] = [
 ];
 
 export function TeamSection() {
+  const [team, setTeam] = useState(teamData);
+  const [loadError, setLoadError] = useState('');
   const [activeCategory, setActiveCategory] = useState<TeamFilter>('All');
 
   const members =
     activeCategory === 'All'
-      ? teamData
-      : teamData.filter((member) => member.category === activeCategory);
+      ? team
+      : team.filter((member) => member.category === activeCategory);
+
+  useEffect(() => {
+    if (!supabase) return;
+    const client = supabase;
+    let active = true;
+
+    const loadTeam = async () => {
+      try {
+        const { data, error } = await client
+          .from('team_members')
+          .select('*')
+          .eq('is_published', true)
+          .order('sort_order');
+
+        if (!active) return;
+        if (error) {
+          setTeam([]);
+          setLoadError(`Unable to load team members from Supabase: ${error.message}`);
+          return;
+        }
+
+        setTeam((data ?? []).map(toTeamMember));
+      } catch (error) {
+        if (!active) return;
+        setTeam([]);
+        setLoadError(
+          error instanceof Error
+            ? `Unable to reach Supabase: ${error.message}`
+            : 'Unable to reach Supabase while loading team members.'
+        );
+      }
+    };
+
+    void loadTeam();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <section
@@ -65,6 +107,12 @@ export function TeamSection() {
             Faculty mentorship and student engineering leadership. Directory slots update automatically as cohort leads are onboarded.
           </motion.p>
         </motion.div>
+
+        {loadError && (
+          <p role="alert" className="mt-6 rounded-xl border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+            {loadError}
+          </p>
+        )}
 
         <div className="mt-8 flex flex-wrap gap-2">
           {teamCategories.map((category) => {
@@ -214,6 +262,11 @@ export function TeamSection() {
             })}
           </AnimatePresence>
         </motion.div>
+        {!loadError && members.length === 0 && (
+          <p role="status" className="mt-8 text-sm text-slate-400">
+            No published team members match this filter yet.
+          </p>
+        )}
       </div>
     </section>
   );
