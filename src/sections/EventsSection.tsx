@@ -384,7 +384,7 @@ export function EventsSection() {
                   </a>
                 ) : (
                   <a
-                    href="#join"
+                    href="/join"
                     onClick={() => setSelectedEvent(null)}
                     className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-2 text-xs font-medium uppercase tracking-wider text-white"
                   >

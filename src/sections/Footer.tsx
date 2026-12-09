@@ -15,14 +15,14 @@ export function Footer() {
       item.id !== 'registration' && item.url !== null
   );
 
-  const footerNav = [...navItems, { label: 'Join Us', href: '#join', id: 'join' }];
+  const footerNav = [...navItems, { label: 'Join Us', href: '/join', id: 'join' }];
 
   return (
     <footer className="relative border-t border-white/[0.08] bg-[#05060a]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <a href="#home" aria-label="Back to top">
+            <a href="/" aria-label="Back to home">
               <ForgeLogo size="lg" />
             </a>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-400">

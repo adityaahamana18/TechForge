@@ -147,7 +147,7 @@ export function HeroSection({ ready }: HeroSectionProps) {
       </div>
 
       <motion.a
-        href="#about"
+        href="/about"
         aria-label="Scroll to About TechForge"
         initial={{ opacity: 0, y: 8 }}
         animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}

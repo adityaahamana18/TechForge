@@ -134,12 +134,13 @@ export const clubConfig = {
 } as const;
 
 export const navItems: NavItem[] = [
-  { label: 'Home', href: '#home', id: 'home' },
-  { label: 'About', href: '#about', id: 'about' },
-  { label: 'Domains', href: '#domains', id: 'domains' },
-  { label: 'Events', href: '#events', id: 'events' },
-  { label: 'Projects', href: '#projects', id: 'projects' },
-  { label: 'Team', href: '#team', id: 'team' },
+  { label: 'Home', href: '/', id: 'home' },
+  { label: 'About', href: '/about', id: 'about' },
+  { label: 'Domains', href: '/domains', id: 'domains' },
+  { label: 'Events', href: '/events', id: 'events' },
+  { label: 'Projects', href: '/projects', id: 'projects' },
+  { label: 'Team', href: '/team', id: 'team' },
+  { label: 'Impact', href: '/impact', id: 'impact' },
 ];
 
 export const heroData = {
@@ -154,11 +155,11 @@ export const heroData = {
     'TechForge is a student-led club at MITS Gwalior. Learn new skills, work with other students, and bring your ideas to life.',
   primaryCta: {
     label: 'ABOUT THE CLUB',
-    href: '#about',
+    href: '/about',
   },
   secondaryCta: {
     label: 'JOIN US',
-    href: '#join',
+    href: '/join',
   },
 };
 

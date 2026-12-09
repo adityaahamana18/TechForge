@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { AdminDashboard } from './admin/AdminDashboard';
 import { CustomCursor } from './components/CustomCursor';
@@ -10,19 +10,58 @@ import { DomainsSection } from './sections/DomainsSection';
 import { EventsSection } from './sections/EventsSection';
 import { Footer } from './sections/Footer';
 import { HeroSection } from './sections/HeroSection';
+import { HomeExploreSection } from './sections/HomeExploreSection';
 import { ImpactSection } from './sections/ImpactSection';
 import { JoinSection } from './sections/JoinSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { TeamSection } from './sections/TeamSection';
 
+type PageKey =
+  | 'home'
+  | 'about'
+  | 'domains'
+  | 'events'
+  | 'projects'
+  | 'team'
+  | 'impact'
+  | 'join';
+
+const pageByPath: ReadonlyMap<string, PageKey> = new Map([
+  ['/', 'home'],
+  ['/about', 'about'],
+  ['/domains', 'domains'],
+  ['/events', 'events'],
+  ['/projects', 'projects'],
+  ['/team', 'team'],
+  ['/impact', 'impact'],
+  ['/join', 'join'],
+]);
+
+const pageTitles: Record<PageKey, string> = {
+  home: 'TECHFORGE — Student Tech Club | MITS Gwalior',
+  about: 'About TechForge | MITS Gwalior',
+  domains: 'Domains | TechForge',
+  events: 'Events | TechForge',
+  projects: 'Projects | TechForge',
+  team: 'Team | TechForge',
+  impact: 'Our Progress | TechForge',
+  join: 'Join TechForge | MITS Gwalior',
+};
+
 export function App() {
   const [ready, setReady] = useState(false);
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  const page = pageByPath.get(pathname);
 
   const handlePreloaderComplete = useCallback(() => {
     setReady(true);
   }, []);
 
-  if (window.location.pathname.replace(/\/+$/, '') === '/admin') {
+  useEffect(() => {
+    document.title = page ? pageTitles[page] : 'Page not found | TechForge';
+  }, [page]);
+
+  if (pathname === '/admin') {
     return <AdminDashboard />;
   }
 
@@ -36,20 +75,44 @@ export function App() {
           Skip to main content
         </a>
 
-        <PagePreloader onComplete={handlePreloaderComplete} />
+        {page === 'home' && <PagePreloader onComplete={handlePreloaderComplete} />}
         <ScrollProgress />
         <CustomCursor />
         <Navbar />
 
         <main id="main-content">
-          <HeroSection ready={ready} />
-          <AboutSection />
-          <DomainsSection />
-          <EventsSection />
-          <ProjectsSection />
-          <TeamSection />
-          <ImpactSection />
-          <JoinSection />
+          {page === 'home' ? (
+            <>
+              <HeroSection ready={ready} />
+              <HomeExploreSection />
+            </>
+          ) : page === 'about' ? (
+            <AboutSection />
+          ) : page === 'domains' ? (
+            <DomainsSection />
+          ) : page === 'events' ? (
+            <EventsSection />
+          ) : page === 'projects' ? (
+            <ProjectsSection />
+          ) : page === 'team' ? (
+            <TeamSection />
+          ) : page === 'impact' ? (
+            <ImpactSection />
+          ) : page === 'join' ? (
+            <JoinSection />
+          ) : (
+            <section className="mx-auto max-w-7xl px-4 pt-40 pb-24 sm:px-6 lg:px-8">
+              <h1 className="font-display text-4xl font-semibold text-white">
+                Page not found
+              </h1>
+              <a
+                href="/"
+                className="mt-5 inline-flex text-sm text-emerald-300 hover:text-emerald-200"
+              >
+                Return to the homepage
+              </a>
+            </section>
+          )}
         </main>
 
         <Footer />

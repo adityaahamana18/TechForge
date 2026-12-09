@@ -9,8 +9,12 @@ import { ForgeLogo } from './ForgeLogo';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState<string>('home');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  const activeId =
+    pathname === '/join'
+      ? 'join'
+      : navItems.find((item) => item.href === pathname)?.id ?? 'home';
 
   useModalBehavior(mobileOpen, () => setMobileOpen(false));
 
@@ -23,34 +27,7 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    const sectionIds = [...navItems.map((item) => item.id), 'join'];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0 && visible[0].target.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-32% 0px -48% 0px',
-        threshold: [0.1, 0.3, 0.6],
-      }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  const mobileLinks = [...navItems, { label: 'Join Us', href: '#join', id: 'join' }];
+  const mobileLinks = [...navItems, { label: 'Join Us', href: '/join', id: 'join' }];
 
   return (
     <header className="fixed top-0 right-0 left-0 z-50 px-4 pt-3 sm:px-6 lg:px-8">
@@ -64,7 +41,7 @@ export function Navbar() {
         )}
       >
         <a
-          href="#home"
+          href="/"
           className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
           aria-label="TECHFORGE Home"
         >
@@ -78,8 +55,7 @@ export function Navbar() {
               <li key={item.id}>
                 <a
                   href={item.href}
-                  aria-current={isActive ? 'location' : undefined}
-                  onClick={() => setActiveId(item.id)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={cn(
                     'relative inline-flex items-center rounded-lg px-3.5 py-2 text-xs font-medium uppercase tracking-wider transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-blue-400',
                     isActive
@@ -152,10 +128,7 @@ export function Navbar() {
                     >
                       <a
                         href={item.href}
-                        onClick={() => {
-                          setActiveId(item.id);
-                          setMobileOpen(false);
-                        }}
+                        onClick={() => setMobileOpen(false)}
                         className={cn(
                           'flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors',
                           isActive
