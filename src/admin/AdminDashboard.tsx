@@ -8,12 +8,24 @@ import type {
 } from '../lib/database.types';
 import { supabase, supabaseSetupMessage } from '../lib/supabase';
 
-type AdminTab = 'applications' | 'events' | 'projects' | 'team_members';
+type AdminTab =
+  | 'applications'
+  | 'events'
+  | 'projects'
+  | 'team_members'
+  | 'site_copy'
+  | 'domains'
+  | 'impact_metrics'
+  | 'timeline_milestones';
 type ContentTab = Exclude<AdminTab, 'applications'>;
 type ContentRecord =
   | Tables<'events'>
   | Tables<'projects'>
-  | Tables<'team_members'>;
+  | Tables<'team_members'>
+  | Tables<'site_copy'>
+  | Tables<'domains'>
+  | Tables<'impact_metrics'>
+  | Tables<'timeline_milestones'>;
 type FormValues = Record<string, string>;
 type FieldKind = 'text' | 'textarea' | 'select' | 'boolean';
 
@@ -30,7 +42,21 @@ const tabs: { id: AdminTab; label: string }[] = [
   { id: 'events', label: 'Events' },
   { id: 'projects', label: 'Projects' },
   { id: 'team_members', label: 'Team' },
+  { id: 'site_copy', label: 'Site copy' },
+  { id: 'domains', label: 'Domains' },
+  { id: 'impact_metrics', label: 'Impact metrics' },
+  { id: 'timeline_milestones', label: 'Milestones' },
 ];
+
+const contentTypeLabel: Record<ContentTab, string> = {
+  events: 'event',
+  projects: 'project',
+  team_members: 'team member',
+  site_copy: 'site copy field',
+  domains: 'domain',
+  impact_metrics: 'impact metric',
+  timeline_milestones: 'milestone',
+};
 
 const contentFields: Record<ContentTab, FieldDefinition[]> = {
   events: [
@@ -95,6 +121,58 @@ const contentFields: Record<ContentTab, FieldDefinition[]> = {
     { name: 'is_published', label: 'Published', kind: 'boolean' },
     { name: 'sort_order', label: 'Display order', required: true },
   ],
+  site_copy: [
+    { name: 'key', label: 'Content key', required: true },
+    { name: 'section', label: 'Section', required: true },
+    { name: 'label', label: 'Field label', required: true },
+    { name: 'value', label: 'Content', kind: 'textarea' },
+    {
+      name: 'value_type',
+      label: 'Content type',
+      kind: 'select',
+      options: ['text', 'textarea', 'url', 'email', 'number'],
+    },
+    { name: 'is_published', label: 'Published', kind: 'boolean' },
+    { name: 'sort_order', label: 'Display order', required: true },
+  ],
+  domains: [
+    { name: 'id', label: 'Slug', required: true },
+    { name: 'code', label: 'Code', required: true },
+    { name: 'name', label: 'Name', required: true },
+    { name: 'short_desc', label: 'Short description', kind: 'textarea', required: true },
+    { name: 'overview', label: 'Overview', kind: 'textarea', required: true },
+    {
+      name: 'accent',
+      label: 'Accent',
+      kind: 'select',
+      options: ['blue', 'violet', 'cyan'],
+    },
+    { name: 'focus_areas', label: 'Focus areas (comma-separated)', kind: 'textarea', required: true },
+    { name: 'stack', label: 'Technology stack (comma-separated)', kind: 'textarea', required: true },
+    { name: 'deliverables', label: 'Deliverables', kind: 'textarea', required: true },
+    { name: 'is_published', label: 'Published', kind: 'boolean' },
+    { name: 'sort_order', label: 'Display order', required: true },
+  ],
+  impact_metrics: [
+    { name: 'id', label: 'Slug', required: true },
+    { name: 'label', label: 'Metric label', required: true },
+    { name: 'value', label: 'Number (blank shows placeholder)', kind: 'text' },
+    { name: 'suffix', label: 'Suffix' },
+    { name: 'placeholder_label', label: 'Placeholder label', required: true },
+    { name: 'caption', label: 'Caption', kind: 'textarea', required: true },
+    { name: 'is_published', label: 'Published', kind: 'boolean' },
+    { name: 'sort_order', label: 'Display order', required: true },
+  ],
+  timeline_milestones: [
+    { name: 'id', label: 'Slug', required: true },
+    { name: 'cycle', label: 'Cycle', required: true },
+    { name: 'title', label: 'Title', required: true },
+    { name: 'summary', label: 'Summary', kind: 'textarea', required: true },
+    { name: 'tag', label: 'Tag', required: true },
+    { name: 'is_placeholder', label: 'Placeholder item', kind: 'boolean' },
+    { name: 'is_published', label: 'Published', kind: 'boolean' },
+    { name: 'sort_order', label: 'Display order', required: true },
+  ],
 };
 
 const applicationStatuses: ApplicationStatus[] = [
@@ -126,7 +204,7 @@ function valuesFromRecord(tab: ContentTab, record: ContentRecord): FormValues {
   const values = emptyValues(tab);
   for (const field of contentFields[tab]) {
     const value = record[field.name as keyof ContentRecord];
-    if (field.name === 'stack' && Array.isArray(value)) {
+    if ((field.name === 'stack' || field.name === 'focus_areas') && Array.isArray(value)) {
       values[field.name] = value.join(', ');
     } else if (typeof value === 'boolean') {
       values[field.name] = String(value);
@@ -138,7 +216,13 @@ function valuesFromRecord(tab: ContentTab, record: ContentRecord): FormValues {
 }
 
 function contentTitle(record: ContentRecord): string {
-  return 'title' in record ? record.title : record.name;
+  if ('title' in record) return record.title;
+  if ('label' in record) return record.label;
+  return record.name;
+}
+
+function contentIdentity(record: ContentRecord): string {
+  return 'key' in record ? record.key : record.id;
 }
 
 function visibleError(error: unknown, fallback: string): string {
@@ -256,8 +340,27 @@ export function AdminDashboard() {
           const { data, error } = await client.from('projects').select('*').order('sort_order');
           if (error) throw error;
           if (active) setContent(data ?? []);
-        } else {
+        } else if (activeTab === 'team_members') {
           const { data, error } = await client.from('team_members').select('*').order('sort_order');
+          if (error) throw error;
+          if (active) setContent(data ?? []);
+        } else if (activeTab === 'site_copy') {
+          const { data, error } = await client.from('site_copy').select('*').order('sort_order');
+          if (error) throw error;
+          if (active) setContent(data ?? []);
+        } else if (activeTab === 'domains') {
+          const { data, error } = await client.from('domains').select('*').order('sort_order');
+          if (error) throw error;
+          if (active) setContent(data ?? []);
+        } else if (activeTab === 'impact_metrics') {
+          const { data, error } = await client.from('impact_metrics').select('*').order('sort_order');
+          if (error) throw error;
+          if (active) setContent(data ?? []);
+        } else {
+          const { data, error } = await client
+            .from('timeline_milestones')
+            .select('*')
+            .order('sort_order');
           if (error) throw error;
           if (active) setContent(data ?? []);
         }
@@ -386,7 +489,7 @@ export function AdminDashboard() {
           const result = await client.from('projects').insert(payload);
           error = result.error;
         }
-      } else {
+      } else if (activeTab === 'team_members') {
         const payload: Database['public']['Tables']['team_members']['Insert'] = {
           ...common,
           name: formValues.name.trim(),
@@ -404,6 +507,95 @@ export function AdminDashboard() {
           error = result.error;
         } else {
           const result = await client.from('team_members').insert(payload);
+          error = result.error;
+        }
+      } else if (activeTab === 'site_copy') {
+        const key = formValues.key.trim();
+        if (!/^[a-z0-9._-]+$/.test(key)) {
+          setErrorMessage('Content keys may use lowercase letters, numbers, dots, underscores, and hyphens.');
+          return;
+        }
+        const payload: Database['public']['Tables']['site_copy']['Insert'] = {
+          key,
+          section: formValues.section.trim(),
+          label: formValues.label.trim(),
+          value: formValues.value.trim(),
+          value_type: formValues.value_type as Tables<'site_copy'>['value_type'],
+          ...common,
+        };
+        if (editingId) {
+          const result = await client.from('site_copy').update(payload).eq('key', editingId);
+          error = result.error;
+        } else {
+          const result = await client.from('site_copy').insert(payload);
+          error = result.error;
+        }
+      } else if (activeTab === 'domains') {
+        const id = formValues.id.trim();
+        if (!/^[a-z0-9-]+$/.test(id)) {
+          setErrorMessage('Domain slugs may use lowercase letters, numbers, and hyphens.');
+          return;
+        }
+        const payload: Database['public']['Tables']['domains']['Insert'] = {
+          id,
+          code: formValues.code.trim(),
+          name: formValues.name.trim(),
+          short_desc: formValues.short_desc.trim(),
+          overview: formValues.overview.trim(),
+          accent: formValues.accent as Tables<'domains'>['accent'],
+          focus_areas: formValues.focus_areas.split(',').map((item) => item.trim()).filter(Boolean),
+          stack: formValues.stack.split(',').map((item) => item.trim()).filter(Boolean),
+          deliverables: formValues.deliverables.trim(),
+          ...common,
+        };
+        if (editingId) {
+          const result = await client.from('domains').update(payload).eq('id', editingId);
+          error = result.error;
+        } else {
+          const result = await client.from('domains').insert(payload);
+          error = result.error;
+        }
+      } else if (activeTab === 'impact_metrics') {
+        const rawValue = formValues.value.trim();
+        const value = rawValue === '' ? null : Number(rawValue);
+        if (value !== null && (!Number.isInteger(value) || value < 0)) {
+          setErrorMessage('Metric values must be non-negative whole numbers, or blank for a placeholder.');
+          return;
+        }
+        const payload: Database['public']['Tables']['impact_metrics']['Insert'] = {
+          id: formValues.id.trim(),
+          label: formValues.label.trim(),
+          value,
+          suffix: formValues.suffix.trim(),
+          placeholder_label: formValues.placeholder_label.trim(),
+          caption: formValues.caption.trim(),
+          ...common,
+        };
+        if (editingId) {
+          const result = await client.from('impact_metrics').update(payload).eq('id', editingId);
+          error = result.error;
+        } else {
+          const result = await client.from('impact_metrics').insert(payload);
+          error = result.error;
+        }
+      } else {
+        const payload: Database['public']['Tables']['timeline_milestones']['Insert'] = {
+          id: formValues.id.trim(),
+          cycle: formValues.cycle.trim(),
+          title: formValues.title.trim(),
+          summary: formValues.summary.trim(),
+          tag: formValues.tag.trim(),
+          is_placeholder: formValues.is_placeholder === 'true',
+          ...common,
+        };
+        if (editingId) {
+          const result = await client
+            .from('timeline_milestones')
+            .update(payload)
+            .eq('id', editingId);
+          error = result.error;
+        } else {
+          const result = await client.from('timeline_milestones').insert(payload);
           error = result.error;
         }
       }
@@ -429,12 +621,17 @@ export function AdminDashboard() {
     const client = supabase;
     const table = activeTab;
     try {
-      const { error } = await client.from(table).delete().eq('id', record.id);
+      const { error } =
+        table === 'site_copy'
+          ? await client.from('site_copy').delete().eq('key', contentIdentity(record))
+          : await client.from(table).delete().eq('id', contentIdentity(record));
       if (error) {
         setErrorMessage(`Unable to delete ${table} item: ${error.message}`);
         return;
       }
-      setContent((current) => current.filter((item) => item.id !== record.id));
+      setContent((current) =>
+        current.filter((item) => contentIdentity(item) !== contentIdentity(record))
+      );
       setNotice('Item deleted.');
     } catch (error) {
       setErrorMessage(`Unable to delete ${table} item: ${visibleError(error, 'Unknown error')}`);
@@ -443,7 +640,7 @@ export function AdminDashboard() {
 
   const editContent = (tab: ContentTab, record: ContentRecord) => {
     setActiveTab(tab);
-    setEditingId(record.id);
+    setEditingId(contentIdentity(record));
     setFormValues(valuesFromRecord(tab, record));
   };
 
@@ -614,10 +811,10 @@ export function AdminDashboard() {
               className={primaryButtonClass}
             >
               <Plus className="h-4 w-4" />
-              New {activeTab === 'team_members' ? 'team member' : activeTab.slice(0, -1)}
+              New {contentTypeLabel[activeTab]}
             </button>
             {content.map((record) => (
-              <article key={record.id} className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+              <article key={contentIdentity(record)} className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
                 <div className="min-w-0">
                   <h2 className="truncate font-medium text-white">{contentTitle(record)}</h2>
                   <p className="mt-1 font-mono text-[11px] text-slate-400">
@@ -700,14 +897,16 @@ export function AdminDashboard() {
                   <input
                     required={field.required}
                     type={
-                      field.name === 'sort_order'
+                      field.name === 'sort_order' || (activeTab === 'impact_metrics' && field.name === 'value')
                         ? 'number'
                         : field.name.endsWith('_url')
                           ? 'url'
                           : 'text'
                     }
-                    min={field.name === 'sort_order' ? 0 : undefined}
-                    step={field.name === 'sort_order' ? 1 : undefined}
+                    min={field.name === 'sort_order' || (activeTab === 'impact_metrics' && field.name === 'value') ? 0 : undefined}
+                    step={field.name === 'sort_order' || (activeTab === 'impact_metrics' && field.name === 'value') ? 1 : undefined}
+                    disabled={Boolean(editingId) && activeTab === 'site_copy' && field.name === 'key'}
+                    readOnly={Boolean(editingId) && activeTab !== 'site_copy' && field.name === 'id'}
                     value={formValues[field.name] ?? ''}
                     onChange={(event) =>
                       setFormValues((current) => ({ ...current, [field.name]: event.target.value }))
@@ -742,9 +941,28 @@ async function reloadContent(
     const { data, error } = await client.from('projects').select('*').order('sort_order');
     if (error) setErrorMessage(`Unable to refresh projects: ${error.message}`);
     else setContent(data ?? []);
-  } else {
+  } else if (tab === 'team_members') {
     const { data, error } = await client.from('team_members').select('*').order('sort_order');
     if (error) setErrorMessage(`Unable to refresh team members: ${error.message}`);
+    else setContent(data ?? []);
+  } else if (tab === 'site_copy') {
+    const { data, error } = await client.from('site_copy').select('*').order('sort_order');
+    if (error) setErrorMessage(`Unable to refresh site copy: ${error.message}`);
+    else setContent(data ?? []);
+  } else if (tab === 'domains') {
+    const { data, error } = await client.from('domains').select('*').order('sort_order');
+    if (error) setErrorMessage(`Unable to refresh domains: ${error.message}`);
+    else setContent(data ?? []);
+  } else if (tab === 'impact_metrics') {
+    const { data, error } = await client.from('impact_metrics').select('*').order('sort_order');
+    if (error) setErrorMessage(`Unable to refresh impact metrics: ${error.message}`);
+    else setContent(data ?? []);
+  } else {
+    const { data, error } = await client
+      .from('timeline_milestones')
+      .select('*')
+      .order('sort_order');
+    if (error) setErrorMessage(`Unable to refresh milestones: ${error.message}`);
     else setContent(data ?? []);
   }
 }
