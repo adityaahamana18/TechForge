@@ -242,8 +242,8 @@
   z-index: 5;
   top: 50%;
   left: 50%;
-  width: 148px;
-  height: 148px;
+  width: 160px;
+  height: 160px;
   transform: translate(-50%, -50%);
   transition: transform var(--forge-reveal-ms) cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -314,7 +314,7 @@
 }
 
 .phase-reveal .forge-logo-composite {
-  transform: translate(-50%, -165%) scale(0.58);
+  transform: translate(-50%, -175%) scale(0.54);
 }
 
 .phase-reveal .forge-logo-sweep {
@@ -572,7 +572,7 @@
 
 .phase-reduced .forge-logo-composite {
   opacity: 1;
-  transform: translate(-50%, -95%) scale(0.52);
+  transform: translate(-50%, -100%) scale(0.50);
   animation: forge-reduced-fade var(--forge-fade-ms) ease both;
 }
 
@@ -658,12 +658,12 @@
 }
 
 @keyframes forge-logo-fly {
-  0% { transform: translate(-50%, -165%) scale(0.58); }
+  0% { transform: translate(-50%, -175%) scale(0.54); }
   100% { transform: translate(calc(-50vw + 126px), calc(-50vh + 42px)) scale(0.16); }
 }
 
 @keyframes forge-logo-fly-mobile {
-  0% { transform: translate(-50%, -165%) scale(0.58); }
+  0% { transform: translate(-50%, -175%) scale(0.54); }
   100% { transform: translate(calc(-50vw + 46px), calc(-50vh + 40px)) scale(0.16); }
 }
 
