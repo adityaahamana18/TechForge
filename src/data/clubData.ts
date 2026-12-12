@@ -1,11 +1,4 @@
-export type DomainId =
-  | 'web'
-  | 'aiml'
-  | 'app'
-  | 'cp'
-  | 'security'
-  | 'cloud'
-  | 'design';
+export type DomainId = string;
 
 export interface NavItem {
   label: string;

@@ -2,6 +2,8 @@ export type ApplicationStatus = 'pending' | 'reviewed' | 'accepted' | 'rejected'
 export type EventStatus = 'upcoming' | 'past';
 export type EventCategory = 'Hackathon' | 'Workshop' | 'Competition' | 'Community Session';
 export type EventBannerTone = 'blue' | 'violet' | 'cyan' | 'indigo';
+export type DomainAccent = 'blue' | 'violet' | 'cyan';
+export type SiteCopyValueType = 'text' | 'textarea' | 'url' | 'email' | 'number';
 export type TeamCategory =
   | 'Faculty Coordinator'
   | 'Club Leadership'
@@ -86,9 +88,79 @@ type UserRole = {
   created_at: string;
 }
 
+type SiteCopyRecord = {
+  key: string;
+  section: string;
+  label: string;
+  value: string;
+  value_type: SiteCopyValueType;
+  is_published: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+type DomainRecord = {
+  id: string;
+  code: string;
+  name: string;
+  short_desc: string;
+  overview: string;
+  accent: DomainAccent;
+  focus_areas: string[];
+  stack: string[];
+  deliverables: string;
+  is_published: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+type ImpactMetricRecord = {
+  id: string;
+  label: string;
+  value: number | null;
+  suffix: string;
+  placeholder_label: string;
+  caption: string;
+  is_published: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+type TimelineMilestoneRecord = {
+  id: string;
+  cycle: string;
+  title: string;
+  summary: string;
+  tag: string;
+  is_placeholder: boolean;
+  is_published: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Database {
   public: {
     Tables: {
+      site_copy: Table<
+        SiteCopyRecord,
+        Omit<SiteCopyRecord, 'created_at' | 'updated_at'>
+      >;
+      domains: Table<
+        DomainRecord,
+        Omit<DomainRecord, 'created_at' | 'updated_at'>
+      >;
+      impact_metrics: Table<
+        ImpactMetricRecord,
+        Omit<ImpactMetricRecord, 'created_at' | 'updated_at'>
+      >;
+      timeline_milestones: Table<
+        TimelineMilestoneRecord,
+        Omit<TimelineMilestoneRecord, 'created_at' | 'updated_at'>
+      >;
       membership_applications: Table<
         MembershipApplication,
         Pick<MembershipApplication, 'full_name' | 'email' | 'branch_year' | 'domain'> &

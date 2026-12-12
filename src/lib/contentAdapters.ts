@@ -1,4 +1,11 @@
-import type { ClubEvent, ProjectItem, TeamMember } from '../data/clubData';
+import type {
+  ClubEvent,
+  DomainItem,
+  ImpactMetric,
+  ProjectItem,
+  TeamMember,
+  TimelineMilestone,
+} from '../data/clubData';
 import type { Tables } from './database.types';
 
 export function toClubEvent(record: Tables<'events'>): ClubEvent {
@@ -44,6 +51,42 @@ export function toTeamMember(record: Tables<'team_members'>): TeamMember {
     imageUrl: record.image_url ?? '',
     linkedinUrl: record.linkedin_url,
     githubUrl: record.github_url,
+    isPlaceholder: record.is_placeholder,
+  };
+}
+
+export function toDomainItem(record: Tables<'domains'>): DomainItem {
+  return {
+    id: record.id,
+    code: record.code,
+    name: record.name,
+    shortDesc: record.short_desc,
+    overview: record.overview,
+    accent: record.accent,
+    focusAreas: record.focus_areas,
+    stack: record.stack,
+    deliverables: record.deliverables,
+  };
+}
+
+export function toImpactMetric(record: Tables<'impact_metrics'>): ImpactMetric {
+  return {
+    id: record.id,
+    label: record.label,
+    value: record.value,
+    suffix: record.suffix,
+    placeholderLabel: record.placeholder_label,
+    caption: record.caption,
+  };
+}
+
+export function toTimelineMilestone(record: Tables<'timeline_milestones'>): TimelineMilestone {
+  return {
+    id: record.id,
+    cycle: record.cycle,
+    title: record.title,
+    summary: record.summary,
+    tag: record.tag,
     isPlaceholder: record.is_placeholder,
   };
 }
