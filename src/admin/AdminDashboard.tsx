@@ -7,6 +7,7 @@ import type {
   Tables,
 } from '../lib/database.types';
 import { supabase, supabaseSetupMessage } from '../lib/supabase';
+import { appPath } from '../lib/sitePaths';
 
 type AdminTab =
   | 'applications'
@@ -722,7 +723,7 @@ export function AdminDashboard() {
           <p className="mt-1 text-sm text-slate-400">{session.user.email}</p>
         </div>
         <div className="flex gap-2">
-          <a href="/" className={secondaryButtonClass}>
+          <a href={appPath('/')} className={secondaryButtonClass}>
             <ArrowLeft className="h-4 w-4" />
             Public site
           </a>

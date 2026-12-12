@@ -7,6 +7,7 @@ import type {
   TimelineMilestone,
 } from '../data/clubData';
 import type { Tables } from './database.types';
+import { assetPath } from './sitePaths';
 
 export function toClubEvent(record: Tables<'events'>): ClubEvent {
   return {
@@ -31,7 +32,9 @@ export function toProjectItem(record: Tables<'projects'>): ProjectItem {
     subtitle: record.subtitle,
     description: record.description,
     domain: record.domain,
-    coverImage: record.cover_image,
+    coverImage: record.cover_image.startsWith('/images/')
+      ? assetPath(record.cover_image)
+      : record.cover_image,
     stack: record.stack,
     githubUrl: record.github_url,
     liveUrl: record.live_url,

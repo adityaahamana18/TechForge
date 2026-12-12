@@ -17,6 +17,7 @@ import {
 import { aboutData, type DomainId } from '../data/clubData';
 import { MagneticButton } from '../components/MagneticButton';
 import { useSiteContent } from '../lib/SiteContentContext';
+import { appPath } from '../lib/sitePaths';
 
 const featureIcons = [Code2, BrainCircuit, Smartphone, Terminal, ShieldCheck, Cloud];
 const featureCopy: Record<DomainId, { title: string; description: string }> = {
@@ -195,7 +196,7 @@ export function HomeExperienceSection() {
               };
               return (
                 <Reveal key={domain.id} className="feature-reveal">
-                  <a className="feature-card" href="/domains" aria-label={`Explore ${content.title}`}>
+                  <a className="feature-card" href={appPath('/domains')} aria-label={`Explore ${content.title}`}>
                     <div className="feature-card-top">
                       <span className="feature-icon"><Icon size={20} strokeWidth={1.7} /></span>
                       <span className="feature-code">{domain.code}</span>
@@ -210,7 +211,7 @@ export function HomeExperienceSection() {
             })}
           </div>
           <div className="feature-more">
-            <a className="text-link" href="/domains">View all {domains.length} domains <ArrowRight size={16} /></a>
+            <a className="text-link" href={appPath('/domains')}>View all {domains.length} domains <ArrowRight size={16} /></a>
           </div>
         </div>
       </section>
@@ -243,7 +244,7 @@ export function HomeExperienceSection() {
                   'Join a project team, practise a skill, and review each other’s work. No prior experience is required.'
                 )}
               </p>
-              <a className="text-link" href="/about">About the club <ArrowRight size={16} /></a>
+              <a className="text-link" href={appPath('/about')}>About the club <ArrowRight size={16} /></a>
             </div>
             <div className="stats-grid">
               <div className="stat-card">
@@ -274,7 +275,7 @@ export function HomeExperienceSection() {
                 'Clone a repository, make one change, and ask a teammate to review it.'
               )}
             </p>
-            <a className="text-link" href="/projects">View projects <ArrowRight size={16} /></a>
+            <a className="text-link" href={appPath('/projects')}>View projects <ArrowRight size={16} /></a>
           </Reveal>
           <Reveal className="code-window-wrap">
             <div className="code-window">
@@ -308,10 +309,10 @@ export function HomeExperienceSection() {
           <h2>{copy('home.cta.heading', 'Build your first project with us')}</h2>
           <p>{copy('home.cta.description', 'Join a student team and learn by shipping small projects.')}</p>
           <div className="cta-actions">
-            <MagneticButton href="/join" variant="primary">
+            <MagneticButton href={appPath('/join')} variant="primary">
               Join TechForge
             </MagneticButton>
-            <MagneticButton href="/domains" variant="secondary">
+            <MagneticButton href={appPath('/domains')} variant="secondary">
               Browse domains
             </MagneticButton>
           </div>
@@ -319,7 +320,7 @@ export function HomeExperienceSection() {
             <a href="https://github.com/adityaahamana18/TechForge" target="_blank" rel="noopener noreferrer" aria-label="TechForge on GitHub">
               <Github size={17} />
             </a>
-            <a href="/about" aria-label="Read about TechForge"><BookOpen size={17} /></a>
+            <a href={appPath('/about')} aria-label="Read about TechForge"><BookOpen size={17} /></a>
             <a href="#live-terminal" aria-label="Jump to the live terminal"><Terminal size={17} /></a>
           </div>
         </Reveal>

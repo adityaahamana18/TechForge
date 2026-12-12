@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { appPath } from '../lib/sitePaths';
 
 interface MagneticButtonProps {
   children: ReactNode;
@@ -90,7 +91,7 @@ export function MagneticButton({
     >
       {href ? (
         <a
-          href={href}
+          href={appPath(href)}
           target={target}
           rel={rel}
           onClick={handleClick}

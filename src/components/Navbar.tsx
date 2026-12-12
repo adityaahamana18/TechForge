@@ -6,6 +6,7 @@ import { useModalBehavior } from '../lib/useModalBehavior';
 import { cn } from '../lib/utils';
 import { ForgeLogo } from './ForgeLogo';
 import { MagneticButton } from './MagneticButton';
+import { appPath, assetPath, currentAppPath } from '../lib/sitePaths';
 
 const primaryNavItems = [
   { label: 'About', href: '/about', id: 'about' },
@@ -17,7 +18,7 @@ const primaryNavItems = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  const pathname = currentAppPath(window.location.pathname).replace(/\/+$/, '') || '/';
   const activeId =
     pathname === '/join'
       ? 'join'
@@ -48,7 +49,7 @@ export function Navbar() {
         )}
       >
         <a
-          href="/"
+          href={appPath('/')}
           className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
           aria-label="TECHFORGE Home"
         >
@@ -61,7 +62,7 @@ export function Navbar() {
             return (
               <li key={item.id}>
                 <a
-                  href={item.href}
+                  href={appPath(item.href)}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
                     'relative inline-flex items-center rounded-lg px-3.5 py-2 text-sm font-medium text-[#A3ADBD] transition-colors duration-200 hover:text-[#F5F7FA] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-cyan-300',
@@ -84,7 +85,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <img
-            src="/images/mits-crest.png"
+            src={assetPath('/images/mits-crest.png')}
             alt="Madhav Institute of Technology and Science"
             className="h-8 w-auto object-contain sm:h-10"
           />
@@ -135,7 +136,7 @@ export function Navbar() {
                       transition={{ delay: idx * 0.03 }}
                     >
                       <a
-                        href={item.href}
+                        href={appPath(item.href)}
                         onClick={() => setMobileOpen(false)}
                         className={cn(
                           'flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors',

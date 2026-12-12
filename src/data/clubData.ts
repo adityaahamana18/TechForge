@@ -1,3 +1,5 @@
+import { appPath, assetPath } from '../lib/sitePaths';
+
 export type DomainId = string;
 
 export interface NavItem {
@@ -127,13 +129,13 @@ export const clubConfig = {
 } as const;
 
 export const navItems: NavItem[] = [
-  { label: 'Home', href: '/', id: 'home' },
-  { label: 'About', href: '/about', id: 'about' },
-  { label: 'Domains', href: '/domains', id: 'domains' },
-  { label: 'Events', href: '/events', id: 'events' },
-  { label: 'Projects', href: '/projects', id: 'projects' },
-  { label: 'Team', href: '/team', id: 'team' },
-  { label: 'Impact', href: '/impact', id: 'impact' },
+  { label: 'Home', href: appPath('/'), id: 'home' },
+  { label: 'About', href: appPath('/about'), id: 'about' },
+  { label: 'Domains', href: appPath('/domains'), id: 'domains' },
+  { label: 'Events', href: appPath('/events'), id: 'events' },
+  { label: 'Projects', href: appPath('/projects'), id: 'projects' },
+  { label: 'Team', href: appPath('/team'), id: 'team' },
+  { label: 'Impact', href: appPath('/impact'), id: 'impact' },
 ];
 
 export const heroData = {
@@ -147,11 +149,11 @@ export const heroData = {
     'Learn web development, AI, mobile apps, security, and cloud tools by building projects with students at MITS Gwalior.',
   primaryCta: {
     label: 'Join TechForge',
-    href: '/join',
+    href: appPath('/join'),
   },
   secondaryCta: {
     label: 'Explore domains',
-    href: '/domains',
+    href: appPath('/domains'),
   },
 };
 
@@ -403,7 +405,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Developed solely by TechForge, Centre for CST, for MITS Gwalior. Students can enter their enrollment number, exam date, and time slot to find their examination seat.',
     domain: 'Campus Utility',
-    coverImage: '/images/project-esitting.svg',
+    coverImage: assetPath('/images/project-esitting.svg'),
     stack: ['Student Portal', 'Seat Finder', 'MITS Gwalior'],
     githubUrl: null,
     liveUrl: 'https://mcq.esitting.mitsgwalior.in/',
@@ -419,7 +421,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Reference showcase architecture for a unified student-project deployment dashboard tracking container health, build pipelines, and service latency in real time.',
     domain: 'Cloud & DevOps',
-    coverImage: '/images/project-cloud.jpg',
+    coverImage: assetPath('/images/project-cloud.jpg'),
     stack: ['TypeScript', 'React', 'Docker', 'Go', 'Prometheus'],
     githubUrl: null,
     liveUrl: null,
@@ -435,7 +437,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Reference AI architecture exploring semantic indexing, citation-grounded Q&A, and interactive concept graphs for engineering coursework and labs.',
     domain: 'AI & Machine Learning',
-    coverImage: '/images/project-ai.jpg',
+    coverImage: assetPath('/images/project-ai.jpg'),
     stack: ['Python', 'PyTorch', 'FastAPI', 'pgvector', 'Next.js'],
     githubUrl: null,
     liveUrl: null,
@@ -451,7 +453,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Reference cybersecurity toolkit designed to inspect student web deployments for misconfigurations, exposed secrets, and TLS hygiene.',
     domain: 'Cybersecurity',
-    coverImage: '/images/project-security.jpg',
+    coverImage: assetPath('/images/project-security.jpg'),
     stack: ['Rust', 'Node.js', 'OWASP', 'Docker', 'Tailwind CSS'],
     githubUrl: null,
     liveUrl: null,
@@ -467,7 +469,7 @@ export const projectsData: ProjectItem[] = [
     description:
       'Reference mobile-first application concept connecting club members with workshop schedules, project teams, and real-time campus notices.',
     domain: 'App Development',
-    coverImage: '/images/project-mobile.jpg',
+    coverImage: assetPath('/images/project-mobile.jpg'),
     stack: ['React Native', 'TypeScript', 'Expo', 'PostgreSQL', 'Motion'],
     githubUrl: null,
     liveUrl: null,

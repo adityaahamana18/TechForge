@@ -17,6 +17,7 @@ import { JoinSection } from './sections/JoinSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { TeamSection } from './sections/TeamSection';
 import { SiteContentProvider } from './lib/SiteContentContext';
+import { appPath, currentAppPath } from './lib/sitePaths';
 
 type PageKey =
   | 'home'
@@ -52,7 +53,7 @@ const pageTitles: Record<PageKey, string> = {
 
 export function App() {
   const [ready, setReady] = useState(false);
-  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  const pathname = currentAppPath(window.location.pathname).replace(/\/+$/, '') || '/';
   const page = pageByPath.get(pathname);
 
   const handlePreloaderComplete = useCallback(() => {
@@ -115,7 +116,7 @@ export function App() {
                 Page not found
               </h1>
               <a
-                href="/"
+                href={appPath('/')}
                 className="mt-5 inline-flex text-sm text-emerald-300 hover:text-emerald-200"
               >
                 Return to the homepage
