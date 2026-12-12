@@ -480,15 +480,15 @@ export const projectsData: ProjectItem[] = [
 export const teamData: TeamMember[] = [
   {
     id: 'tm-faculty-01',
-    name: 'Faculty Coordinator — TBA',
-    initials: 'FC',
+    name: 'Dr. Abhishek Dixit',
+    initials: 'AD',
     role: 'Faculty Coordinator',
     domain: 'Institutional Guidance • MITS Gwalior',
     category: 'Faculty Coordinator',
     imageUrl: '',
     linkedinUrl: null,
     githubUrl: null,
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'tm-lead-01',
