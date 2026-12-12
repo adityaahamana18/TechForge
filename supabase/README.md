@@ -42,9 +42,3 @@ Repeat for each administrator. There is no public admin sign-up. Admins sign in 
 ## 5. Verify
 
 Run the app with `npm run dev`, submit a test membership application, then sign in at `/admin`. The dashboard can review applications and create, edit, publish, unpublish, and delete events, projects, team members, site copy, domains, impact metrics, and milestones. Published content is used by the public pages; drafts remain available only in the dashboard.
-
-## 6. Deploy the public site to GitHub Pages
-
-The `Deploy to GitHub Pages` workflow publishes the site when changes reach the `main` branch. In repository settings, open **Pages** and set the build source to **GitHub Actions**. The project site URL is `https://adityaahamana18.github.io/TechForge/`.
-
-To enable Supabase-backed admin sign-in on the hosted site, add repository **Actions variables** named `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under **Settings → Secrets and variables → Actions → Variables**, then rerun the deployment. These are public frontend values; never add a service-role key. In Supabase **Authentication → URL Configuration**, add `https://adityaahamana18.github.io/TechForge/` to the allowed redirect URLs.

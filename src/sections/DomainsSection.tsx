@@ -16,7 +16,6 @@ import type { DomainItem } from '../data/clubData';
 import { cardReveal, fadeInUp, FORGE_EASE, staggerContainer, viewportConfig } from '../lib/animations';
 import { useModalBehavior } from '../lib/useModalBehavior';
 import { useSiteContent } from '../lib/SiteContentContext';
-import { appPath } from '../lib/sitePaths';
 import { cn } from '../lib/utils';
 
 const domainIcons = new Map<string, typeof Globe>([
@@ -287,7 +286,7 @@ export function DomainsSection() {
                   Close
                 </button>
                 <a
-                  href={appPath('/join')}
+                  href="/join"
                   onClick={() => setSelectedDomain(null)}
                   className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-2 text-xs font-medium uppercase tracking-wider text-white hover:brightness-110"
                 >

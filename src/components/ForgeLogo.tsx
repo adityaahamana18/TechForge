@@ -1,5 +1,4 @@
 import { cn } from '../lib/utils';
-import { assetPath } from '../lib/sitePaths';
 
 interface ForgeLogoProps {
   className?: string;
@@ -21,7 +20,7 @@ export function ForgeLogo({
           iconSize
         )}
       >
-        <img src={assetPath('/images/techforge-crest.png')} alt="" className="h-full w-full object-cover" />
+        <img src="/images/techforge-crest.png" alt="" className="h-full w-full object-cover" />
       </div>
 
       <div className="flex flex-col leading-none">

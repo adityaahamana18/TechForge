@@ -3,7 +3,6 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  base: process.env.GITHUB_PAGES === 'true' ? '/TechForge/' : '/',
   plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {

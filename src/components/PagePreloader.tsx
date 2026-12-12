@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { assetPath } from '../lib/sitePaths';
 
 interface PagePreloaderProps {
   onComplete: () => void;
@@ -73,7 +72,7 @@ function LogoPiece({ corner, color }: { corner: LogoPieceCorner; color: string }
         </defs>
         <g clipPath={`url(#forge-clip-${corner})`}>
           <image
-            href={assetPath('/images/techforge-crest.png')}
+            href="/images/techforge-crest.png"
             x="0"
             y="0"
             width="100"
