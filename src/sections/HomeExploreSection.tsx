@@ -24,7 +24,7 @@ export function HomeExploreSection() {
               {aboutData.storyBody}
             </p>
             <a
-              href="/about"
+              href="#about"
               className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-emerald-300 transition-colors hover:text-emerald-200"
             >
               More about the club
@@ -43,7 +43,7 @@ export function HomeExploreSection() {
               Explore an area that interests you, learn alongside other students, and build at your own pace.
             </p>
             <a
-              href="/domains"
+              href="#domains"
               className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-emerald-300 transition-colors hover:text-emerald-200"
             >
               Explore the domains
@@ -63,7 +63,7 @@ export function HomeExploreSection() {
               </h2>
             </div>
             <a
-              href="/domains"
+              href="#domains"
               className="inline-flex items-center gap-2 text-sm font-medium text-emerald-300 transition-colors hover:text-emerald-200"
             >
               See all {domainsData.length} areas
@@ -75,7 +75,7 @@ export function HomeExploreSection() {
             {domainsData.slice(0, 3).map((domain) => (
               <a
                 key={domain.id}
-                href="/domains"
+                href="#domains"
                 className="forge-card group rounded-xl border p-5 transition-transform hover:-translate-y-0.5"
               >
                 <div className="flex items-center justify-between gap-3">
@@ -103,7 +103,7 @@ export function HomeExploreSection() {
               </h2>
             </div>
             <a
-              href="/join"
+              href="#join"
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-amber-500 px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
             >
               Join TechForge
@@ -117,7 +117,7 @@ export function HomeExploreSection() {
               .map((item) => (
                 <a
                   key={item.id}
-                  href={item.href}
+                  href={`#${item.id}`}
                   className="forge-card group rounded-xl border p-5 transition-transform hover:-translate-y-0.5"
                 >
                   <div className="flex items-center justify-between gap-3">
