@@ -147,11 +147,11 @@ export const heroData = {
     'Learn web development, AI, mobile apps, security, and cloud tools by building projects with students at MITS Gwalior.',
   primaryCta: {
     label: 'Join TechForge',
-    href: '/join',
+    href: '#join',
   },
   secondaryCta: {
     label: 'Explore domains',
-    href: '/domains',
+    href: '#domains',
   },
 };
 
