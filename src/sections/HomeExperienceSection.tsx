@@ -14,8 +14,9 @@ import {
   Smartphone,
   Terminal,
 } from 'lucide-react';
-import { aboutData, domainsData, type DomainId } from '../data/clubData';
+import { aboutData, type DomainId } from '../data/clubData';
 import { MagneticButton } from '../components/MagneticButton';
+import { useSiteContent } from '../lib/SiteContentContext';
 
 const featureIcons = [Code2, BrainCircuit, Smartphone, Terminal, ShieldCheck, Cloud];
 const featureCopy: Record<DomainId, { title: string; description: string }> = {
@@ -143,11 +144,16 @@ function CountUp({ value, suffix = '' }: { value: number; suffix?: string }) {
 }
 
 export function HomeExperienceSection() {
+  const { copy, domains } = useSiteContent();
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const copyTimer = useRef<number | null>(null);
   const codeSample = `const techForge = {\n  home: "MITS Gwalior",\n  learn: "together",\n  build: (idea) => makeSomethingReal(idea),\n};\n\ntechForge.build(yourNextIdea);`;
-  const domains = domainsData.slice(0, 6);
+  const featuredDomains = domains.slice(0, 6);
+  const stackItems = copy(
+    'home.tools.stack',
+    techStack.join(', ')
+  ).split(',').map((item) => item.trim()).filter(Boolean);
 
   useEffect(() => () => {
     if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
@@ -171,16 +177,22 @@ export function HomeExperienceSection() {
         <div className="home-container">
           <Reveal className="section-heading">
             <p className="eyebrow"><span /> TECHFORGE LEARNING AREAS</p>
-            <h2>Seven ways to start building</h2>
+            <h2>{copy('home.features.heading', 'Seven ways to start building')}</h2>
             <p className="section-intro">
-              Choose a subject, work through practical exercises, and ask other students for help.
+              {copy(
+                'home.features.description',
+                'Choose a subject, work through practical exercises, and ask other students for help.'
+              )}
             </p>
           </Reveal>
 
           <div className="feature-grid">
-            {domains.map((domain, index) => {
+            {featuredDomains.map((domain, index) => {
               const Icon = featureIcons[index] ?? Palette;
-              const content = featureCopy[domain.id];
+              const content = featureCopy[domain.id] ?? {
+                title: domain.name,
+                description: domain.shortDesc,
+              };
               return (
                 <Reveal key={domain.id} className="feature-reveal">
                   <a className="feature-card" href="/domains" aria-label={`Explore ${content.title}`}>
@@ -198,7 +210,7 @@ export function HomeExperienceSection() {
             })}
           </div>
           <div className="feature-more">
-            <a className="text-link" href="/domains">View all {domainsData.length} domains <ArrowRight size={16} /></a>
+            <a className="text-link" href="/domains">View all {domains.length} domains <ArrowRight size={16} /></a>
           </div>
         </div>
       </section>
@@ -206,11 +218,11 @@ export function HomeExperienceSection() {
       <section className="stack-section" aria-label="Technology interests">
         <div className="home-container stack-heading">
           <span className="eyebrow"><span /> TOOLS WE USE</span>
-          <p>The languages and tools change with each project.</p>
+          <p>{copy('home.tools.description', 'The languages and tools change with each project.')}</p>
         </div>
         <div className="marquee-clip" aria-hidden="true">
           <div className="tech-marquee">
-            {[...techStack, ...techStack].map((tech, index) => (
+            {[...stackItems, ...stackItems].map((tech, index) => (
               <span className="tech-word" key={`${tech}-${index}`}>
                 <i />{tech}
               </span>
@@ -224,15 +236,18 @@ export function HomeExperienceSection() {
           <Reveal className="stats-layout">
             <div className="stats-copy">
               <p className="eyebrow"><span /> HOW TECHFORGE WORKS</p>
-              <h2>Learn with people who build</h2>
+              <h2>{copy('home.about.heading', 'Learn with people who build')}</h2>
               <p>
-                Join a project team, practise a skill, and review each other’s work. No prior experience is required.
+                {copy(
+                  'home.about.description',
+                  'Join a project team, practise a skill, and review each other’s work. No prior experience is required.'
+                )}
               </p>
               <a className="text-link" href="/about">About the club <ArrowRight size={16} /></a>
             </div>
             <div className="stats-grid">
               <div className="stat-card">
-                <strong><CountUp value={domainsData.length} /></strong>
+                <strong><CountUp value={domains.length} /></strong>
                 <span>learning domains</span>
               </div>
               <div className="stat-card">
@@ -252,9 +267,12 @@ export function HomeExperienceSection() {
         <div className="home-container code-layout">
           <Reveal className="code-copy">
             <p className="eyebrow"><span /> YOUR FIRST PROJECT</p>
-            <h2>Start with a small build</h2>
+            <h2>{copy('home.code.heading', 'Start with a small build')}</h2>
             <p>
-              Clone a repository, make one change, and ask a teammate to review it.
+              {copy(
+                'home.code.description',
+                'Clone a repository, make one change, and ask a teammate to review it.'
+              )}
             </p>
             <a className="text-link" href="/projects">View projects <ArrowRight size={16} /></a>
           </Reveal>
@@ -287,8 +305,8 @@ export function HomeExperienceSection() {
         <Reveal className="home-container cta-card">
           <div className="cta-orb" aria-hidden="true" />
           <p className="eyebrow"><span /> MITS GWALIOR</p>
-          <h2>Build your first project with us</h2>
-          <p>Join a student team and learn by shipping small projects.</p>
+          <h2>{copy('home.cta.heading', 'Build your first project with us')}</h2>
+          <p>{copy('home.cta.description', 'Join a student team and learn by shipping small projects.')}</p>
           <div className="cta-actions">
             <MagneticButton href="/join" variant="primary">
               Join TechForge

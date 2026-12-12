@@ -14,6 +14,7 @@ import { cardReveal, fadeInUp, FORGE_EASE, staggerContainer, viewportConfig } fr
 import { useModalBehavior } from '../lib/useModalBehavior';
 import { toClubEvent } from '../lib/contentAdapters';
 import { supabase } from '../lib/supabase';
+import { useSiteContent } from '../lib/SiteContentContext';
 import { cn } from '../lib/utils';
 
 type FilterTab = 'All' | 'Upcoming' | 'Past' | EventCategory;
@@ -36,6 +37,7 @@ const bannerGradients: Record<ClubEvent['bannerTone'], string> = {
 };
 
 export function EventsSection() {
+  const { copy } = useSiteContent();
   const [events, setEvents] = useState(eventsData);
   const [loadError, setLoadError] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterTab>('All');
@@ -121,13 +123,16 @@ export function EventsSection() {
               variants={fadeInUp}
               className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]"
             >
-              Meet, learn and build together.
+              {copy('events.heading', 'Meet, learn and build together.')}
             </motion.h2>
             <motion.p
               variants={fadeInUp}
               className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base"
             >
-              Workshops, meetups and other club events will be listed here once dates are confirmed.
+              {copy(
+                'events.description',
+                'Workshops, meetups and other club events will be listed here once dates are confirmed.'
+              )}
             </motion.p>
           </div>
 

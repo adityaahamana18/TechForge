@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Milestone, TrendingUp } from 'lucide-react';
-import { impactMetrics, timelineMilestones } from '../data/clubData';
 import { fadeInUp, staggerContainer, viewportConfig } from '../lib/animations';
+import { useSiteContent } from '../lib/SiteContentContext';
 
 interface AnimatedCounterProps {
   value: number | null;
@@ -69,9 +69,10 @@ function AnimatedCounter({
 }
 
 export function ImpactSection() {
+  const { copy, metrics, milestones } = useSiteContent();
   const timelineRef = useRef<HTMLDivElement>(null);
-  const publishedMetrics = impactMetrics.filter((metric) => metric.value !== null);
-  const publishedMilestones = timelineMilestones.filter((item) => !item.isPlaceholder);
+  const publishedMetrics = metrics;
+  const publishedMilestones = milestones.filter((item) => !item.isPlaceholder);
 
   const scrollTimeline = (dir: 'left' | 'right') => {
     if (!timelineRef.current) return;
@@ -106,7 +107,7 @@ export function ImpactSection() {
               variants={fadeInUp}
               className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]"
             >
-              One step at a time.
+              {copy('impact.heading', 'One step at a time.')}
             </motion.h2>
           </div>
 
@@ -114,7 +115,10 @@ export function ImpactSection() {
             variants={fadeInUp}
             className="max-w-md text-sm leading-relaxed text-slate-300 sm:text-base"
           >
-            We’ll share club stats and milestones here as they are confirmed.
+            {copy(
+              'impact.description',
+              'We’ll share club stats and milestones here as they are confirmed.'
+            )}
           </motion.p>
         </motion.div>
 

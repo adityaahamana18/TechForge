@@ -3,10 +3,30 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { Compass, Cpu, GitBranch, Layers, Target } from 'lucide-react';
 import { aboutData } from '../data/clubData';
 import { fadeInUp, staggerContainer, viewportConfig } from '../lib/animations';
+import { useSiteContent } from '../lib/SiteContentContext';
 
 export function AboutSection() {
+  const { copy } = useSiteContent();
   const sectionRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
+  const content = {
+    eyebrow: copy('about.eyebrow', aboutData.eyebrow),
+    heading: copy('about.heading', aboutData.heading),
+    storyLead: copy('about.story_lead', aboutData.storyLead),
+    storyBody: copy('about.story_body', aboutData.storyBody),
+    mission: {
+      title: copy('about.mission.title', aboutData.mission.title),
+      description: copy('about.mission.description', aboutData.mission.description),
+    },
+    vision: {
+      title: copy('about.vision.title', aboutData.vision.title),
+      description: copy('about.vision.description', aboutData.vision.description),
+    },
+    pillars: aboutData.pillars.map((pillar, index) => ({
+      title: copy(`about.pillar.${index + 1}.title`, pillar.title),
+      detail: copy(`about.pillar.${index + 1}.detail`, pillar.detail),
+    })),
+  };
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -39,14 +59,14 @@ export function AboutSection() {
             className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.22em] text-emerald-300"
           >
             <span className="h-px w-6 bg-emerald-400/70" />
-            {aboutData.eyebrow}
+            {content.eyebrow}
           </motion.span>
 
           <motion.h2
             variants={fadeInUp}
             className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]"
           >
-            {aboutData.heading}
+            {content.heading}
           </motion.h2>
         </motion.div>
 
@@ -63,13 +83,13 @@ export function AboutSection() {
                 variants={fadeInUp}
                 className="text-lg font-medium leading-relaxed text-slate-100 sm:text-xl"
               >
-                {aboutData.storyLead}
+                {content.storyLead}
               </motion.p>
               <motion.p
                 variants={fadeInUp}
                 className="text-base leading-relaxed text-slate-300"
               >
-                {aboutData.storyBody}
+                {content.storyBody}
               </motion.p>
             </div>
 
@@ -138,10 +158,10 @@ export function AboutSection() {
                   <Target className="h-5 w-5" />
                 </div>
                 <h3 className="font-display text-lg font-semibold text-white">
-                  {aboutData.mission.title}
+                  {content.mission.title}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                  {aboutData.mission.description}
+                  {content.mission.description}
                 </p>
               </motion.article>
 
@@ -153,17 +173,17 @@ export function AboutSection() {
                   <Compass className="h-5 w-5" />
                 </div>
                 <h3 className="font-display text-lg font-semibold text-white">
-                  {aboutData.vision.title}
+                  {content.vision.title}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                  {aboutData.vision.description}
+                  {content.vision.description}
                 </p>
               </motion.article>
             </div>
 
             {/* Editorial horizontal-rule list for distinct visual rhythm */}
             <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-              {aboutData.pillars.map((pillar) => (
+              {content.pillars.map((pillar) => (
                 <motion.div
                   key={pillar.title}
                   variants={fadeInUp}

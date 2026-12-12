@@ -5,6 +5,7 @@ import { teamData, type TeamCategory } from '../data/clubData';
 import { cardReveal, fadeInUp, staggerContainer, viewportConfig } from '../lib/animations';
 import { toTeamMember } from '../lib/contentAdapters';
 import { supabase } from '../lib/supabase';
+import { useSiteContent } from '../lib/SiteContentContext';
 import { cn } from '../lib/utils';
 
 type TeamFilter = 'All' | TeamCategory;
@@ -19,6 +20,7 @@ const teamCategories: TeamFilter[] = [
 ];
 
 export function TeamSection() {
+  const { copy } = useSiteContent();
   const [team, setTeam] = useState(teamData);
   const [loadError, setLoadError] = useState('');
   const [activeCategory, setActiveCategory] = useState<TeamFilter>('All');
@@ -91,13 +93,13 @@ export function TeamSection() {
               className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.22em] text-emerald-300"
             >
               <span className="h-px w-6 bg-emerald-400/70" />
-              The team
+              {copy('team.eyebrow', 'The team')}
             </motion.span>
             <motion.h2
               variants={fadeInUp}
               className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]"
             >
-              Meet the people behind TechForge.
+              {copy('team.heading', 'Meet the people behind TechForge.')}
             </motion.h2>
           </div>
 
@@ -105,7 +107,10 @@ export function TeamSection() {
             variants={fadeInUp}
             className="max-w-md text-sm leading-relaxed text-slate-300 sm:text-base"
           >
-            We’ll introduce our coordinators and team members here when their profiles are ready.
+            {copy(
+              'team.description',
+              'We’ll introduce our coordinators and team members here when their profiles are ready.'
+            )}
           </motion.p>
         </motion.div>
 

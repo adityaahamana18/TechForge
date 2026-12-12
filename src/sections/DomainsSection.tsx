@@ -12,20 +12,21 @@ import {
   Smartphone,
   X,
 } from 'lucide-react';
-import { domainsData, type DomainId, type DomainItem } from '../data/clubData';
+import type { DomainItem } from '../data/clubData';
 import { cardReveal, fadeInUp, FORGE_EASE, staggerContainer, viewportConfig } from '../lib/animations';
 import { useModalBehavior } from '../lib/useModalBehavior';
+import { useSiteContent } from '../lib/SiteContentContext';
 import { cn } from '../lib/utils';
 
-const domainIcons: Record<DomainId, typeof Globe> = {
-  web: Globe,
-  aiml: BrainCircuit,
-  app: Smartphone,
-  cp: Binary,
-  security: ShieldCheck,
-  cloud: CloudCog,
-  design: PenTool,
-};
+const domainIcons = new Map<string, typeof Globe>([
+  ['web', Globe],
+  ['aiml', BrainCircuit],
+  ['app', Smartphone],
+  ['cp', Binary],
+  ['security', ShieldCheck],
+  ['cloud', CloudCog],
+  ['design', PenTool],
+]);
 
 const accentMap = {
   blue: {
@@ -49,6 +50,7 @@ const accentMap = {
 };
 
 export function DomainsSection() {
+  const { copy, domains } = useSiteContent();
   const [selectedDomain, setSelectedDomain] = useState<DomainItem | null>(null);
   useModalBehavior(Boolean(selectedDomain), () => setSelectedDomain(null));
 
@@ -82,7 +84,7 @@ export function DomainsSection() {
               variants={fadeInUp}
               className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]"
             >
-              Find your area.
+              {copy('domains.heading', 'Find your area.')}
             </motion.h2>
           </div>
 
@@ -90,7 +92,10 @@ export function DomainsSection() {
             variants={fadeInUp}
             className="max-w-md text-sm leading-relaxed text-slate-300 sm:text-base"
           >
-            Pick an area that interests you to see what you can learn and which tools you might use.
+            {copy(
+              'domains.description',
+              'Pick an area that interests you to see what you can learn and which tools you might use.'
+            )}
           </motion.p>
         </motion.div>
 
@@ -101,8 +106,8 @@ export function DomainsSection() {
           viewport={viewportConfig}
           className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3"
         >
-          {domainsData.map((domain, index) => {
-            const Icon = domainIcons[domain.id];
+          {domains.map((domain, index) => {
+            const Icon = domainIcons.get(domain.id) ?? Globe;
             const palette = accentMap[domain.accent];
             const isSeventh = index === 6;
 

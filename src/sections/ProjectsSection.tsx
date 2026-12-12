@@ -6,9 +6,11 @@ import { cardReveal, fadeInUp, FORGE_EASE, staggerContainer, viewportConfig } fr
 import { useModalBehavior } from '../lib/useModalBehavior';
 import { toProjectItem } from '../lib/contentAdapters';
 import { supabase } from '../lib/supabase';
+import { useSiteContent } from '../lib/SiteContentContext';
 import { cn } from '../lib/utils';
 
 export function ProjectsSection() {
+  const { copy } = useSiteContent();
   const [projects, setProjects] = useState(projectsData);
   const [loadError, setLoadError] = useState('');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -84,7 +86,7 @@ export function ProjectsSection() {
               variants={fadeInUp}
               className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]"
             >
-              Projects made by students.
+              {copy('projects.heading', 'Projects made by students.')}
             </motion.h2>
           </div>
 
@@ -92,7 +94,10 @@ export function ProjectsSection() {
             variants={fadeInUp}
             className="max-w-md text-sm leading-relaxed text-slate-300 sm:text-base"
           >
-            Explore projects built by TechForge for students and the MITS community.
+            {copy(
+              'projects.description',
+              'Explore projects built by TechForge for students and the MITS community.'
+            )}
           </motion.p>
         </motion.div>
 

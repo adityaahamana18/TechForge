@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -12,9 +12,10 @@ import {
   X,
 } from 'lucide-react';
 import { MagneticButton } from '../components/MagneticButton';
-import { communityLinks, domainsData, type SocialLinkConfig } from '../data/clubData';
+import { communityLinks, type SocialLinkConfig } from '../data/clubData';
 import { fadeInUp, FORGE_EASE, staggerContainer, viewportConfig } from '../lib/animations';
 import { useModalBehavior } from '../lib/useModalBehavior';
+import { useSiteContent } from '../lib/SiteContentContext';
 import { supabase, supabaseSetupMessage } from '../lib/supabase';
 
 const channelIcons: Record<SocialLinkConfig['id'], typeof UserPlus> = {
@@ -26,14 +27,31 @@ const channelIcons: Record<SocialLinkConfig['id'], typeof UserPlus> = {
 };
 
 export function JoinSection() {
+  const { copy, domains } = useSiteContent();
   const [modalOpen, setModalOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [fullName, setFullName] = useState('');
   const [branchYear, setBranchYear] = useState('');
-  const [selectedDomain, setSelectedDomain] = useState(domainsData[0].name);
+  const [selectedDomain, setSelectedDomain] = useState('');
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const joinLinks = communityLinks.map((channel) => ({
+    ...channel,
+    label: copy(`social.${channel.id}.label`, channel.label),
+    handle: copy(`social.${channel.id}.handle`, channel.handle),
+    description: copy(`social.${channel.id}.description`, channel.description),
+    url:
+      channel.id === 'registration'
+        ? channel.url
+        : copy(`social.${channel.id}.url`, channel.url ?? '') || null,
+  }));
+
+  useEffect(() => {
+    if (!domains.some((domain) => domain.name === selectedDomain)) {
+      setSelectedDomain(domains[0]?.name ?? '');
+    }
+  }, [domains, selectedDomain]);
 
   const resetModal = () => {
     setModalOpen(false);
@@ -113,21 +131,24 @@ export function JoinSection() {
                 variants={fadeInUp}
                 className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-200"
               >
-                JOIN TECHFORGE
+                {copy('join.eyebrow', 'JOIN TECHFORGE')}
               </motion.span>
 
               <motion.h2
                 variants={fadeInUp}
                 className="mt-5 font-display text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.06]"
               >
-                Let’s build together.
+                {copy('join.heading', 'Build with TechForge.')}
               </motion.h2>
 
               <motion.p
                 variants={fadeInUp}
                 className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
               >
-                New to technology or already working on something? Join MITS students who are learning, sharing ideas, and building projects together.
+                {copy(
+                  'join.description',
+                  'Join a student team and learn by shipping small projects.'
+                )}
               </motion.p>
 
               <motion.div variants={fadeInUp} className="mt-8 flex flex-wrap items-center gap-4">
@@ -144,7 +165,7 @@ export function JoinSection() {
                 <span className="text-emerald-300">MITS Gwalior</span>
               </div>
 
-              {communityLinks.filter((channel) => channel.url !== null).map((channel) => {
+              {joinLinks.filter((channel) => channel.url !== null).map((channel) => {
                 const Icon = channelIcons[channel.id];
                 const isModalLink = channel.url === '#join-modal';
 
@@ -331,7 +352,7 @@ export function JoinSection() {
                         onChange={(e) => setSelectedDomain(e.target.value)}
                         className="w-full rounded-xl border border-white/12 bg-[#0f1320] px-4 py-2.5 text-sm text-white focus:border-blue-400 focus:outline-none"
                       >
-                        {domainsData.map((d) => (
+                        {domains.map((d) => (
                           <option key={d.id} value={d.name}>
                             {d.name}
                           </option>

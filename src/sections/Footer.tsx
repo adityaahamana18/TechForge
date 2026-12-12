@@ -1,6 +1,7 @@
 import { Github, Instagram, Linkedin, Mail, MapPin, MessageSquare } from 'lucide-react';
 import { ForgeLogo } from '../components/ForgeLogo';
 import { clubConfig, communityLinks, navItems } from '../data/clubData';
+import { useSiteContent } from '../lib/SiteContentContext';
 
 const footerSocialIcons = {
   whatsapp: MessageSquare,
@@ -14,10 +15,25 @@ interface FooterProps {
 }
 
 export function Footer({ minimal = false }: FooterProps) {
-  const socials = communityLinks.filter(
-    (item): item is typeof item & { id: keyof typeof footerSocialIcons; url: string } =>
-      item.id !== 'registration' && item.url !== null
-  );
+  const { copy } = useSiteContent();
+  const name = copy('global.name', clubConfig.name);
+  const institution = copy('global.institution', clubConfig.institution);
+  const institutionShort = copy('global.institution_short', clubConfig.institutionShort);
+  const eyebrow = copy('global.eyebrow', clubConfig.eyebrow);
+  const tagline = copy('global.tagline', clubConfig.tagline);
+  const email = copy('global.email', clubConfig.email ?? '');
+  const location = copy('global.location', clubConfig.location);
+  const yearValue = Number(copy('global.copyright_year', String(clubConfig.copyrightYear)));
+  const copyrightYear = Number.isInteger(yearValue) && yearValue > 0
+    ? yearValue
+    : clubConfig.copyrightYear;
+  const socials = communityLinks.flatMap((item) => {
+    if (item.id === 'registration') return [];
+    const url = copy(`social.${item.id}.url`, item.url ?? '');
+    return url
+      ? [{ ...item, url, label: copy(`social.${item.id}.label`, item.label) }]
+      : [];
+  });
 
   const footerNav = [...navItems, { label: 'Join Us', href: '/join', id: 'join' }];
 
@@ -32,7 +48,7 @@ export function Footer({ minimal = false }: FooterProps) {
               return item ? <a href={item.href} key={item.id}>{item.label}</a> : null;
             })}
           </nav>
-          <p>&copy; {clubConfig.copyrightYear} TECHFORGE · MITS GWALIOR</p>
+          <p>&copy; {copyrightYear} {name} · {institutionShort}</p>
         </div>
       </footer>
     );
@@ -48,11 +64,11 @@ export function Footer({ minimal = false }: FooterProps) {
             </a>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-400">
               A student club at{' '}
-              <span className="text-slate-200">{clubConfig.institution}</span>{' '}
+              <span className="text-slate-200">{institution}</span>{' '}
               where students learn, share ideas, and build together.
             </p>
             <p className="mt-5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
-              {clubConfig.tagline}
+              {tagline}
             </p>
           </div>
 
@@ -81,16 +97,16 @@ export function Footer({ minimal = false }: FooterProps) {
             <div className="mt-4 space-y-2.5 text-sm text-slate-400">
               <p className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
-                <span>{clubConfig.location}</span>
+                <span>{location}</span>
               </p>
-              {clubConfig.email && (
+              {email && (
                 <p className="flex items-center gap-2.5">
                   <Mail className="h-4 w-4 shrink-0 text-violet-400" />
                   <a
-                    href={`mailto:${clubConfig.email}`}
+                    href={`mailto:${email}`}
                     className="transition-colors hover:text-white"
                   >
-                    {clubConfig.email}
+                    {email}
                   </a>
                 </p>
               )}
@@ -99,6 +115,7 @@ export function Footer({ minimal = false }: FooterProps) {
             {socials.length > 0 && (
               <div className="mt-5 flex flex-wrap gap-2.5">
               {socials.map((social) => {
+                if (social.id === 'registration') return null;
                 const Icon = footerSocialIcons[social.id];
                 return (
                   <a
@@ -120,10 +137,10 @@ export function Footer({ minimal = false }: FooterProps) {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/[0.07] pt-8 text-xs text-slate-400 sm:flex-row sm:items-center">
           <p>
-            &copy; {clubConfig.copyrightYear} {clubConfig.name} — {clubConfig.institution}. All rights reserved.
+            &copy; {copyrightYear} {name} — {institution}. All rights reserved.
           </p>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400">
-            {clubConfig.eyebrow}
+            {eyebrow}
           </p>
         </div>
       </div>

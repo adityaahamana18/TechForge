@@ -5,6 +5,7 @@ import { MagneticButton } from '../components/MagneticButton';
 import { SystemMonitor } from '../components/AmbientBackground';
 import { heroData } from '../data/clubData';
 import { FORGE_EASE } from '../lib/animations';
+import { useSiteContent } from '../lib/SiteContentContext';
 
 const terminalRuns = [
   { command: 'git status --short', output: 'src/  public/  package.json' },
@@ -17,8 +18,14 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ ready }: HeroSectionProps) {
+  const { copy } = useSiteContent();
   const reduced = useReducedMotion();
   const [commandIndex, setCommandIndex] = useState(0);
+  const headlineLines = [
+    copy('home.hero.line_1', heroData.headlineLines[0]),
+    copy('home.hero.line_2', heroData.headlineLines[1]),
+  ];
+  const highlightedWord = copy('home.hero.highlight', heroData.highlightedWord);
 
   useEffect(() => {
     if (reduced) return;
@@ -29,7 +36,7 @@ export function HeroSection({ ready }: HeroSectionProps) {
   }, [reduced]);
 
   const renderHeadlineLine = (line: string) => {
-    const keyword = heroData.highlightedWord;
+    const keyword = highlightedWord;
     if (!line.includes(keyword)) return line;
     const parts = line.split(keyword);
     return (
@@ -52,22 +59,33 @@ export function HeroSection({ ready }: HeroSectionProps) {
           transition={{ duration: 0.65, ease: FORGE_EASE }}
           className="hero-copy"
         >
-          <div className="hero-eyebrow"><span className="status-dot" />{heroData.eyebrow}</div>
+          <div className="hero-eyebrow">
+            <span className="status-dot" />
+            {copy('home.hero.eyebrow', heroData.eyebrow)}
+          </div>
           <h1 className="hero-title">
-            {heroData.headlineLines.map((line) => (
+            {headlineLines.map((line) => (
               <span key={line}>
                 {renderHeadlineLine(line)}
               </span>
             ))}
           </h1>
-          <p className="hero-description">{heroData.supportingText}</p>
+          <p className="hero-description">
+            {copy('home.hero.description', heroData.supportingText)}
+          </p>
 
           <div className="hero-actions">
-            <MagneticButton href={heroData.primaryCta.href} variant="primary">
-              {heroData.primaryCta.label}<ArrowRight size={16} />
+            <MagneticButton
+              href={copy('home.hero.primary_href', heroData.primaryCta.href)}
+              variant="primary"
+            >
+              {copy('home.hero.primary_label', heroData.primaryCta.label)}<ArrowRight size={16} />
             </MagneticButton>
-            <MagneticButton href={heroData.secondaryCta.href} variant="secondary">
-              {heroData.secondaryCta.label}
+            <MagneticButton
+              href={copy('home.hero.secondary_href', heroData.secondaryCta.href)}
+              variant="secondary"
+            >
+              {copy('home.hero.secondary_label', heroData.secondaryCta.label)}
             </MagneticButton>
           </div>
 
