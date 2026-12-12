@@ -388,12 +388,10 @@
   height: 1.04em;
   place-items: center;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 11vw, 10rem);
-  font-weight: 800;
-  font-variation-settings: "wdth" 125;
-  letter-spacing: 0.04em;
-  line-height: 0.98;
-  color: var(--forge-text);
+  font-size: clamp(3rem, 12vw, 11rem);
+  font-weight: 700;
+  letter-spacing: 0.105em;
+  line-height: 1;
   overflow: hidden;
 }
 
@@ -407,7 +405,6 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  color: var(--forge-text);
 }
 
 .forge-word-top {
@@ -420,11 +417,18 @@
 
 .forge-letter {
   display: inline-block;
-  color: inherit;
+  color: transparent;
+  background: linear-gradient(105deg, #00e5ff 4%, #f5f7fa 35%, #b69fff 63%, #7c5cff 82%, #ff2e97 100%);
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .phase-reveal .forge-word-door .forge-letter {
-  animation: forge-letter-rise var(--forge-letter-rise-ms) var(--letter-delay) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation:
+    forge-letter-rise var(--forge-letter-rise-ms) var(--letter-delay) cubic-bezier(0.22, 1, 0.36, 1) both,
+    forge-metallic-sweep 1.5s 240ms ease-out both;
 }
 
 .forge-word-sweep {
@@ -673,6 +677,11 @@
   100% { opacity: 0; transform: translateX(680%); }
 }
 
+@keyframes forge-metallic-sweep {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
 @keyframes forge-reduced-fade {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -689,8 +698,8 @@
   }
 
   .forge-word-doors {
-    font-size: clamp(3rem, 11vw, 10rem);
-    letter-spacing: 0.025em;
+    font-size: clamp(3rem, 12vw, 11rem);
+    letter-spacing: 0.04em;
   }
 
   .forge-tagline {

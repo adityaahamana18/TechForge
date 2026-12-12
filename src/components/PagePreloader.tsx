@@ -66,27 +66,19 @@ function LogoPiece({ corner, color }: { corner: LogoPieceCorner; color: string }
           <clipPath id={`forge-clip-${corner}`}>
             <rect x={clip.x} y={clip.y} width="50" height="50" />
           </clipPath>
+          <clipPath id={`forge-disc-${corner}`}>
+            <circle cx="50" cy="50" r="50" />
+          </clipPath>
         </defs>
         <g clipPath={`url(#forge-clip-${corner})`}>
-          <path
-            d="M50 5 88 27v46L50 95 12 73V27L50 5Z"
-            fill="#0b0f18"
-            fillOpacity="0.94"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M25 34h50M50 34v35M58 48h17M58 48v21M58 58h14"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="6"
-            strokeLinecap="square"
-            strokeLinejoin="miter"
-          />
-          <path
-            d="m76 22 4-7 4 7 7 4-7 4-4 7-4-7-7-4 7-4Z"
-            fill="currentColor"
+          <image
+            href="/images/techforge-crest.png"
+            x="0"
+            y="0"
+            width="100"
+            height="100"
+            preserveAspectRatio="xMidYMid slice"
+            clipPath={`url(#forge-disc-${corner})`}
           />
         </g>
       </svg>
@@ -336,9 +328,9 @@ export function PagePreloader({ onComplete }: PagePreloaderProps) {
           </button>
 
           <div className="forge-logo-composite" aria-label="TechForge logo mark" role="img">
-            <LogoPiece corner="top-left" color="#00f0ff" />
+            <LogoPiece corner="top-left" color="#00e5ff" />
             <LogoPiece corner="top-right" color="#7c5cff" />
-            <LogoPiece corner="bottom-left" color="#00e5ff" />
+            <LogoPiece corner="bottom-left" color="#ff2e97" />
             <LogoPiece corner="bottom-right" color="#f5f7fa" />
             <span className="forge-logo-sweep" aria-hidden="true" />
           </div>
