@@ -1,15 +1,7 @@
-import { isValidElement, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { cn } from '../lib/utils';
-
-const scrambleCharacters = '0123456789ABCDEF';
-
-function getTextContent(node: ReactNode): string {
-  if (typeof node === 'string' || typeof node === 'number') return String(node);
-  if (Array.isArray(node)) return node.map(getTextContent).join('');
-  if (isValidElement<{ children?: ReactNode }>(node)) return getTextContent(node.props.children);
-  return '';
-}
 
 interface MagneticButtonProps {
   children: ReactNode;
@@ -31,7 +23,7 @@ export function MagneticButton({
   target,
   rel,
   onClick,
-  strength = 0.28,
+  strength = 0.12,
   variant = 'primary',
   type = 'button',
   ariaLabel,
@@ -39,10 +31,6 @@ export function MagneticButton({
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const [rippleId, setRippleId] = useState(0);
-  const [scrambleActive, setScrambleActive] = useState(false);
-  const [scrambleText, setScrambleText] = useState('');
-  const scrambleInterval = useRef<number | null>(null);
-  const scrambleTimeout = useRef<number | null>(null);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -63,34 +51,6 @@ export function MagneticButton({
   const handleMouseLeave = () => {
     x.set(0);
     y.set(0);
-    if (scrambleInterval.current !== null) window.clearInterval(scrambleInterval.current);
-    if (scrambleTimeout.current !== null) window.clearTimeout(scrambleTimeout.current);
-    setScrambleActive(false);
-  };
-
-  const scrambleLabel = getTextContent(children);
-  const handleMouseEnter = () => {
-    if (variant !== 'secondary' || reduced || !scrambleLabel) return;
-    if (scrambleInterval.current !== null) window.clearInterval(scrambleInterval.current);
-    if (scrambleTimeout.current !== null) window.clearTimeout(scrambleTimeout.current);
-    setScrambleActive(true);
-
-    let frames = 0;
-    scrambleInterval.current = window.setInterval(() => {
-      frames += 1;
-      const next = Array.from(scrambleLabel, (character) =>
-        character === ' '
-          ? ' '
-          : scrambleCharacters[Math.floor(Math.random() * scrambleCharacters.length)]
-      ).join('');
-      setScrambleText(next);
-      if (frames >= 5) {
-        if (scrambleInterval.current !== null) window.clearInterval(scrambleInterval.current);
-        scrambleInterval.current = null;
-        setScrambleText(scrambleLabel);
-        scrambleTimeout.current = window.setTimeout(() => setScrambleActive(false), 80);
-      }
-    }, 42);
   };
 
   const handleClick = () => {
@@ -98,13 +58,8 @@ export function MagneticButton({
     onClick?.();
   };
 
-  useEffect(() => () => {
-    if (scrambleInterval.current !== null) window.clearInterval(scrambleInterval.current);
-    if (scrambleTimeout.current !== null) window.clearTimeout(scrambleTimeout.current);
-  }, []);
-
   const baseStyles = cn(
-    'cyber-button relative inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-medium tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 cursor-pointer select-none overflow-hidden group',
+    'cyber-button relative inline-flex items-center justify-center gap-2.5 px-6 py-3 text-[0.9375rem] font-semibold tracking-normal focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-cyan-300 cursor-pointer select-none overflow-hidden group',
     variant === 'primary' && 'cyber-button-primary',
     variant === 'secondary' && 'cyber-button-secondary',
     variant === 'ghost' && 'cyber-button-ghost',
@@ -118,12 +73,10 @@ export function MagneticButton({
       )}
       <span aria-hidden="true" className="button-sweep" />
       {rippleId > 0 && <span key={rippleId} className="button-ripple" aria-hidden="true" />}
-      <span className={`button-content relative z-10 inline-flex items-center gap-2 ${scrambleActive ? 'is-scrambling' : ''}`}>
+      <span className="button-content relative z-10 inline-flex items-center gap-2">
         {children}
+        {variant === 'secondary' && <ArrowRight className="button-arrow" size={16} aria-hidden="true" />}
       </span>
-      {scrambleActive && (
-        <span className="button-scramble-overlay" aria-hidden="true">{scrambleText || scrambleLabel}</span>
-      )}
     </>
   );
 
@@ -141,7 +94,6 @@ export function MagneticButton({
           target={target}
           rel={rel}
           onClick={handleClick}
-          onMouseEnter={handleMouseEnter}
           aria-label={ariaLabel}
           className={baseStyles}
         >
@@ -151,7 +103,6 @@ export function MagneticButton({
         <button
           type={type}
           onClick={handleClick}
-          onMouseEnter={handleMouseEnter}
           aria-label={ariaLabel}
           className={baseStyles}
         >

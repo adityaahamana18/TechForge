@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { navItems } from '../data/clubData';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { FORGE_EASE } from '../lib/animations';
 import { useModalBehavior } from '../lib/useModalBehavior';
 import { cn } from '../lib/utils';
 import { ForgeLogo } from './ForgeLogo';
+import { MagneticButton } from './MagneticButton';
+
+const primaryNavItems = [
+  { label: 'About', href: '/about', id: 'about' },
+  { label: 'Domains', href: '/domains', id: 'domains' },
+  { label: 'Projects', href: '/projects', id: 'projects' },
+  { label: 'Events', href: '/events', id: 'events' },
+];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -14,7 +21,7 @@ export function Navbar() {
   const activeId =
     pathname === '/join'
       ? 'join'
-      : navItems.find((item) => item.href === pathname)?.id ?? 'home';
+      : primaryNavItems.find((item) => item.href === pathname)?.id ?? 'home';
 
   useModalBehavior(mobileOpen, () => setMobileOpen(false));
 
@@ -27,7 +34,7 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const mobileLinks = [...navItems, { label: 'Join Us', href: '/join', id: 'join' }];
+  const mobileLinks = [...primaryNavItems, { label: 'Join TechForge', href: '/join', id: 'join' }];
 
   return (
     <header className="fixed top-0 right-0 left-0 z-50 px-4 pt-3 sm:px-6 lg:px-8">
@@ -49,7 +56,7 @@ export function Navbar() {
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
-          {navItems.map((item) => {
+          {primaryNavItems.map((item) => {
             const isActive = activeId === item.id;
             return (
               <li key={item.id}>
@@ -57,10 +64,8 @@ export function Navbar() {
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
-                    'relative inline-flex items-center rounded-lg px-3.5 py-2 text-xs font-medium uppercase tracking-wider transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-blue-400',
-                    isActive
-                      ? 'text-white'
-                      : 'text-slate-300 hover:text-white'
+                    'relative inline-flex items-center rounded-lg px-3.5 py-2 text-sm font-medium text-[#A3ADBD] transition-colors duration-200 hover:text-[#F5F7FA] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-cyan-300',
+                    isActive ? 'text-[#F5F7FA]' : 'hover:text-[#F5F7FA]'
                   )}
                 >
                   <span>{item.label}</span>
@@ -77,12 +82,15 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <img
             src="/images/mits-crest.png"
             alt="Madhav Institute of Technology and Science"
-            className="h-10 w-auto object-contain sm:h-12"
+            className="h-8 w-auto object-contain sm:h-10"
           />
+          <MagneticButton href="/join" variant="primary" className="nav-join-button">
+            Join <ArrowRight size={14} />
+          </MagneticButton>
 
           <button
             type="button"
@@ -90,7 +98,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-200 transition-colors hover:border-white/25 hover:text-white lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-200 transition-colors hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-cyan-300 lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -132,8 +140,8 @@ export function Navbar() {
                         className={cn(
                           'flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors',
                           isActive
-                            ? 'border border-blue-500/35 bg-blue-500/15 text-white'
-                            : 'text-slate-300 hover:bg-white/[0.05] hover:text-white'
+                            ? 'border border-cyan-400/25 bg-cyan-400/[0.08] text-[#F5F7FA]'
+                              : 'text-[#A3ADBD] hover:bg-white/[0.05] hover:text-[#F5F7FA]'
                         )}
                       >
                         <span>{item.label}</span>

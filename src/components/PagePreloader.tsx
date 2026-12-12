@@ -8,8 +8,48 @@ interface PagePreloaderProps {
 type LogoPieceCorner = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 
 const sequenceStorageKey = 'techforge:forge-sequence-seen';
-const hexCharacters = '0123456789ABCDEF';
 const wordmark = 'TECHFORGE';
+const FORGE_TIMELINE = {
+  full: {
+    durationMs: 4500,
+    voidMs: 500,
+    scatterMs: 1300,
+    impactMs: 600,
+    revealMs: 1400,
+    exitMs: 700,
+    letterStaggerMs: 40,
+    letterRiseMs: 320,
+    wordSweepDelayMs: 760,
+    wordSweepMs: 640,
+    ruleDrawMs: 520,
+    taglineFadeMs: 360,
+    taglineDelayMs: 240,
+  },
+  repeat: {
+    durationMs: 1250,
+    voidMs: 140,
+    scatterMs: 360,
+    impactMs: 160,
+    revealMs: 400,
+    exitMs: 190,
+    letterStaggerMs: 12,
+    letterRiseMs: 200,
+    wordSweepDelayMs: 90,
+    wordSweepMs: 300,
+    ruleDrawMs: 200,
+    taglineFadeMs: 160,
+    taglineDelayMs: 40,
+  },
+  reducedDurationMs: 500,
+  failSafeMs: 7000,
+  progressIntervalMs: 24,
+  shakeMs: 150,
+  shockwaveMs: 560,
+  logoSweepMs: 520,
+  sparkCount: 72,
+  completionDelayMs: 70,
+  exitFadeMs: 180,
+} as const;
 
 function LogoPiece({ corner, color }: { corner: LogoPieceCorner; color: string }) {
   const clip = {
@@ -21,24 +61,32 @@ function LogoPiece({ corner, color }: { corner: LogoPieceCorner; color: string }
 
   return (
     <span className={`forge-piece forge-piece-${corner}`} style={{ color }} aria-hidden="true">
-      <svg viewBox="0 0 100 100" focusable="false">
+      <svg viewBox="0 0 100 100" focusable="false" aria-hidden="true">
         <defs>
           <clipPath id={`forge-clip-${corner}`}>
             <rect x={clip.x} y={clip.y} width="50" height="50" />
           </clipPath>
-          <clipPath id={`forge-disc-${corner}`}>
-            <circle cx="50" cy="50" r="50" />
-          </clipPath>
         </defs>
         <g clipPath={`url(#forge-clip-${corner})`}>
-          <image
-            href="/images/techforge-crest.png"
-            x="0"
-            y="0"
-            width="100"
-            height="100"
-            preserveAspectRatio="xMidYMid slice"
-            clipPath={`url(#forge-disc-${corner})`}
+          <path
+            d="M50 5 88 27v46L50 95 12 73V27L50 5Z"
+            fill="#0b0f18"
+            fillOpacity="0.94"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M25 34h50M50 34v35M58 48h17M58 48v21M58 58h14"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="6"
+            strokeLinecap="square"
+            strokeLinejoin="miter"
+          />
+          <path
+            d="m76 22 4-7 4 7 7 4-7 4-4 7-4-7-7-4 7-4Z"
+            fill="currentColor"
           />
         </g>
       </svg>
@@ -61,8 +109,8 @@ function SparkCanvas({ active }: { active: boolean }) {
     canvas.height = Math.floor(height * dpr);
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const colors = ['#ff7a18', '#00f0ff', '#ffffff', '#8b5cf6'];
-    const particles = Array.from({ length: 144 }, () => {
+    const colors = ['#ff7a18', '#00e5ff', '#ffffff', '#7c5cff'];
+    const particles = Array.from({ length: FORGE_TIMELINE.sparkCount }, () => {
       const angle = Math.random() * Math.PI * 2;
       const speed = 2.2 + Math.random() * 7.2;
       return {
@@ -136,18 +184,12 @@ export function PagePreloader({ onComplete }: PagePreloaderProps) {
       return false;
     }
   });
-  const duration = reduced ? 440 : fast ? 1400 : 5000;
+  const timing = fast ? FORGE_TIMELINE.repeat : FORGE_TIMELINE.full;
+  const duration = reduced
+    ? FORGE_TIMELINE.reducedDurationMs
+    : timing.durationMs;
   const [elapsed, setElapsed] = useState(0);
   const [visible, setVisible] = useState(true);
-  const [scramble, setScramble] = useState(() =>
-    Array.from({ length: wordmark.length }, () => hexCharacters[Math.floor(Math.random() * hexCharacters.length)])
-  );
-  const [letterDirections] = useState(() =>
-    wordmark.split('').map(() => ({
-      x: Math.random() < 0.5 ? '-80px' : '80px',
-      y: Math.random() < 0.5 ? '-52px' : '52px',
-    }))
-  );
   const completedRef = useRef(false);
   const intervalRef = useRef<number | null>(null);
   const completionRef = useRef<number | null>(null);
@@ -162,8 +204,6 @@ export function PagePreloader({ onComplete }: PagePreloaderProps) {
     setVisible(false);
     onComplete();
   }, [onComplete]);
-  const scramblingActive = elapsed >= duration * 0.52 && elapsed <= duration * 0.84;
-
   useEffect(() => {
     if (!visible) return;
     const htmlOverflow = document.documentElement.style.overflow;
@@ -183,7 +223,7 @@ export function PagePreloader({ onComplete }: PagePreloaderProps) {
       // Storage can be unavailable in private browsing; the in-memory sequence still works.
     }
 
-    failSafeRef.current = window.setTimeout(complete, 7000);
+    failSafeRef.current = window.setTimeout(complete, FORGE_TIMELINE.failSafeMs);
     if (reduced) {
       setElapsed(duration);
       completionRef.current = window.setTimeout(complete, duration);
@@ -195,9 +235,9 @@ export function PagePreloader({ onComplete }: PagePreloaderProps) {
         if (next >= duration) {
           if (intervalRef.current !== null) window.clearInterval(intervalRef.current);
           intervalRef.current = null;
-          completionRef.current = window.setTimeout(complete, 70);
+          completionRef.current = window.setTimeout(complete, FORGE_TIMELINE.completionDelayMs);
         }
-      }, 24);
+      }, FORGE_TIMELINE.progressIntervalMs);
     }
 
     return () => {
@@ -207,58 +247,57 @@ export function PagePreloader({ onComplete }: PagePreloaderProps) {
     };
   }, [complete, duration, reduced]);
 
-  useEffect(() => {
-    if (reduced || !scramblingActive) return;
-    const timer = window.setInterval(() => {
-      setScramble(Array.from(
-        { length: wordmark.length },
-        () => hexCharacters[Math.floor(Math.random() * hexCharacters.length)]
-      ));
-    }, 58);
-    return () => window.clearInterval(timer);
-  }, [duration, reduced, scramblingActive]);
-
-  // Forge Sequence timeline: void 0-12%, scatter 12-40%, impact 40-52%,
-  // reveal 52-84%, then blast-door exit. Base duration is five seconds.
   const fraction = Math.min(elapsed / duration, 1);
+  const voidEnd = timing.voidMs;
+  const scatterEnd = voidEnd + timing.scatterMs;
+  const impactEnd = scatterEnd + timing.impactMs;
+  const revealEnd = impactEnd + timing.revealMs;
   const phase = reduced
     ? 'reduced'
-    : fraction < 0.12
+    : elapsed < voidEnd
       ? 'void'
-      : fraction < 0.4
+      : elapsed < scatterEnd
         ? 'scatter'
-        : fraction < 0.52
+        : elapsed < impactEnd
           ? 'impact'
-          : fraction < 0.84
+          : elapsed < revealEnd
             ? 'reveal'
             : 'exit';
   const progress = Math.round(fraction * 100);
-  const status = fraction < 0.38 ? 'Compiling assets...' : fraction < 0.78 ? 'Securing connection...' : 'Ready.';
+  const status = progress < 38 ? 'Compiling assets...' : progress < 78 ? 'Securing connection...' : 'Ready.';
   const impactActive = phase === 'impact' && !reduced;
   const timingStyle = {
-    '--scatter-duration': `${duration * 0.28}ms`,
-    '--exit-duration': `${duration * 0.16}ms`,
-    '--letter-step': `${duration < 2000 ? 20 : 54}ms`,
-    '--letter-lock': `${duration < 2000 ? 110 : 330}ms`,
+    '--forge-void-ms': `${timing.voidMs}ms`,
+    '--forge-scatter-ms': `${timing.scatterMs}ms`,
+    '--forge-impact-ms': `${timing.impactMs}ms`,
+    '--forge-reveal-ms': `${timing.revealMs}ms`,
+    '--forge-exit-ms': `${timing.exitMs}ms`,
+    '--forge-shake-ms': `${FORGE_TIMELINE.shakeMs}ms`,
+    '--forge-shockwave-ms': `${FORGE_TIMELINE.shockwaveMs}ms`,
+    '--forge-logo-sweep-ms': `${FORGE_TIMELINE.logoSweepMs}ms`,
+    '--forge-letter-stagger-ms': `${timing.letterStaggerMs}ms`,
+    '--forge-letter-rise-ms': `${timing.letterRiseMs}ms`,
+    '--forge-word-sweep-delay-ms': `${timing.wordSweepDelayMs}ms`,
+    '--forge-word-sweep-ms': `${timing.wordSweepMs}ms`,
+    '--forge-rule-draw-ms': `${timing.ruleDrawMs}ms`,
+    '--forge-tagline-fade-ms': `${timing.taglineFadeMs}ms`,
+    '--forge-tagline-delay-ms': `${timing.taglineDelayMs}ms`,
+    '--forge-fade-ms': `${FORGE_TIMELINE.reducedDurationMs}ms`,
+    '--forge-progress-interval-ms': `${FORGE_TIMELINE.progressIntervalMs}ms`,
+    '--forge-exit-fade-ms': `${FORGE_TIMELINE.exitFadeMs}ms`,
   } as CSSProperties;
 
   const renderLetters = (door: 'top' | 'bottom') => (
     wordmark.split('').map((letter, index) => {
-      const step = duration < 2000 ? 20 : 54;
-      const lockDelay = duration < 2000 ? 110 : 330;
-      const settled = reduced || elapsed >= duration * 0.52 + index * step + lockDelay;
-      const direction = letterDirections[index];
       return (
         <span
           className="forge-letter"
           key={`${door}-${index}`}
           style={{
-            '--letter-delay': `${index * step}ms`,
-            '--letter-x': direction.x,
-            '--letter-y': direction.y,
+            '--letter-delay': `${index * timing.letterStaggerMs}ms`,
           } as CSSProperties}
         >
-          {settled ? letter : scramble[index]}
+          {letter}
         </span>
       );
     })
@@ -275,36 +314,19 @@ export function PagePreloader({ onComplete }: PagePreloaderProps) {
         <motion.div
           key="forge-sequence"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: reduced ? 0.24 : 0.18, ease: 'easeOut' } }}
+          exit={{ opacity: 0, transition: { duration: (reduced ? FORGE_TIMELINE.reducedDurationMs : FORGE_TIMELINE.exitFadeMs) / 1000, ease: 'easeOut' } }}
           className={`forge-sequence phase-${phase} ${fast ? 'is-fast' : ''}`}
           style={timingStyle}
           role="status"
-          aria-live="polite"
+          aria-live="off"
           aria-label="TechForge is initializing"
         >
           {!reduced && (
             <>
               <div className="forge-perspective-grid" aria-hidden="true" />
-              <div className="forge-dust" aria-hidden="true">
-                {Array.from({ length: 18 }, (_, index) => (
-                  <i
-                    key={index}
-                    style={{
-                      '--dust-x': `${(index * 47 + 13) % 100}%`,
-                      '--dust-y': `${(index * 67 + 7) % 100}%`,
-                      '--dust-delay': `${(index % 7) * -0.8}s`,
-                      '--dust-duration': `${4 + (index % 5)}s`,
-                    } as CSSProperties}
-                  />
-                ))}
-              </div>
               <div className="forge-heartbeat" aria-hidden="true" />
               <div className="forge-impact-flash" aria-hidden="true" />
               <div className="forge-shockwave" aria-hidden="true" />
-              <svg className="forge-arcs" viewBox="0 0 300 300" aria-hidden="true">
-                <path d="M40 48 104 112m156-64-64 64m-156 140 64-64m156 64-64-64" />
-                <path d="m40 48 71 53m149-53-71 53M40 252l71-53m149 53-71-53" />
-              </svg>
               <SparkCanvas active={impactActive} />
             </>
           )}
@@ -315,9 +337,9 @@ export function PagePreloader({ onComplete }: PagePreloaderProps) {
 
           <div className="forge-logo-composite" aria-label="TechForge logo mark" role="img">
             <LogoPiece corner="top-left" color="#00f0ff" />
-            <LogoPiece corner="top-right" color="#8b5cf6" />
-            <LogoPiece corner="bottom-left" color="#ff2e97" />
-            <LogoPiece corner="bottom-right" color="#ffffff" />
+            <LogoPiece corner="top-right" color="#7c5cff" />
+            <LogoPiece corner="bottom-left" color="#00e5ff" />
+            <LogoPiece corner="bottom-right" color="#f5f7fa" />
             <span className="forge-logo-sweep" aria-hidden="true" />
           </div>
 
@@ -325,9 +347,10 @@ export function PagePreloader({ onComplete }: PagePreloaderProps) {
             <div className="forge-word-doors" role="img" aria-label={wordmark}>
               <span className="forge-word-door forge-word-top" aria-hidden="true">{renderLetters('top')}</span>
               <span className="forge-word-door forge-word-bottom" aria-hidden="true">{renderLetters('bottom')}</span>
+              <span className="forge-word-sweep" aria-hidden="true" />
             </div>
             <span className="forge-reveal-rule" aria-hidden="true" />
-            <p className="forge-tagline">[Engineering the Future]</p>
+            <p className="forge-tagline">Engineering, automated.</p>
           </div>
 
           <div className="forge-loader-progress">

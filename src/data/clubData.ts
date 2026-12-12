@@ -146,20 +146,19 @@ export const navItems: NavItem[] = [
 export const heroData = {
   eyebrow: 'MITS GWALIOR • STUDENT TECH CLUB',
   headlineLines: [
-    'LEARN TO BUILD.',
-    'BUILD TOGETHER.',
-    'MAKE IT REAL.',
+    'Build ideas into',
+    'working software.',
   ],
-  highlightedWord: 'REAL.',
+  highlightedWord: 'software.',
   supportingText:
-    'TechForge is a student-led club at MITS Gwalior. Learn new skills, work with other students, and bring your ideas to life.',
+    'Learn web development, AI, mobile apps, security, and cloud tools by building projects with students at MITS Gwalior.',
   primaryCta: {
-    label: 'ABOUT THE CLUB',
-    href: '/about',
+    label: 'Join TechForge',
+    href: '/join',
   },
   secondaryCta: {
-    label: 'JOIN US',
-    href: '/join',
+    label: 'Explore domains',
+    href: '/domains',
   },
 };
 

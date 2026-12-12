@@ -14,10 +14,40 @@ import {
   Smartphone,
   Terminal,
 } from 'lucide-react';
-import { aboutData, domainsData } from '../data/clubData';
+import { aboutData, domainsData, type DomainId } from '../data/clubData';
 import { MagneticButton } from '../components/MagneticButton';
 
 const featureIcons = [Code2, BrainCircuit, Smartphone, Terminal, ShieldCheck, Cloud];
+const featureCopy: Record<DomainId, { title: string; description: string }> = {
+  web: {
+    title: 'Web development',
+    description: 'Build a web interface, connect an API, and store project data.',
+  },
+  aiml: {
+    title: 'Applied AI',
+    description: 'Use Python and public datasets to test a machine-learning idea.',
+  },
+  app: {
+    title: 'Mobile apps',
+    description: 'Sketch, build, and test an app for Android or iOS.',
+  },
+  cp: {
+    title: 'Algorithms and DSA',
+    description: 'Practise data structures and compare solutions with other students.',
+  },
+  security: {
+    title: 'Application security',
+    description: 'Learn web security basics in controlled, permission-based labs.',
+  },
+  cloud: {
+    title: 'Cloud operations',
+    description: 'Deploy student projects and inspect logs when services fail.',
+  },
+  design: {
+    title: 'Product design',
+    description: 'Plan a user flow, make a prototype, and test it with peers.',
+  },
+};
 
 const techStack = [
   'TypeScript',
@@ -140,26 +170,27 @@ export function HomeExperienceSection() {
       <section id="features" className="home-section">
         <div className="home-container">
           <Reveal className="section-heading">
-            <p className="eyebrow"><span /> THE FORGE, IN SIX PARTS</p>
-            <h2>Find your next <span>rabbit hole.</span></h2>
+            <p className="eyebrow"><span /> TECHFORGE LEARNING AREAS</p>
+            <h2>Seven ways to start building</h2>
             <p className="section-intro">
-              Start with a question. Pick a domain. Learn by making things with people who are figuring it out, too.
+              Choose a subject, work through practical exercises, and ask other students for help.
             </p>
           </Reveal>
 
           <div className="feature-grid">
             {domains.map((domain, index) => {
               const Icon = featureIcons[index] ?? Palette;
+              const content = featureCopy[domain.id];
               return (
-                <Reveal key={domain.id} className="feature-reveal" >
-                  <a className="feature-card" href="/domains" aria-label={`Explore ${domain.name}`}>
+                <Reveal key={domain.id} className="feature-reveal">
+                  <a className="feature-card" href="/domains" aria-label={`Explore ${content.title}`}>
                     <div className="feature-card-top">
                       <span className="feature-icon"><Icon size={20} strokeWidth={1.7} /></span>
                       <span className="feature-code">{domain.code}</span>
                     </div>
-                    <h3>{domain.name}</h3>
-                    <p>{domain.shortDesc}</p>
-                    <span className="feature-link">Explore domain <ArrowUpRight size={15} /></span>
+                    <h3>{content.title}</h3>
+                    <p>{content.description}</p>
+                    <span className="feature-link">View learning domain <ArrowUpRight size={15} /></span>
                     <span className="feature-index">0{index + 1}</span>
                   </a>
                 </Reveal>
@@ -167,15 +198,15 @@ export function HomeExperienceSection() {
             })}
           </div>
           <div className="feature-more">
-            <a className="text-link" href="/domains">All {domainsData.length} learning domains <ArrowRight size={16} /></a>
+            <a className="text-link" href="/domains">View all {domainsData.length} domains <ArrowRight size={16} /></a>
           </div>
         </div>
       </section>
 
       <section className="stack-section" aria-label="Technology interests">
         <div className="home-container stack-heading">
-          <span className="eyebrow"><span /> TOOLS ARE JUST THE START</span>
-          <p>Explore the ecosystem, one build at a time.</p>
+          <span className="eyebrow"><span /> TOOLS WE USE</span>
+          <p>The languages and tools change with each project.</p>
         </div>
         <div className="marquee-clip" aria-hidden="true">
           <div className="tech-marquee">
@@ -192,25 +223,25 @@ export function HomeExperienceSection() {
         <div className="home-container">
           <Reveal className="stats-layout">
             <div className="stats-copy">
-              <p className="eyebrow"><span /> BUILT AROUND PEOPLE</p>
-              <h2>Curiosity is the <span>only prerequisite.</span></h2>
+              <p className="eyebrow"><span /> HOW TECHFORGE WORKS</p>
+              <h2>Learn with people who build</h2>
               <p>
-                {aboutData.storyBody} No gatekeeping, no need to have it all figured out. Just show up ready to learn.
+                Join a project team, practise a skill, and review each other’s work. No prior experience is required.
               </p>
-              <a className="text-link" href="/about">Get to know TechForge <ArrowRight size={16} /></a>
+              <a className="text-link" href="/about">About the club <ArrowRight size={16} /></a>
             </div>
             <div className="stats-grid">
               <div className="stat-card">
                 <strong><CountUp value={domainsData.length} /></strong>
-                <span>ways to explore tech</span>
+                <span>learning domains</span>
               </div>
               <div className="stat-card">
                 <strong><CountUp value={aboutData.pillars.length} /></strong>
-                <span>ideas at our core</span>
+                <span>shared principles</span>
               </div>
               <div className="stat-card stat-card-wide">
                 <strong><CountUp value={1} /></strong>
-                <span>campus, many possibilities</span>
+                <span>MITS campus</span>
               </div>
             </div>
           </Reveal>
@@ -220,12 +251,12 @@ export function HomeExperienceSection() {
       <section id="code" className="home-section code-section">
         <div className="home-container code-layout">
           <Reveal className="code-copy">
-            <p className="eyebrow"><span /> NO EXPERIENCE REQUIRED</p>
-            <h2>Start small.<br /><span>Ship something.</span></h2>
+            <p className="eyebrow"><span /> YOUR FIRST PROJECT</p>
+            <h2>Start with a small build</h2>
             <p>
-              Your first project doesn’t need to change the world. It just needs to get you curious about the next one.
+              Clone a repository, make one change, and ask a teammate to review it.
             </p>
-            <a className="text-link" href="/projects">See what we’re exploring <ArrowRight size={16} /></a>
+            <a className="text-link" href="/projects">View projects <ArrowRight size={16} /></a>
           </Reveal>
           <Reveal className="code-window-wrap">
             <div className="code-window">
@@ -255,15 +286,15 @@ export function HomeExperienceSection() {
       <section className="home-section final-cta">
         <Reveal className="home-container cta-card">
           <div className="cta-orb" aria-hidden="true" />
-          <p className="eyebrow"><span /> YOUR NEXT IDEA STARTS HERE</p>
-          <h2>Make room for <span>what’s next.</span></h2>
-          <p>Come curious. Leave with something you made together.</p>
+          <p className="eyebrow"><span /> MITS GWALIOR</p>
+          <h2>Build your first project with us</h2>
+          <p>Join a student team and learn by shipping small projects.</p>
           <div className="cta-actions">
             <MagneticButton href="/join" variant="primary">
-              Join the community <ArrowRight size={16} />
+              Join TechForge
             </MagneticButton>
             <MagneticButton href="/domains" variant="secondary">
-              Explore domains
+              Browse domains
             </MagneticButton>
           </div>
           <div className="icon-links" aria-label="Quick links">

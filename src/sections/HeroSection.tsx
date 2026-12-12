@@ -1,21 +1,15 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowRight, ArrowUpRight, Circle, Terminal } from 'lucide-react';
+import { ArrowDown, ArrowRight, Circle, Terminal } from 'lucide-react';
 import { MagneticButton } from '../components/MagneticButton';
 import { SystemMonitor } from '../components/AmbientBackground';
 import { heroData } from '../data/clubData';
 import { FORGE_EASE } from '../lib/animations';
 
-const taglines = [
-  'Learn by building, not just watching.',
-  'Your ideas belong in the real world.',
-  'Make something meaningful, together.',
-];
-
 const terminalRuns = [
-  { command: 'git status --short', output: 'ideas/  projects/  community/' },
-  { command: 'npm run build', output: '✓ Build ready. What will you make?' },
-  { command: 'forge --start something-new', output: '✓ Workspace created. Let’s build.' },
+  { command: 'git status --short', output: 'src/  public/  package.json' },
+  { command: 'npm run dev', output: 'VITE ready · localhost:5173' },
+  { command: 'git log -1 --oneline', output: 'main · latest project update' },
 ];
 
 interface HeroSectionProps {
@@ -25,36 +19,6 @@ interface HeroSectionProps {
 export function HeroSection({ ready }: HeroSectionProps) {
   const reduced = useReducedMotion();
   const [commandIndex, setCommandIndex] = useState(0);
-  const [typedTagline, setTypedTagline] = useState('');
-
-  useEffect(() => {
-    if (reduced) {
-      setTypedTagline(taglines[0]);
-      return;
-    }
-
-    let index = 0;
-    let character = 0;
-    let deleting = false;
-    let timer = 0;
-    const type = () => {
-      const current = taglines[index];
-      character += deleting ? -1 : 1;
-      setTypedTagline(current.slice(0, character));
-      if (!deleting && character === current.length) {
-        deleting = true;
-        timer = window.setTimeout(type, 1700);
-        return;
-      }
-      if (deleting && character === 0) {
-        deleting = false;
-        index = (index + 1) % taglines.length;
-      }
-      timer = window.setTimeout(type, deleting ? 24 : 46);
-    };
-    timer = window.setTimeout(type, 900);
-    return () => window.clearTimeout(timer);
-  }, [reduced]);
 
   useEffect(() => {
     if (reduced) return;
@@ -90,17 +54,12 @@ export function HeroSection({ ready }: HeroSectionProps) {
         >
           <div className="hero-eyebrow"><span className="status-dot" />{heroData.eyebrow}</div>
           <h1 className="hero-title">
-            {heroData.headlineLines.map((line, index) => (
-              <span className={index === 2 ? 'hero-title-accent' : ''} key={line}>
+            {heroData.headlineLines.map((line) => (
+              <span key={line}>
                 {renderHeadlineLine(line)}
               </span>
             ))}
           </h1>
-          <div className="hero-tagline" aria-live="polite">
-            <span className="tagline-prompt">&gt;_</span>
-            <span>{typedTagline}</span>
-            {!reduced && <i aria-hidden="true" />}
-          </div>
           <p className="hero-description">{heroData.supportingText}</p>
 
           <div className="hero-actions">
@@ -108,7 +67,7 @@ export function HeroSection({ ready }: HeroSectionProps) {
               {heroData.primaryCta.label}<ArrowRight size={16} />
             </MagneticButton>
             <MagneticButton href={heroData.secondaryCta.href} variant="secondary">
-              {heroData.secondaryCta.label}<ArrowUpRight size={15} />
+              {heroData.secondaryCta.label}
             </MagneticButton>
           </div>
 

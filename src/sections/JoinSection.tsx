@@ -120,10 +120,7 @@ export function JoinSection() {
                 variants={fadeInUp}
                 className="mt-5 font-display text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.06]"
               >
-                LET’S BUILD{' '}
-                <span className="bg-gradient-to-r from-emerald-300 via-emerald-400 to-amber-300 bg-clip-text text-transparent">
-                  TOGETHER.
-                </span>
+                Let’s build together.
               </motion.h2>
 
               <motion.p
@@ -135,7 +132,7 @@ export function JoinSection() {
 
               <motion.div variants={fadeInUp} className="mt-8 flex flex-wrap items-center gap-4">
                 <MagneticButton onClick={() => setModalOpen(true)} variant="primary">
-                  <span>APPLY TO JOIN</span>
+                  <span>Join the club</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </MagneticButton>
               </motion.div>

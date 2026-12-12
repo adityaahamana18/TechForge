@@ -24,13 +24,8 @@ export function ForgeLogo({
       </div>
 
       <div className="flex flex-col leading-none">
-        <span
-          className={cn(
-            'font-display font-bold tracking-[0.14em] text-white transition-colors',
-            textSize
-          )}
-        >
-          TECH<span className="bg-gradient-to-r from-emerald-300 via-emerald-400 to-amber-300 bg-clip-text text-transparent">FORGE</span>
+        <span className={cn('techforge-wordmark font-display text-[#F5F7FA]', textSize)}>
+          TECHFORGE
         </span>
         <span className="mt-1 font-mono text-[9px] font-medium tracking-[0.16em] text-slate-400">
           Centre for CST

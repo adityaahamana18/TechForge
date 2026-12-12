@@ -61,7 +61,7 @@ function AnimatedCounter({
       className="mt-2 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl"
     >
       {display}
-      <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
+      <span className="text-cyan-300">
         {suffix}
       </span>
     </div>

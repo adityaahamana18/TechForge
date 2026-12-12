@@ -59,12 +59,14 @@ export function AmbientBackground() {
       context.textBaseline = 'top';
 
       rain.forEach((column) => {
-        context.fillStyle = 'rgba(0, 240, 255, 0.12)';
+        context.fillStyle = 'rgba(0, 229, 255, 0.06)';
         context.fillText(column.text, column.x, column.y);
-        column.y += column.speed;
-        if (column.y > height + 40) {
-          column.y = -20 - Math.random() * 100;
-          column.text = codeFragments[Math.floor(Math.random() * codeFragments.length)];
+        if (!reducedMotion) {
+          column.y += column.speed;
+          if (column.y > height + 40) {
+            column.y = -20 - Math.random() * 100;
+            column.text = codeFragments[Math.floor(Math.random() * codeFragments.length)];
+          }
         }
       });
 
@@ -77,7 +79,7 @@ export function AmbientBackground() {
         }
 
         const mouseDistance = Math.hypot(node.x - pointer.x, node.y - pointer.y);
-        const glow = mouseDistance < 150 ? 0.75 : 0.32;
+        const glow = mouseDistance < 150 ? 0.2 : 0.1;
         context.beginPath();
         context.arc(node.x, node.y, mouseDistance < 150 ? 1.8 : 1.2, 0, Math.PI * 2);
         context.fillStyle = `rgba(0, 240, 255, ${glow})`;
@@ -91,7 +93,7 @@ export function AmbientBackground() {
           context.beginPath();
           context.moveTo(node.x, node.y);
           context.lineTo(other.x, other.y);
-          context.strokeStyle = `rgba(67, 151, 196, ${(1 - distance / 128) * 0.13})`;
+          context.strokeStyle = `rgba(114, 144, 166, ${(1 - distance / 128) * 0.08})`;
           context.lineWidth = 0.7;
           context.stroke();
         }
@@ -100,7 +102,7 @@ export function AmbientBackground() {
           context.beginPath();
           context.moveTo(node.x, node.y);
           context.lineTo(pointer.x, pointer.y);
-          context.strokeStyle = `rgba(139, 92, 246, ${(1 - mouseDistance / 145) * 0.3})`;
+          context.strokeStyle = `rgba(124, 92, 255, ${(1 - mouseDistance / 145) * 0.16})`;
           context.stroke();
         }
       });
@@ -146,10 +148,10 @@ export function SystemMonitor() {
 
   useEffect(() => {
     const logs = [
-      { type: 'INFO', message: 'community link active' },
-      { type: 'SUCCESS', message: 'ideas compiled cleanly' },
-      { type: 'INFO', message: 'new build in progress' },
-      { type: 'WARN', message: 'curiosity levels high' },
+      { type: 'INFO', message: 'forge.session active domains=7' },
+      { type: 'SUCCESS', message: 'project.preview ready service=web' },
+      { type: 'WARN', message: 'build.queue waiting tasks=2' },
+      { type: 'INFO', message: 'api.health status=ok region=local' },
     ];
     let timer = 0;
 
@@ -174,7 +176,8 @@ export function SystemMonitor() {
         if (packetValue) packetValue.textContent = data.packets.toLocaleString();
         bars.forEach((bar) => bar.style.setProperty('--bar-height', `${18 + Math.random() * 76}%`));
         if (log) {
-          log.textContent = `${currentLog.type}  ${currentLog.message}`;
+          const timestamp = new Date().toISOString().replace('T', ' ').slice(0, 19);
+          log.textContent = `${timestamp} ${currentLog.type} ${currentLog.message}`;
           log.setAttribute('data-level', currentLog.type.toLowerCase());
         }
       }
@@ -206,7 +209,11 @@ export function SystemMonitor() {
           <i key={index} style={{ '--bar-height': `${18 + ((index * 17) % 70)}%` } as React.CSSProperties} />
         ))}
       </div>
-      <div className="monitor-log" data-live-log data-level="info">INFO&nbsp; community link active</div>
+      <div className="monitor-log-window" aria-hidden="true">
+        <div className="monitor-log" data-live-log data-level="info">
+          2026-12-13 10:42:07 INFO forge.session active domains=7
+        </div>
+      </div>
       <div className="monitor-packets">
         <span>PACKETS</span>
         <strong data-packet-value>1,842</strong>
