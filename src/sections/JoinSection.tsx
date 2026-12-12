@@ -71,7 +71,11 @@ export function JoinSection() {
     e.preventDefault();
     setSubmitError('');
     if (!supabase) {
-      setSubmitError(supabaseSetupMessage);
+      setSubmitError('Membership form is not yet connected. Please contact the TechForge team directly.');
+      return;
+    }
+    if (!fullName.trim() || !email.trim() || !branchYear.trim() || !selectedDomain) {
+      setSubmitError('Please fill in all fields before submitting.');
       return;
     }
     const client = supabase;
