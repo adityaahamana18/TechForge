@@ -191,6 +191,7 @@
 .forge-sequence.phase-exit {
   background: transparent;
   pointer-events: none;
+  transition: background 0.32s ease;
 }
 
 .forge-sequence.phase-impact {
@@ -519,7 +520,7 @@
   background: linear-gradient(90deg, #00e5ff, #7c5cff);
   box-shadow: 0 0 8px rgba(0, 229, 255, 0.2);
   transform-origin: left center;
-  transition: transform var(--forge-progress-interval-ms) linear;
+  transition: transform 16ms linear;
 }
 
 .forge-progress-meta {
@@ -589,9 +590,9 @@
 
 @keyframes forge-screen-shake {
   0%, 100% { transform: translate3d(0, 0, 0); }
-  20% { transform: translate3d(-4px, 2px, 0); }
-  45% { transform: translate3d(3px, -2px, 0); }
-  70% { transform: translate3d(-2px, 1px, 0); }
+  20% { transform: translate3d(-3px, 1px, 0); }
+  45% { transform: translate3d(2px, -1px, 0); }
+  70% { transform: translate3d(-1px, 1px, 0); }
 }
 
 @keyframes forge-heartbeat {
