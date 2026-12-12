@@ -314,7 +314,7 @@
 }
 
 .phase-reveal .forge-logo-composite {
-  transform: translate(-50%, -175%) scale(0.54);
+  transform: translate(-50%, -168%) scale(0.62);
 }
 
 .phase-reveal .forge-logo-sweep {
@@ -389,7 +389,7 @@
   height: 1.04em;
   place-items: center;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 12vw, 11rem);
+  font-size: clamp(2.4rem, 9vw, 8rem);
   font-weight: 700;
   letter-spacing: 0.105em;
   line-height: 1;
@@ -572,7 +572,7 @@
 
 .phase-reduced .forge-logo-composite {
   opacity: 1;
-  transform: translate(-50%, -100%) scale(0.50);
+  transform: translate(-50%, -105%) scale(0.56);
   animation: forge-reduced-fade var(--forge-fade-ms) ease both;
 }
 
@@ -658,12 +658,12 @@
 }
 
 @keyframes forge-logo-fly {
-  0% { transform: translate(-50%, -175%) scale(0.54); }
+  0% { transform: translate(-50%, -168%) scale(0.62); }
   100% { transform: translate(calc(-50vw + 126px), calc(-50vh + 42px)) scale(0.16); }
 }
 
 @keyframes forge-logo-fly-mobile {
-  0% { transform: translate(-50%, -175%) scale(0.54); }
+  0% { transform: translate(-50%, -168%) scale(0.62); }
   100% { transform: translate(calc(-50vw + 46px), calc(-50vh + 40px)) scale(0.16); }
 }
 
@@ -699,7 +699,7 @@
   }
 
   .forge-word-doors {
-    font-size: clamp(3rem, 12vw, 11rem);
+    font-size: clamp(2.2rem, 9vw, 8rem);
     letter-spacing: 0.04em;
   }
 
