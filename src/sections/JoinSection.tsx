@@ -32,6 +32,7 @@ export function JoinSection() {
   const [submitted, setSubmitted] = useState(false);
   const [fullName, setFullName] = useState('');
   const [branchYear, setBranchYear] = useState('');
+  const [rollNumber, setRollNumber] = useState('');
   const [selectedDomain, setSelectedDomain] = useState('');
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -59,6 +60,7 @@ export function JoinSection() {
       setSubmitted(false);
       setFullName('');
       setBranchYear('');
+      setRollNumber('');
       setEmail('');
       setSubmitError('');
       setIsSubmitting(false);
@@ -87,6 +89,7 @@ export function JoinSection() {
         email: email.trim(),
         branch_year: branchYear.trim(),
         domain: selectedDomain,
+        roll_number: rollNumber.trim() || null,
       });
 
       if (error) {
@@ -341,6 +344,23 @@ export function JoinSection() {
                           className="w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:border-blue-400 focus:outline-none"
                         />
                       </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="tf-roll"
+                        className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-slate-300"
+                      >
+                        Enrollment / Roll No. <span className="text-slate-500">(optional)</span>
+                      </label>
+                      <input
+                        id="tf-roll"
+                        type="text"
+                        value={rollNumber}
+                        onChange={(e) => setRollNumber(e.target.value)}
+                        placeholder="e.g. 0101CS221001"
+                        className="w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:border-blue-400 focus:outline-none"
+                      />
                     </div>
 
                     <div>
