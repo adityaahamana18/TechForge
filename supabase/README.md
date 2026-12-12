@@ -2,7 +2,7 @@
 
 ## 1. Create a Supabase project
 
-Create a project in the Supabase dashboard. Copy its Project URL and public anon/publishable key from **Project Settings → API**.
+Use your existing Supabase project, or create one in the Supabase dashboard. Copy its Project URL and public anon/publishable key from **Project Settings → API**.
 
 ## 2. Configure the local app
 
@@ -17,7 +17,13 @@ Restart `npm run dev` after changing environment variables. Only use the public 
 
 ## 3. Create and seed the database
 
-In the Supabase SQL Editor, run `migrations/20261210000000_initial_schema.sql`, then run `seed.sql`. The migration enables Row Level Security on every table. Public visitors can read published site content and submit an application; only assigned admins can manage content or read applications.
+In the Supabase SQL Editor, run these files in order:
+
+1. `migrations/20261210000000_initial_schema.sql`
+2. `seed.sql`
+3. `migrations/20261213000002_site_cms.sql`
+
+The initial migration creates the application, event, project, team, role, and RLS foundations. The CMS migration adds editable site copy, domains, impact metrics, and milestones, with starter content. Public visitors can read published content and submit an application; only assigned admins can manage content or read applications.
 
 ## 4. Create an admin account
 
@@ -35,4 +41,4 @@ Repeat for each administrator. There is no public admin sign-up. Admins sign in 
 
 ## 5. Verify
 
-Run the app with `npm run dev`, submit a test membership application, then sign in at `/admin` to review it and manage events, projects, and team members. Content marked published appears on the public site; unpublished records remain in the admin dashboard.
+Run the app with `npm run dev`, submit a test membership application, then sign in at `/admin`. The dashboard can review applications and create, edit, publish, unpublish, and delete events, projects, team members, site copy, domains, impact metrics, and milestones. Published content is used by the public pages; drafts remain available only in the dashboard.
