@@ -11,7 +11,6 @@ const primaryNavItems = [
   { label: 'About', href: '#about', id: 'about' },
   { label: 'Domains', href: '#domains', id: 'domains' },
   { label: 'Projects', href: '#projects', id: 'projects' },
-  { label: 'Events', href: '#events', id: 'events' },
 ];
 
 export function Navbar() {
@@ -88,7 +87,7 @@ export function Navbar() {
           <img
             src="/images/mits-crest.png"
             alt="Madhav Institute of Technology and Science"
-            className="h-8 w-auto object-contain sm:h-10"
+            className="h-9 w-auto object-contain sm:h-11"
           />
           <MagneticButton href="#join" variant="primary" className="nav-join-button">
             Join <ArrowRight size={14} />

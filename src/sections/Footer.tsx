@@ -1,6 +1,9 @@
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Github, Instagram, Linkedin, Mail, MapPin, MessageSquare } from 'lucide-react';
 import { ForgeLogo } from '../components/ForgeLogo';
-import { clubConfig, communityLinks, navItems } from '../data/clubData';
+import { clubConfig, communityLinks } from '../data/clubData';
+import { useModalBehavior } from '../lib/useModalBehavior';
 import { useSiteContent } from '../lib/SiteContentContext';
 
 const footerSocialIcons = {
@@ -14,17 +17,18 @@ const footerNavLinks = [
   { label: 'About', href: '#about', id: 'about' },
   { label: 'Domains', href: '#domains', id: 'domains' },
   { label: 'Projects', href: '#projects', id: 'projects' },
-  { label: 'Events', href: '#events', id: 'events' },
   { label: 'Team', href: '#team', id: 'team' },
-  { label: 'Impact', href: '#impact', id: 'impact' },
   { label: 'Join Us', href: '#join', id: 'join' },
 ];
 
+const developers = ['Aditya Ahamana', 'Ronak Gupta'];
+
 export function Footer() {
   const { copy } = useSiteContent();
+  const [selectedDeveloper, setSelectedDeveloper] = useState<string | null>(null);
+  useModalBehavior(Boolean(selectedDeveloper), () => setSelectedDeveloper(null));
   const name = copy('global.name', clubConfig.name);
   const institution = copy('global.institution', clubConfig.institution);
-  const institutionShort = copy('global.institution_short', clubConfig.institutionShort);
   const eyebrow = copy('global.eyebrow', clubConfig.eyebrow);
   const tagline = copy('global.tagline', clubConfig.tagline);
   const email = copy('global.email', clubConfig.email ?? '');
@@ -159,15 +163,70 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/[0.07] pt-8 text-xs text-slate-400 sm:flex-row sm:items-center">
+        <div className="mt-12 border-t border-white/[0.07] pt-6">
           <p>
             &copy; {copyrightYear} {name} — {institution}. All rights reserved.
           </p>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400">
-            {eyebrow}
-          </p>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mr-1 text-xs text-slate-500">Developed by</span>
+              {developers.map((developer) => (
+                <button
+                  key={developer}
+                  type="button"
+                  onClick={() => setSelectedDeveloper(developer)}
+                  className="cursor-pointer rounded-lg border border-white/[0.09] bg-white/[0.025] px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-white/20 hover:bg-white/[0.06] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                >
+                  {developer}
+                </button>
+              ))}
+            </div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+              {eyebrow}
+            </p>
+          </div>
         </div>
       </div>
+
+      <AnimatePresence>
+        {selectedDeveloper && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedDeveloper(null)}
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="developer-card-title"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.98 }}
+              onClick={(event) => event.stopPropagation()}
+              className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#0b0d12] p-6 shadow-2xl"
+            >
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
+                Website developer
+              </p>
+              <h2 id="developer-card-title" className="mt-2 font-display text-xl font-semibold text-white">
+                {selectedDeveloper}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                Developer for the TechForge MITS website.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSelectedDeveloper(null)}
+                className="mt-5 cursor-pointer rounded-lg border border-white/10 px-4 py-2 text-xs text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white"
+              >
+                Close
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </footer>
   );
 }

@@ -9,8 +9,8 @@ export function ForgeLogo({
   className,
   size = 'md',
 }: ForgeLogoProps) {
-  const iconSize = size === 'sm' ? 'h-7 w-7' : size === 'lg' ? 'h-10 w-10' : 'h-8 w-8';
-  const textSize = size === 'sm' ? 'text-base' : size === 'lg' ? 'text-xl' : 'text-lg';
+  const iconSize = size === 'sm' ? 'h-[30px] w-[30px]' : size === 'lg' ? 'h-10 w-10' : 'h-8 w-8';
+  const textSize = size === 'sm' ? 'text-[17px]' : size === 'lg' ? 'text-xl' : 'text-lg';
 
   return (
     <div className={cn('inline-flex items-center gap-2.5 select-none group', className)}>

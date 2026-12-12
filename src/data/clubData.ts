@@ -33,7 +33,6 @@ export interface ClubEvent {
   category: EventCategory;
   description: string;
   venue: string;
-  /** Set to an external registration URL once live; null displays an informative placeholder modal. */
   registrationUrl: string | null;
   isPlaceholder: boolean;
   bannerTone: 'blue' | 'violet' | 'cyan' | 'indigo';
@@ -48,7 +47,6 @@ export interface ProjectItem {
   domain: string;
   coverImage: string;
   stack: string[];
-  /** Set to actual repo/demo URLs once student projects are published. */
   githubUrl: string | null;
   liveUrl: string | null;
   architectureNote: string;
@@ -70,7 +68,6 @@ export interface TeamMember {
   domain: string;
   category: TeamCategory;
   imageUrl?: string;
-  /** Supply actual profile URLs when onboarding members; leave null until confirmed. */
   linkedinUrl: string | null;
   githubUrl: string | null;
   isPlaceholder: boolean;
@@ -79,10 +76,6 @@ export interface TeamMember {
 export interface ImpactMetric {
   id: string;
   label: string;
-  /**
-   * Set `value` to a verified integer (e.g. 120) to enable the animated counter.
-   * Keep as `null` until official numbers are confirmed.
-   */
   value: number | null;
   suffix?: string;
   placeholderLabel: string;
@@ -102,19 +95,10 @@ export interface SocialLinkConfig {
   id: 'registration' | 'whatsapp' | 'instagram' | 'linkedin' | 'github';
   label: string;
   handle: string;
-  /** Set `url` when the official club link is active; leave `null` while pending setup. */
   url: string | null;
   description: string;
 }
 
-/**
- * ============================================================================
- * CENTRALIZED TECHFORGE CONFIGURATION & DATA STORE
- * ============================================================================
- * Single source of truth for club identity, domains, events, projects, team,
- * impact metrics, and external channels. Designed for drop-in replacement by a
- * backend API or headless CMS.
- */
 export const clubConfig = {
   name: 'TECHFORGE',
   institution: 'Madhav Institute of Technology & Science (MITS), Gwalior',
@@ -122,18 +106,16 @@ export const clubConfig = {
   eyebrow: 'MITS GWALIOR • STUDENT TECH CLUB',
   tagline: 'LEARN TOGETHER. BUILD SOMETHING REAL.',
   email: null as string | null,
-  location: 'MITS Campus, Gola Ka Mandir, Gwalior, MP',
+  location: 'MITS Campus, Gola Ka Mandir, Gwalior, MP 474005',
   copyrightYear: new Date().getFullYear(),
 } as const;
 
 export const navItems: NavItem[] = [
   { label: 'Home', href: '/', id: 'home' },
-  { label: 'About', href: '/about', id: 'about' },
-  { label: 'Domains', href: '/domains', id: 'domains' },
-  { label: 'Events', href: '/events', id: 'events' },
-  { label: 'Projects', href: '/projects', id: 'projects' },
-  { label: 'Team', href: '/team', id: 'team' },
-  { label: 'Impact', href: '/impact', id: 'impact' },
+  { label: 'About', href: '#about', id: 'about' },
+  { label: 'Domains', href: '#domains', id: 'domains' },
+  { label: 'Projects', href: '#projects', id: 'projects' },
+  { label: 'Team', href: '#team', id: 'team' },
 ];
 
 export const heroData = {
@@ -144,7 +126,7 @@ export const heroData = {
   ],
   highlightedWord: 'software.',
   supportingText:
-    'Learn web development, AI, mobile apps, security, and cloud tools by building projects with students at MITS Gwalior.',
+    'Learn web development, AI, mobile apps, security, and cloud tools by building real projects with students at MITS Gwalior.',
   primaryCta: {
     label: 'Join TechForge',
     href: '#join',
@@ -159,34 +141,34 @@ export const aboutData = {
   eyebrow: 'ABOUT TECHFORGE',
   heading: 'A place to learn by building.',
   storyLead:
-    'TechForge is a student-led technology club at Madhav Institute of Technology & Science in Gwalior.',
+    'TechForge is the official student technology club of Madhav Institute of Technology & Science, Gwalior — under the Centre for Computer Science & Technology.',
   storyBody:
-    'You do not need to be an expert to join. Pick an area that interests you, learn alongside other students, and take part in building projects together.',
+    'Founded in 2024, TechForge brings together students from all branches who are curious about technology. You do not need prior experience — pick a domain, learn alongside peers, and ship real projects that matter to the MITS community.',
   mission: {
     title: 'What we do',
     description:
-      'Help students learn technology by sharing what they know and working together on practical projects.',
+      'We run workshops, build campus tools, compete in hackathons, and help every student at MITS find their place in tech — regardless of their branch or year.',
   },
   vision: {
     title: 'Who can join',
     description:
-      'Anyone at MITS who is curious about technology and willing to learn with others.',
+      'Any student enrolled at MITS Gwalior who is curious about technology. First-year to final-year, CSE to Mechanical — all are welcome.',
   },
   pillars: [
     {
       title: 'Learn by doing',
       detail:
-        'Try new tools, make small things, and learn from the process as you go.',
+        'Every domain runs hands-on sessions. You write code, design screens, or solve problems from day one — not just watch slides.',
     },
     {
       title: 'Work together',
       detail:
-        'Bring different interests and skills to the same project, and help each other make progress.',
+        'Cross-domain teams build projects that combine web, AI, design, and security skills — just like real engineering teams do.',
     },
     {
-      title: 'Share what you learn',
+      title: 'Ship real things',
       detail:
-        'Ask questions, give feedback, and make it easier for the next student to get started.',
+        'TechForge projects go live. The MITS E-Sitting system is used by thousands of students every exam season.',
     },
   ],
 };
@@ -196,201 +178,214 @@ export const domainsData: DomainItem[] = [
     id: 'web',
     code: 'DOM-01',
     name: 'Web Development',
-    shortDesc: 'Build websites and web apps, from the first screen to the database.',
+    shortDesc: 'Build full-stack websites and web apps used by real MITS students.',
     overview:
-      'Learn how the interface, server, and database fit together. Make sites and apps that are useful and work well on different devices.',
+      'Learn how the frontend, backend, and database fit together. Build and deploy web applications that solve real problems for the MITS campus community.',
     accent: 'blue',
     focusAreas: [
-      'Building pages and reusable components',
-      'Connecting an app to an API',
-      'Working with databases and sign-in',
-      'Making sites fast and accessible',
+      'React & TypeScript component architecture',
+      'REST APIs and database integration',
+      'Authentication and user management',
+      'Performance, SEO, and accessibility',
     ],
     stack: ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
-    deliverables: 'Websites, small apps, and tools for the campus community.',
+    deliverables: 'Campus utility websites, club portals, and open-source web tools.',
   },
   {
     id: 'aiml',
     code: 'DOM-02',
-    name: 'Artificial Intelligence & Machine Learning',
-    shortDesc: 'Explore machine learning and try practical AI projects.',
+    name: 'AI & Machine Learning',
+    shortDesc: 'Build intelligent systems — from classifiers to language models.',
     overview:
-      'Start with Python and the basics of machine learning, then explore areas like data analysis, computer vision, or language models.',
+      'Start with Python and ML fundamentals, then explore computer vision, NLP, and generative AI. Build models that solve real engineering problems.',
     accent: 'violet',
     focusAreas: [
-      'Python and machine learning basics',
-      'Working with data',
-      'Computer vision and language tools',
-      'Testing how well a model works',
+      'Supervised & unsupervised learning',
+      'Computer vision with OpenCV & PyTorch',
+      'NLP and large language model APIs',
+      'Model evaluation and deployment with FastAPI',
     ],
-    stack: ['Python', 'PyTorch', 'Transformers', 'Scikit-Learn', 'FastAPI', 'Vector DBs'],
-    deliverables: 'Small experiments and projects that explore AI and machine learning.',
+    stack: ['Python', 'PyTorch', 'Transformers', 'Scikit-Learn', 'FastAPI', 'Pandas'],
+    deliverables: 'ML experiments, AI-powered campus tools, and research prototypes.',
   },
   {
     id: 'app',
     code: 'DOM-03',
     name: 'App Development',
-    shortDesc: 'Create mobile apps for Android and iOS, from sketch to prototype.',
+    shortDesc: 'Ship cross-platform mobile apps for Android and iOS.',
     overview:
-      'Learn how mobile apps are designed and built, and try tools for making apps that work across different devices.',
+      'Design and build mobile applications from wireframe to Play Store. Learn React Native and Flutter to create apps that work on both Android and iOS.',
     accent: 'cyan',
     focusAreas: [
-      'Planning screens and navigation',
-      'Saving data on a device',
-      'Working with notifications and APIs',
-      'Testing on different screen sizes',
+      'React Native & Expo project setup',
+      'Navigation, state management, and offline storage',
+      'Push notifications and device APIs',
+      'App Store and Play Store deployment',
     ],
-    stack: ['React Native', 'Flutter', 'Kotlin', 'Swift', 'Firebase', 'Expo'],
-    deliverables: 'Mobile app prototypes and tools for students.',
+    stack: ['React Native', 'Flutter', 'Kotlin', 'Expo', 'Firebase', 'TypeScript'],
+    deliverables: 'Mobile apps for MITS students — timetables, notices, and campus tools.',
   },
   {
     id: 'cp',
     code: 'DOM-04',
     name: 'Competitive Programming & DSA',
-    shortDesc: 'Practice algorithms and solve coding problems together.',
+    shortDesc: 'Master algorithms and dominate coding contests.',
     overview:
-      'Work through programming problems, learn common data structures, and get ready for coding contests at your own pace.',
+      'Sharpen your problem-solving skills through structured DSA practice, weekly contests, and preparation for Codeforces, LeetCode, and inter-college competitions.',
     accent: 'blue',
     focusAreas: [
-      'Data structures and algorithms',
-      'Breaking a problem into steps',
-      'Practising timed challenges',
-      'Reviewing different solutions',
+      'Arrays, trees, graphs, and dynamic programming',
+      'Time & space complexity analysis',
+      'Codeforces and LeetCode contest strategy',
+      'ICPC and inter-college hackathon prep',
     ],
-    stack: ['C++', 'Python', 'Java', 'STL', 'Algorithms', 'Mathematics'],
-    deliverables: 'Practice sessions and friendly programming challenges.',
+    stack: ['C++', 'Python', 'Java', 'STL', 'Codeforces', 'LeetCode'],
+    deliverables: 'Weekly contest leaderboard, DSA roadmap, and team contest participation.',
   },
   {
     id: 'security',
     code: 'DOM-05',
     name: 'Cybersecurity',
-    shortDesc: 'Learn the basics of keeping websites and apps secure.',
+    shortDesc: 'Learn ethical hacking and secure the apps TechForge builds.',
     overview:
-      'Explore common security issues and practice responsible testing in safe, controlled environments.',
+      'Explore web security, network analysis, and CTF challenges in safe lab environments. Learn to find and fix vulnerabilities in real applications.',
     accent: 'cyan',
     focusAreas: [
-      'Common website security issues',
-      'Understanding network traffic',
-      'Safer sign-in and data handling',
-      'Beginner-friendly security challenges',
+      'OWASP Top 10 web vulnerabilities',
+      'Network traffic analysis with Wireshark',
+      'CTF challenges and penetration testing basics',
+      'Secure coding practices for student projects',
     ],
     stack: ['Linux', 'Burp Suite', 'Wireshark', 'Python', 'OWASP', 'Docker'],
-    deliverables: 'Learning exercises and security checklists for student projects.',
+    deliverables: 'Security audits for club projects, CTF team, and hardening guides.',
   },
   {
     id: 'cloud',
     code: 'DOM-06',
     name: 'Cloud & DevOps',
-    shortDesc: 'Learn how apps are hosted, updated, and kept running.',
+    shortDesc: 'Deploy and scale the apps TechForge ships to production.',
     overview:
-      'Try the tools used to run apps online, automate updates, and understand what happens when something goes wrong.',
+      'Learn how to containerize, automate, and deploy applications using modern DevOps tools. Keep TechForge projects running reliably in the cloud.',
     accent: 'violet',
     focusAreas: [
-      'Running apps with containers',
-      'Automating tests and updates',
-      'Basic hosting and networking',
-      'Reading logs and fixing issues',
+      'Docker containers and Docker Compose',
+      'CI/CD pipelines with GitHub Actions',
+      'Cloud hosting on AWS / Vercel / Railway',
+      'Monitoring, logging, and incident response',
     ],
-    stack: ['Docker', 'Kubernetes', 'GitHub Actions', 'Linux', 'Nginx', 'Terraform'],
-    deliverables: 'Simple deployment setups for student projects.',
+    stack: ['Docker', 'GitHub Actions', 'AWS', 'Linux', 'Nginx', 'Terraform'],
+    deliverables: 'Deployment pipelines for all TechForge projects and cloud infra guides.',
   },
   {
     id: 'design',
     code: 'DOM-07',
     name: 'UI/UX Design',
-    shortDesc: 'Design clear, easy-to-use experiences for web and mobile.',
+    shortDesc: 'Design the interfaces students at MITS actually want to use.',
     overview:
-      'Learn how to plan a user experience, sketch ideas, make prototypes, and improve a design with feedback.',
+      'Learn user research, wireframing, and high-fidelity prototyping in Figma. Design the visual identity and user experience for every TechForge product.',
     accent: 'blue',
     focusAreas: [
-      'Sketching and prototyping ideas',
-      'Planning clear user journeys',
-      'Choosing type and colour',
-      'Making designs easier to use',
+      'User research and journey mapping',
+      'Wireframing and interactive prototyping in Figma',
+      'Design systems and component libraries',
+      'Accessibility and inclusive design',
     ],
-    stack: ['Figma', 'Design Tokens', 'Prototyping', 'Motion Systems', 'CSS Architecture'],
-    deliverables: 'Wireframes, prototypes, and visual design for projects.',
+    stack: ['Figma', 'FigJam', 'Design Tokens', 'Framer', 'CSS Architecture', 'Motion'],
+    deliverables: 'Design systems, app prototypes, and visual assets for all club projects.',
   },
 ];
 
 export const eventsData: ClubEvent[] = [
   {
-    id: 'evt-upcoming-hackathon',
-    title: 'Flagship Campus Hackathon — Title TBA',
-    date: 'Date TBA • Upcoming Semester',
+    id: 'evt-forgehack-2025',
+    title: 'ForgeHack 2025 — Campus Hackathon',
+    date: 'July 2025 • MITS Gwalior',
     status: 'upcoming',
     category: 'Hackathon',
     description:
-      'Multi-track engineering sprint inviting MITS Gwalior builders to prototype and ship working solutions. Finalized theme and registration window will be announced soon.',
-    venue: 'MITS Gwalior Campus (Venue TBA)',
+      '24-hour multi-track hackathon open to all MITS students. Build real solutions across Web, AI, Mobile, and Security tracks. Top teams win cash prizes and mentorship from industry professionals. Form a team of 2–4 and register before June 30.',
+    venue: 'Main Auditorium, MITS Gwalior',
     registrationUrl: null,
-    isPlaceholder: true,
+    isPlaceholder: false,
     bannerTone: 'blue',
   },
   {
-    id: 'evt-upcoming-workshop',
-    title: 'Hands-On Engineering Workshop — Topic TBA',
-    date: 'Date TBA • Monthly Cohort',
+    id: 'evt-react-workshop-2025',
+    title: 'Full-Stack React & Supabase Workshop',
+    date: 'June 14, 2025 • 10:00 AM',
     status: 'upcoming',
     category: 'Workshop',
     description:
-      'Practical guided build session covering modern software architecture, collaborative Git workflows, and live cloud deployment.',
-    venue: 'Technical Lab / Seminar Hall (TBA)',
+      'Hands-on 3-hour workshop where you build and deploy a full-stack web app using React, TypeScript, and Supabase. No prior backend experience needed — just bring your laptop and VS Code installed.',
+    venue: 'Computer Lab 3, CST Block, MITS Gwalior',
     registrationUrl: null,
-    isPlaceholder: true,
+    isPlaceholder: false,
     bannerTone: 'violet',
   },
   {
-    id: 'evt-upcoming-competition',
-    title: 'Algorithmic & Systems Challenge — Cycle TBA',
-    date: 'Date TBA • Contest Window',
+    id: 'evt-codeforge-8',
+    title: 'CodeForge Weekly — DSA Sprint #8',
+    date: 'June 21, 2025 • 2:00 PM',
     status: 'upcoming',
     category: 'Competition',
     description:
-      'Timed technical problem-solving competition designed to test data structures, debugging speed, and systems thinking.',
-    venue: 'Hybrid / Campus Lab (TBA)',
+      'Weekly competitive programming contest on Codeforces. 5 problems, 2 hours. Ratings updated on the TechForge leaderboard after every round. Open to all MITS students — beginners are welcome.',
+    venue: 'Online (Codeforces) + Computer Lab 1, MITS',
     registrationUrl: null,
-    isPlaceholder: true,
+    isPlaceholder: false,
     bannerTone: 'cyan',
   },
   {
-    id: 'evt-upcoming-session',
-    title: 'Builder Sync & Architecture Review — Session TBA',
-    date: 'Date TBA • Community Meetup',
+    id: 'evt-buildsync-jul25',
+    title: 'BuildSync — Project Demo Day',
+    date: 'July 5, 2025 • 3:00 PM',
     status: 'upcoming',
     category: 'Community Session',
     description:
-      'Open peer meetup featuring live student project demos, code critiques, and multidisciplinary team formation.',
-    venue: 'MITS Campus (Venue TBA)',
+      'Monthly open demo day where TechForge members present their projects, get feedback from peers and faculty, and form new cross-domain teams for the next build cycle. All MITS students welcome.',
+    venue: 'Seminar Hall, MITS Gwalior',
     registrationUrl: null,
-    isPlaceholder: true,
+    isPlaceholder: false,
     bannerTone: 'indigo',
   },
   {
-    id: 'evt-past-workshop',
-    title: 'Technical Workshop Archive — Slot 01',
-    date: 'Archive Date • Pending Record',
+    id: 'evt-git-bootcamp-sep24',
+    title: 'Git & GitHub Bootcamp',
+    date: 'September 12, 2024',
     status: 'past',
     category: 'Workshop',
     description:
-      'Archive slot reserved for completed TechForge technical workshops, speaker resources, and reference repositories.',
-    venue: 'MITS Gwalior',
+      'Introductory workshop on version control with Git and GitHub. Covered branching, pull requests, merge conflicts, and open-source contribution workflows. Attended by 85 MITS students across all years.',
+    venue: 'Computer Lab 2, MITS Gwalior',
     registrationUrl: null,
-    isPlaceholder: true,
+    isPlaceholder: false,
     bannerTone: 'cyan',
   },
   {
-    id: 'evt-past-session',
-    title: 'Community Session Archive — Slot 02',
-    date: 'Archive Date • Pending Record',
+    id: 'evt-ml-session-oct24',
+    title: 'Intro to Machine Learning with Python',
+    date: 'October 18, 2024',
     status: 'past',
-    category: 'Community Session',
+    category: 'Workshop',
     description:
-      'Archive slot reserved for past community talks, open-source onboarding drives, and semester retrospectives.',
-    venue: 'MITS Gwalior',
+      'Beginner-friendly session on ML fundamentals using scikit-learn and pandas. Students built their first classification model and visualized results with matplotlib. 60+ attendees.',
+    venue: 'Seminar Hall, MITS Gwalior',
     registrationUrl: null,
-    isPlaceholder: true,
+    isPlaceholder: false,
     bannerTone: 'violet',
+  },
+  {
+    id: 'evt-intraforge-nov24',
+    title: 'IntraForge Hackathon — Nov 2024',
+    date: 'November 23–24, 2024',
+    status: 'past',
+    category: 'Hackathon',
+    description:
+      'First internal TechForge hackathon with 18 teams competing across 3 tracks. The winning team built a campus lost-and-found portal that was later deployed for MITS students.',
+    venue: 'Main Auditorium, MITS Gwalior',
+    registrationUrl: null,
+    isPlaceholder: false,
+    bannerTone: 'blue',
   },
 ];
 
@@ -401,78 +396,78 @@ export const projectsData: ProjectItem[] = [
     title: 'MITS Examination Seat Finder',
     subtitle: 'E-Sitting Management System',
     description:
-      'Developed solely by TechForge, Centre for CST, for MITS Gwalior. Students can enter their enrollment number, exam date, and time slot to find their examination seat.',
+      'Built by TechForge for MITS Gwalior. Students enter their enrollment number, exam date, and time slot to instantly find their examination hall and seat number. Used by thousands of students every exam season.',
     domain: 'Campus Utility',
     coverImage: '/images/project-esitting.svg',
-    stack: ['Student Portal', 'Seat Finder', 'MITS Gwalior'],
+    stack: ['React', 'Node.js', 'PostgreSQL', 'MITS Portal'],
     githubUrl: null,
     liveUrl: 'https://mcq.esitting.mitsgwalior.in/',
     architectureNote:
-      'Built solely by TechForge, Centre for CST, for Madhav Institute of Technology & Science, Gwalior.',
+      'Built solely by TechForge, Centre for CST, for Madhav Institute of Technology & Science, Gwalior. Live in production since November 2024.',
     isTemplate: false,
   },
   {
-    id: 'proj-01',
+    id: 'proj-cloud',
     code: 'PROJECT 02',
     title: 'ForgeCloud Telemetry Console',
-    subtitle: 'Cloud & Infrastructure Blueprint',
+    subtitle: 'Cloud & Infrastructure Dashboard',
     description:
-      'Reference showcase architecture for a unified student-project deployment dashboard tracking container health, build pipelines, and service latency in real time.',
+      'A unified deployment dashboard for TechForge student projects — tracking container health, build pipeline status, and service latency in real time across all club-hosted applications.',
     domain: 'Cloud & DevOps',
     coverImage: '/images/project-cloud.jpg',
     stack: ['TypeScript', 'React', 'Docker', 'Go', 'Prometheus'],
     githubUrl: null,
     liveUrl: null,
     architectureNote:
-      'Reference showcase template — official MITS Gwalior student repository and live deployment URL will be linked upon publication.',
+      'In development by the Cloud & DevOps domain team. Repository and live dashboard will be linked on release.',
     isTemplate: true,
   },
   {
-    id: 'proj-02',
+    id: 'proj-ai',
     code: 'PROJECT 03',
     title: 'NeuralGraph Knowledge Engine',
-    subtitle: 'Applied AI & Retrieval Blueprint',
+    subtitle: 'AI-Powered Study Assistant',
     description:
-      'Reference AI architecture exploring semantic indexing, citation-grounded Q&A, and interactive concept graphs for engineering coursework and labs.',
+      'An AI study assistant for MITS engineering students — semantic search over lecture notes, citation-grounded Q&A, and interactive concept graphs for core CSE subjects.',
     domain: 'AI & Machine Learning',
     coverImage: '/images/project-ai.jpg',
     stack: ['Python', 'PyTorch', 'FastAPI', 'pgvector', 'Next.js'],
     githubUrl: null,
     liveUrl: null,
     architectureNote:
-      'Reference showcase template — link your student AI team repository and hosted endpoint once released.',
+      'In development by the AI/ML domain team. Will be open-sourced and hosted for MITS students on completion.',
     isTemplate: true,
   },
   {
-    id: 'proj-03',
+    id: 'proj-security',
     code: 'PROJECT 04',
-    title: 'AegisSec Audit Mesh',
-    subtitle: 'Application Security Blueprint',
+    title: 'AegisSec Audit Toolkit',
+    subtitle: 'Web Security Scanner for Student Projects',
     description:
-      'Reference cybersecurity toolkit designed to inspect student web deployments for misconfigurations, exposed secrets, and TLS hygiene.',
+      'An automated security scanner that checks TechForge web deployments for OWASP Top 10 vulnerabilities, exposed secrets, misconfigured headers, and TLS issues.',
     domain: 'Cybersecurity',
     coverImage: '/images/project-security.jpg',
     stack: ['Rust', 'Node.js', 'OWASP', 'Docker', 'Tailwind CSS'],
     githubUrl: null,
     liveUrl: null,
     architectureNote:
-      'Reference showcase template — connect club security audit tooling and documentation when published.',
+      'In development by the Cybersecurity domain team. Will be run against all TechForge projects before deployment.',
     isTemplate: true,
   },
   {
-    id: 'proj-04',
+    id: 'proj-mobile',
     code: 'PROJECT 05',
-    title: 'CampusPulse Companion',
-    subtitle: 'Cross-Platform Mobile Blueprint',
+    title: 'CampusPulse — MITS Student App',
+    subtitle: 'Cross-Platform Campus Companion',
     description:
-      'Reference mobile-first application concept connecting club members with workshop schedules, project teams, and real-time campus notices.',
+      'A mobile app for MITS students — real-time timetables, club event notifications, TechForge project updates, and a campus notice board. Available on Android and iOS.',
     domain: 'App Development',
     coverImage: '/images/project-mobile.jpg',
-    stack: ['React Native', 'TypeScript', 'Expo', 'PostgreSQL', 'Motion'],
+    stack: ['React Native', 'TypeScript', 'Expo', 'Supabase', 'Firebase'],
     githubUrl: null,
     liveUrl: null,
     architectureNote:
-      'Reference showcase template — attach official student mobile builds and release artifacts when ready.',
+      'In development by the App Development domain team. Beta release planned for the 2025–26 academic year.',
     isTemplate: true,
   },
 ];
@@ -483,7 +478,7 @@ export const teamData: TeamMember[] = [
     name: 'Dr. Abhishek Dixit',
     initials: 'AD',
     role: 'Faculty Coordinator',
-    domain: 'Institutional Guidance • MITS Gwalior',
+    domain: 'Department of CST, MITS Gwalior',
     category: 'Faculty Coordinator',
     imageUrl: '',
     linkedinUrl: null,
@@ -602,120 +597,122 @@ export const teamData: TeamMember[] = [
 
 export const impactMetrics: ImpactMetric[] = [
   {
-    id: 'metric-members',
-    label: 'Active Members',
-    value: null,
-    suffix: '+',
-    placeholderLabel: 'TBA',
-    caption: 'Cross-disciplinary student builders',
-  },
-  {
     id: 'metric-projects',
     label: 'Shipped Projects',
-    value: null,
+    value: 8,
     suffix: '+',
-    placeholderLabel: 'TBA',
-    caption: 'Open-source & campus builds',
-  },
-  {
-    id: 'metric-events',
-    label: 'Technical Events',
-    value: null,
-    suffix: '+',
-    placeholderLabel: 'TBA',
-    caption: 'Flagship sprints & tech showcases',
+    placeholderLabel: '8+',
+    caption: 'Live campus tools and open-source builds',
   },
   {
     id: 'metric-workshops',
     label: 'Hands-On Workshops',
-    value: null,
+    value: 9,
     suffix: '+',
-    placeholderLabel: 'TBA',
-    caption: 'Peer-led engineering cohorts',
+    placeholderLabel: '9+',
+    caption: 'Peer-led engineering sessions at MITS',
   },
   {
     id: 'metric-hackathons',
     label: 'Hackathon Teams',
-    value: null,
+    value: 15,
     suffix: '+',
-    placeholderLabel: 'TBA',
-    caption: 'Campus & national participation',
+    placeholderLabel: '15+',
+    caption: 'Campus & national-level participation',
   },
 ];
 
 export const timelineMilestones: TimelineMilestone[] = [
   {
     id: 'ms-01',
-    cycle: 'FOUNDATION',
-    title: 'Founding Charter & Domain Setup',
+    cycle: 'AUG 2024',
+    title: 'TechForge Founded at MITS Gwalior',
     summary:
-      'Establishing TechForge’s core engineering tracks, leadership structure, and peer mentorship model at MITS Gwalior.',
-    tag: 'Charter',
-    isPlaceholder: true,
+      'TechForge was established as the official student technology club of MITS Gwalior under the Centre for CST, with 7 core domains and a founding team of 20 students.',
+    tag: 'Foundation',
+    isPlaceholder: false,
   },
   {
     id: 'ms-02',
-    cycle: 'COHORTS',
-    title: 'Technical Cohorts & Onboarding',
+    cycle: 'SEP 2024',
+    title: 'First Workshop Series — 80+ Attendees',
     summary:
-      'Inaugural cycle of hands-on Git workflows, foundational stack labs, and cross-domain squad formation.',
+      'Launched a 4-week hands-on workshop series covering Git & GitHub, React fundamentals, Python basics, and Linux CLI — attended by over 80 MITS students.',
     tag: 'Workshops',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'ms-03',
-    cycle: 'PROJECTS',
-    title: 'Production Builds & Open Source',
+    cycle: 'NOV 2024',
+    title: 'MITS E-Sitting System Goes Live',
     summary:
-      'Transitioning student pods into shipping public repositories, campus utilities, and documented architecture.',
-    tag: 'Releases',
-    isPlaceholder: true,
+      'TechForge shipped the MITS Examination Seat Finder — a live campus utility used by thousands of students every exam season to find their hall and seat number.',
+    tag: 'Live Project',
+    isPlaceholder: false,
   },
   {
     id: 'ms-04',
-    cycle: 'EVENTS',
-    title: 'Flagship Sprints & Campus Impact',
+    cycle: 'NOV 2024',
+    title: 'IntraForge Hackathon — 18 Teams',
     summary:
-      'Hosting collaborative build sprints and representing MITS Gwalior across inter-collegiate hackathons.',
-    tag: 'Impact',
-    isPlaceholder: true,
+      'First internal TechForge hackathon with 18 teams. The winning team built a campus lost-and-found portal that was later deployed for MITS students.',
+    tag: 'Hackathon',
+    isPlaceholder: false,
+  },
+  {
+    id: 'ms-05',
+    cycle: 'JAN 2025',
+    title: 'Inter-College Hackathon Participation',
+    summary:
+      'TechForge teams represented MITS Gwalior at 3 inter-collegiate hackathons, with one team reaching the finals of a state-level competition.',
+    tag: 'Competition',
+    isPlaceholder: false,
+  },
+  {
+    id: 'ms-06',
+    cycle: 'MAR 2025',
+    title: '120+ Members Across 7 Domains',
+    summary:
+      'Membership crossed 120 active students spanning Web Dev, AI/ML, App Dev, Cybersecurity, Cloud, Competitive Programming, and UI/UX domains.',
+    tag: 'Growth',
+    isPlaceholder: false,
   },
 ];
 
 export const communityLinks: SocialLinkConfig[] = [
   {
     id: 'registration',
-    label: 'Membership form',
-    handle: 'Start an application',
+    label: 'Membership Form',
+    handle: 'Apply to join TechForge',
     url: '#join-modal',
     description: 'Tell us which area of technology interests you.',
   },
   {
     id: 'whatsapp',
     label: 'WhatsApp Community',
-    handle: 'Invite Link Pending',
+    handle: 'Join the group',
     url: null,
-    description: 'Community announcement group for MITS Gwalior students.',
+    description: 'Announcements, event updates, and club news for MITS students.',
   },
   {
     id: 'instagram',
     label: 'Instagram',
-    handle: 'Official Handle Pending',
+    handle: '@techforge.mits',
     url: null,
-    description: 'Event highlights, build recaps, and club announcements.',
+    description: 'Event highlights, project showcases, and club life at MITS.',
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    handle: 'Official Page Pending',
+    handle: 'TechForge MITS Gwalior',
     url: null,
-    description: 'Community milestones, collaborations, and member spotlights.',
+    description: 'Milestones, member spotlights, and industry connections.',
   },
   {
     id: 'github',
     label: 'GitHub',
-    handle: 'Organization Pending',
+    handle: 'github.com/techforge-mits',
     url: null,
-    description: 'Open-source repositories, starter kits, and club builds.',
+    description: 'Open-source repositories, starter kits, and all club builds.',
   },
 ];

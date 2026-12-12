@@ -208,11 +208,7 @@ export function TeamSection() {
                       </p>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-3.5">
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400">
-                        {member.isPlaceholder ? 'Role Open / TBA' : 'Active Member'}
-                      </span>
-
+                    <div className="mt-5 flex items-center justify-end border-t border-white/[0.06] pt-3.5">
                       <div className="flex items-center gap-2">
                         {member.linkedinUrl ? (
                           <a

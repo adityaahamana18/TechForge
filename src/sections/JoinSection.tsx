@@ -16,7 +16,7 @@ import { communityLinks, type SocialLinkConfig } from '../data/clubData';
 import { fadeInUp, FORGE_EASE, staggerContainer, viewportConfig } from '../lib/animations';
 import { useModalBehavior } from '../lib/useModalBehavior';
 import { useSiteContent } from '../lib/SiteContentContext';
-import { supabase, supabaseSetupMessage } from '../lib/supabase';
+import { supabase } from '../lib/supabase';
 
 const channelIcons: Record<SocialLinkConfig['id'], typeof UserPlus> = {
   registration: UserPlus,

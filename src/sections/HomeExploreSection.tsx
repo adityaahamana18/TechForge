@@ -2,7 +2,6 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { aboutData, domainsData, navItems } from '../data/clubData';
 
 const pageDescriptions: Record<string, string> = {
-  events: 'Workshops and meetups as dates are confirmed.',
   projects: 'Student work as projects are ready to share.',
   team: 'The students and coordinators behind the club.',
   impact: 'Updates and milestones as the club grows.',
