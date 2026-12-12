@@ -147,8 +147,8 @@ export const heroData = {
   eyebrow: 'MITS GWALIOR • STUDENT TECH CLUB',
   headlineLines: [
     'LEARN TO BUILD.',
-    'BUILD WITH OTHERS.',
-    'MAKE SOMETHING REAL.',
+    'BUILD TOGETHER.',
+    'MAKE IT REAL.',
   ],
   highlightedWord: 'REAL.',
   supportingText:

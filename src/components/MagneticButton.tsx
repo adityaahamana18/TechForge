@@ -1,6 +1,15 @@
-import { useRef, type ReactNode } from 'react';
+import { isValidElement, useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { cn } from '../lib/utils';
+
+const scrambleCharacters = '0123456789ABCDEF';
+
+function getTextContent(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(getTextContent).join('');
+  if (isValidElement<{ children?: ReactNode }>(node)) return getTextContent(node.props.children);
+  return '';
+}
 
 interface MagneticButtonProps {
   children: ReactNode;
@@ -29,6 +38,11 @@ export function MagneticButton({
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  const [rippleId, setRippleId] = useState(0);
+  const [scrambleActive, setScrambleActive] = useState(false);
+  const [scrambleText, setScrambleText] = useState('');
+  const scrambleInterval = useRef<number | null>(null);
+  const scrambleTimeout = useRef<number | null>(null);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -49,28 +63,67 @@ export function MagneticButton({
   const handleMouseLeave = () => {
     x.set(0);
     y.set(0);
+    if (scrambleInterval.current !== null) window.clearInterval(scrambleInterval.current);
+    if (scrambleTimeout.current !== null) window.clearTimeout(scrambleTimeout.current);
+    setScrambleActive(false);
   };
 
+  const scrambleLabel = getTextContent(children);
+  const handleMouseEnter = () => {
+    if (variant !== 'secondary' || reduced || !scrambleLabel) return;
+    if (scrambleInterval.current !== null) window.clearInterval(scrambleInterval.current);
+    if (scrambleTimeout.current !== null) window.clearTimeout(scrambleTimeout.current);
+    setScrambleActive(true);
+
+    let frames = 0;
+    scrambleInterval.current = window.setInterval(() => {
+      frames += 1;
+      const next = Array.from(scrambleLabel, (character) =>
+        character === ' '
+          ? ' '
+          : scrambleCharacters[Math.floor(Math.random() * scrambleCharacters.length)]
+      ).join('');
+      setScrambleText(next);
+      if (frames >= 5) {
+        if (scrambleInterval.current !== null) window.clearInterval(scrambleInterval.current);
+        scrambleInterval.current = null;
+        setScrambleText(scrambleLabel);
+        scrambleTimeout.current = window.setTimeout(() => setScrambleActive(false), 80);
+      }
+    }, 42);
+  };
+
+  const handleClick = () => {
+    setRippleId((id) => id + 1);
+    onClick?.();
+  };
+
+  useEffect(() => () => {
+    if (scrambleInterval.current !== null) window.clearInterval(scrambleInterval.current);
+    if (scrambleTimeout.current !== null) window.clearTimeout(scrambleTimeout.current);
+  }, []);
+
   const baseStyles = cn(
-    'relative inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 cursor-pointer select-none overflow-hidden group',
-    variant === 'primary' &&
-      'bg-gradient-to-r from-blue-600 via-blue-500 to-violet-600 text-white shadow-[0_0_24px_rgba(18,189,104,0.2)] hover:shadow-[0_0_32px_rgba(18,189,104,0.3)] border border-blue-400/30',
-    variant === 'secondary' &&
-      'border border-white/15 bg-white/[0.03] text-slate-100 hover:border-blue-400/45 hover:bg-white/[0.07] hover:text-white backdrop-blur-md',
-    variant === 'ghost' &&
-      'border border-transparent text-slate-300 hover:text-white hover:bg-white/[0.05]',
+    'cyber-button relative inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-medium tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 cursor-pointer select-none overflow-hidden group',
+    variant === 'primary' && 'cyber-button-primary',
+    variant === 'secondary' && 'cyber-button-secondary',
+    variant === 'ghost' && 'cyber-button-ghost',
     className
   );
 
   const inner = (
     <>
       {variant === 'primary' && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-        />
+        <span aria-hidden="true" className="button-border" />
       )}
-      <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
+      <span aria-hidden="true" className="button-sweep" />
+      {rippleId > 0 && <span key={rippleId} className="button-ripple" aria-hidden="true" />}
+      <span className={`button-content relative z-10 inline-flex items-center gap-2 ${scrambleActive ? 'is-scrambling' : ''}`}>
+        {children}
+      </span>
+      {scrambleActive && (
+        <span className="button-scramble-overlay" aria-hidden="true">{scrambleText || scrambleLabel}</span>
+      )}
     </>
   );
 
@@ -87,7 +140,8 @@ export function MagneticButton({
           href={href}
           target={target}
           rel={rel}
-          onClick={onClick}
+          onClick={handleClick}
+          onMouseEnter={handleMouseEnter}
           aria-label={ariaLabel}
           className={baseStyles}
         >
@@ -96,7 +150,8 @@ export function MagneticButton({
       ) : (
         <button
           type={type}
-          onClick={onClick}
+          onClick={handleClick}
+          onMouseEnter={handleMouseEnter}
           aria-label={ariaLabel}
           className={baseStyles}
         >

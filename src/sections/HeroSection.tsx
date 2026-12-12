@@ -1,24 +1,68 @@
-import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowRight, Sparkles, Terminal } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, ArrowRight, ArrowUpRight, Circle, Terminal } from 'lucide-react';
 import { MagneticButton } from '../components/MagneticButton';
+import { SystemMonitor } from '../components/AmbientBackground';
 import { heroData } from '../data/clubData';
-import { FORGE_EASE, heroLineReveal } from '../lib/animations';
+import { FORGE_EASE } from '../lib/animations';
+
+const taglines = [
+  'Learn by building, not just watching.',
+  'Your ideas belong in the real world.',
+  'Make something meaningful, together.',
+];
+
+const terminalRuns = [
+  { command: 'git status --short', output: 'ideas/  projects/  community/' },
+  { command: 'npm run build', output: '✓ Build ready. What will you make?' },
+  { command: 'forge --start something-new', output: '✓ Workspace created. Let’s build.' },
+];
 
 interface HeroSectionProps {
   ready: boolean;
 }
 
 export function HeroSection({ ready }: HeroSectionProps) {
-  const sectionRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
+  const [commandIndex, setCommandIndex] = useState(0);
+  const [typedTagline, setTypedTagline] = useState('');
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
+  useEffect(() => {
+    if (reduced) {
+      setTypedTagline(taglines[0]);
+      return;
+    }
 
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 28]);
+    let index = 0;
+    let character = 0;
+    let deleting = false;
+    let timer = 0;
+    const type = () => {
+      const current = taglines[index];
+      character += deleting ? -1 : 1;
+      setTypedTagline(current.slice(0, character));
+      if (!deleting && character === current.length) {
+        deleting = true;
+        timer = window.setTimeout(type, 1700);
+        return;
+      }
+      if (deleting && character === 0) {
+        deleting = false;
+        index = (index + 1) % taglines.length;
+      }
+      timer = window.setTimeout(type, deleting ? 24 : 46);
+    };
+    timer = window.setTimeout(type, 900);
+    return () => window.clearTimeout(timer);
+  }, [reduced]);
+
+  useEffect(() => {
+    if (reduced) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setCommandIndex((index) => (index + 1) % terminalRuns.length);
+    }, 2900);
+    return () => window.clearInterval(timer);
+  }, [reduced]);
 
   const renderHeadlineLine = (line: string) => {
     const keyword = heroData.highlightedWord;
@@ -27,143 +71,82 @@ export function HeroSection({ ready }: HeroSectionProps) {
     return (
       <>
         {parts[0]}
-        <span className="bg-gradient-to-r from-emerald-300 via-emerald-400 to-amber-300 bg-clip-text text-transparent">
-          {keyword}
-        </span>
+        <span className="hero-highlight">{keyword}</span>
         {parts[1]}
       </>
     );
   };
 
+  const currentRun = terminalRuns[commandIndex];
+
   return (
-    <section
-      id="home"
-      ref={sectionRef}
-      className="relative flex min-h-[100svh] items-center overflow-hidden pt-24 pb-14 sm:pt-28 sm:pb-18 lg:pt-24 lg:pb-20"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 forge-grid-bg forge-grid-masked opacity-45"
-      />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/4 h-[520px] w-[520px] -translate-x-1/2 forge-glow-hero-blue"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 h-[440px] w-[440px] forge-glow-hero-violet"
-      />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#090b09] to-transparent"
-      />
-
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="home" className="hero-section">
+      <div className="hero-layout">
         <motion.div
-          style={reduced ? undefined : { y: textY }}
-          className="max-w-5xl"
+          initial={false}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          transition={{ duration: 0.65, ease: FORGE_EASE }}
+          className="hero-copy"
         >
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: FORGE_EASE }}
-            className="mb-6 inline-flex items-center gap-2.5 border-l-2 border-emerald-500/70 bg-emerald-950/25 px-3.5 py-1.5"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-emerald-200">
-              {heroData.eyebrow}
-            </span>
-          </motion.div>
-
-          <h1 className="font-display text-[2.5rem] font-semibold leading-[0.98] tracking-[-0.01em] text-white sm:text-6xl md:text-7xl xl:text-8xl">
+          <div className="hero-eyebrow"><span className="status-dot" />{heroData.eyebrow}</div>
+          <h1 className="hero-title">
             {heroData.headlineLines.map((line, index) => (
-              <span key={line} className="block overflow-hidden py-0.5">
-                <motion.span
-                  className="block"
-                  variants={heroLineReveal}
-                  initial={reduced ? 'visible' : 'hidden'}
-                  animate={ready ? 'visible' : 'hidden'}
-                  transition={{
-                    duration: 0.72,
-                    delay: index * 0.08,
-                    ease: FORGE_EASE,
-                  }}
-                >
-                  {renderHeadlineLine(line)}
-                </motion.span>
+              <span className={index === 2 ? 'hero-title-accent' : ''} key={line}>
+                {renderHeadlineLine(line)}
               </span>
             ))}
           </h1>
+          <div className="hero-tagline" aria-live="polite">
+            <span className="tagline-prompt">&gt;_</span>
+            <span>{typedTagline}</span>
+            {!reduced && <i aria-hidden="true" />}
+          </div>
+          <p className="hero-description">{heroData.supportingText}</p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-            transition={{ duration: 0.6, delay: 0.24, ease: FORGE_EASE }}
-            className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
-          >
-            {heroData.supportingText}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-            transition={{ duration: 0.6, delay: 0.32, ease: FORGE_EASE }}
-            className="mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4"
-          >
+          <div className="hero-actions">
             <MagneticButton href={heroData.primaryCta.href} variant="primary">
-              <span>{heroData.primaryCta.label}</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              {heroData.primaryCta.label}<ArrowRight size={16} />
             </MagneticButton>
-
             <MagneticButton href={heroData.secondaryCta.href} variant="secondary">
-              <Sparkles className="h-4 w-4 text-cyan-300" />
-              <span>{heroData.secondaryCta.label}</span>
+              {heroData.secondaryCta.label}<ArrowUpRight size={15} />
             </MagneticButton>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={ready ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.65, delay: 0.45 }}
-            className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-2.5 border-t border-white/[0.08] pt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-slate-300"
-          >
-            <div className="flex items-center gap-2">
-              <Terminal className="h-3.5 w-3.5 text-blue-400" />
-              <span>7 Engineering Domains</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
-              <span>Student-Led Collective</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-              <span>26.2313° N · 78.2054° E</span>
-            </div>
-          </motion.div>
+          <div className="hero-proof">
+            <span><Circle size={7} fill="currentColor" /> 7 LEARNING DOMAINS</span>
+            <span>STUDENT-LED AT MITS GWALIOR</span>
+          </div>
         </motion.div>
 
+        <div className="hero-right">
+          <motion.div
+            id="live-terminal"
+            initial={false}
+            animate={ready ? { opacity: 1, y: 0, rotate: 0 } : { opacity: 0, y: 22, rotate: 1.5 }}
+            transition={{ duration: 0.75, delay: 0.13, ease: FORGE_EASE }}
+            className="hero-terminal"
+            aria-label="Live terminal demo"
+          >
+            <div className="terminal-topbar">
+              <div className="window-dots"><i /><i /><i /></div>
+              <span><Terminal size={13} /> forge_terminal</span>
+              <span className="terminal-live">LIVE</span>
+            </div>
+            <div className="terminal-body">
+              <div className="terminal-path">~/techforge <span>main</span></div>
+              <p className="terminal-command"><b>$</b> {currentRun.command}<i aria-hidden="true" /></p>
+              <p className="terminal-output">{currentRun.output}</p>
+              <p className="terminal-command terminal-secondary"><b>$</b> _<span className="terminal-blink" /></p>
+              <div className="terminal-bottom"><span>26.2313° N · 78.2054° E</span><span>UTF-8</span></div>
+            </div>
+          </motion.div>
+          <SystemMonitor />
+        </div>
       </div>
 
-      <motion.a
-        href="/about"
-        aria-label="Scroll to About TechForge"
-        initial={{ opacity: 0, y: 8 }}
-        animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-        transition={{ duration: 0.6, delay: 0.65 }}
-        className="group absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-slate-400 transition-colors hover:text-white lg:flex"
-      >
-        <span className="font-mono text-[10px] uppercase tracking-[0.25em]">Scroll</span>
-        <span className="flex h-8 w-5 items-start justify-center rounded-full border border-white/20 p-1 group-hover:border-emerald-400/60">
-          <motion.span
-            animate={reduced ? undefined : { y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="h-1.5 w-1.5 rounded-full bg-emerald-400"
-          />
-        </span>
-        <ArrowDown className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" />
-      </motion.a>
+      <a className="hero-scroll" href="#features" aria-label="Scroll to explore TechForge">
+        <span>SCROLL TO EXPLORE</span><ArrowDown size={14} />
+      </a>
     </section>
   );
 }

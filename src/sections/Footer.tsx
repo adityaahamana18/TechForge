@@ -9,13 +9,34 @@ const footerSocialIcons = {
   github: Github,
 };
 
-export function Footer() {
+interface FooterProps {
+  minimal?: boolean;
+}
+
+export function Footer({ minimal = false }: FooterProps) {
   const socials = communityLinks.filter(
     (item): item is typeof item & { id: keyof typeof footerSocialIcons; url: string } =>
       item.id !== 'registration' && item.url !== null
   );
 
   const footerNav = [...navItems, { label: 'Join Us', href: '/join', id: 'join' }];
+
+  if (minimal) {
+    return (
+      <footer className="minimal-footer">
+        <div className="minimal-footer-inner">
+          <a href="/" aria-label="Back to TechForge home"><ForgeLogo size="sm" /></a>
+          <nav aria-label="Footer navigation">
+            {['/about', '/domains', '/join'].map((href) => {
+              const item = footerNav.find((link) => link.href === href);
+              return item ? <a href={item.href} key={item.id}>{item.label}</a> : null;
+            })}
+          </nav>
+          <p>&copy; {clubConfig.copyrightYear} TECHFORGE · MITS GWALIOR</p>
+        </div>
+      </footer>
+    );
+  }
 
   return (
     <footer className="relative border-t border-white/[0.08] bg-[#05060a]">
