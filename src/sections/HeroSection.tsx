@@ -121,7 +121,7 @@ export function HeroSection({ ready }: HeroSectionProps) {
         </div>
       </div>
 
-      <a className="hero-scroll" href="#features" aria-label="Scroll to explore TechForge">
+      <a className="hero-scroll" href="#about" aria-label="Scroll to explore TechForge">
         <span>SCROLL TO EXPLORE</span><ArrowDown size={14} />
       </a>
     </section>
