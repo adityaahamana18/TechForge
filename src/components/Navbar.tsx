@@ -8,19 +8,20 @@ import { ForgeLogo } from './ForgeLogo';
 import { MagneticButton } from './MagneticButton';
 
 const primaryNavItems = [
-  { label: 'About', href: '/about', id: 'about' },
-  { label: 'Domains', href: '/domains', id: 'domains' },
-  { label: 'Projects', href: '/projects', id: 'projects' },
-  { label: 'Events', href: '/events', id: 'events' },
+  { label: 'About', href: '#about', id: 'about' },
+  { label: 'Domains', href: '#domains', id: 'domains' },
+  { label: 'Projects', href: '#projects', id: 'projects' },
+  { label: 'Events', href: '#events', id: 'events' },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  const hash = window.location.hash;
   const activeId =
-    pathname === '/join'
-      ? 'join'
+    hash
+      ? hash.replace('#', '')
       : primaryNavItems.find((item) => item.href === pathname)?.id ?? 'home';
 
   useModalBehavior(mobileOpen, () => setMobileOpen(false));
@@ -34,7 +35,7 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const mobileLinks = [...primaryNavItems, { label: 'Join TechForge', href: '/join', id: 'join' }];
+  const mobileLinks = [...primaryNavItems, { label: 'Join TechForge', href: '#join', id: 'join' }];
 
   return (
     <header className="fixed top-0 right-0 left-0 z-50 px-4 pt-3 sm:px-6 lg:px-8">
@@ -51,6 +52,7 @@ export function Navbar() {
           href="/"
           className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
           aria-label="TECHFORGE Home"
+          onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
         >
           <ForgeLogo size="sm" />
         </a>
@@ -88,7 +90,7 @@ export function Navbar() {
             alt="Madhav Institute of Technology and Science"
             className="h-8 w-auto object-contain sm:h-10"
           />
-          <MagneticButton href="/join" variant="primary" className="nav-join-button">
+          <MagneticButton href="#join" variant="primary" className="nav-join-button">
             Join <ArrowRight size={14} />
           </MagneticButton>
 
