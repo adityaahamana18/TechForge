@@ -24,6 +24,7 @@ type MembershipApplication = {
   email: string;
   branch_year: string;
   domain: string;
+  roll_number: string | null;
   status: ApplicationStatus;
   created_at: string;
   updated_at: string;
@@ -164,7 +165,7 @@ export interface Database {
       membership_applications: Table<
         MembershipApplication,
         Pick<MembershipApplication, 'full_name' | 'email' | 'branch_year' | 'domain'> &
-          Partial<Pick<MembershipApplication, 'status'>>
+          Partial<Pick<MembershipApplication, 'status' | 'roll_number'>>
       >;
       events: Table<
         EventRecord,
