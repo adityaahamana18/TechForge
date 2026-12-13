@@ -297,58 +297,6 @@ export const domainsData: DomainItem[] = [
 
 export const eventsData: ClubEvent[] = [
   {
-    id: 'evt-forgehack-2025',
-    title: 'ForgeHack 2025 — Campus Hackathon',
-    date: 'July 2025 • MITS Gwalior',
-    status: 'upcoming',
-    category: 'Hackathon',
-    description:
-      '24-hour multi-track hackathon open to all MITS students. Build real solutions across Web, AI, Mobile, and Security tracks. Top teams win cash prizes and mentorship from industry professionals. Form a team of 2–4 and register before June 30.',
-    venue: 'Main Auditorium, MITS Gwalior',
-    registrationUrl: null,
-    isPlaceholder: false,
-    bannerTone: 'blue',
-  },
-  {
-    id: 'evt-react-workshop-2025',
-    title: 'Full-Stack React & Supabase Workshop',
-    date: 'June 14, 2025 • 10:00 AM',
-    status: 'upcoming',
-    category: 'Workshop',
-    description:
-      'Hands-on 3-hour workshop where you build and deploy a full-stack web app using React, TypeScript, and Supabase. No prior backend experience needed — just bring your laptop and VS Code installed.',
-    venue: 'Computer Lab 3, CST Block, MITS Gwalior',
-    registrationUrl: null,
-    isPlaceholder: false,
-    bannerTone: 'violet',
-  },
-  {
-    id: 'evt-codeforge-8',
-    title: 'CodeForge Weekly — DSA Sprint #8',
-    date: 'June 21, 2025 • 2:00 PM',
-    status: 'upcoming',
-    category: 'Competition',
-    description:
-      'Weekly competitive programming contest on Codeforces. 5 problems, 2 hours. Ratings updated on the TechForge leaderboard after every round. Open to all MITS students — beginners are welcome.',
-    venue: 'Online (Codeforces) + Computer Lab 1, MITS',
-    registrationUrl: null,
-    isPlaceholder: false,
-    bannerTone: 'cyan',
-  },
-  {
-    id: 'evt-buildsync-jul25',
-    title: 'BuildSync — Project Demo Day',
-    date: 'July 5, 2025 • 3:00 PM',
-    status: 'upcoming',
-    category: 'Community Session',
-    description:
-      'Monthly open demo day where TechForge members present their projects, get feedback from peers and faculty, and form new cross-domain teams for the next build cycle. All MITS students welcome.',
-    venue: 'Seminar Hall, MITS Gwalior',
-    registrationUrl: null,
-    isPlaceholder: false,
-    bannerTone: 'indigo',
-  },
-  {
     id: 'evt-git-bootcamp-sep24',
     title: 'Git & GitHub Bootcamp',
     date: 'September 12, 2024',
@@ -360,32 +308,6 @@ export const eventsData: ClubEvent[] = [
     registrationUrl: null,
     isPlaceholder: false,
     bannerTone: 'cyan',
-  },
-  {
-    id: 'evt-ml-session-oct24',
-    title: 'Intro to Machine Learning with Python',
-    date: 'October 18, 2024',
-    status: 'past',
-    category: 'Workshop',
-    description:
-      'Beginner-friendly session on ML fundamentals using scikit-learn and pandas. Students built their first classification model and visualized results with matplotlib. 60+ attendees.',
-    venue: 'Seminar Hall, MITS Gwalior',
-    registrationUrl: null,
-    isPlaceholder: false,
-    bannerTone: 'violet',
-  },
-  {
-    id: 'evt-intraforge-nov24',
-    title: 'IntraForge Hackathon — Nov 2024',
-    date: 'November 23–24, 2024',
-    status: 'past',
-    category: 'Hackathon',
-    description:
-      'First internal TechForge hackathon with 18 teams competing across 3 tracks. The winning team built a campus lost-and-found portal that was later deployed for MITS students.',
-    venue: 'Main Auditorium, MITS Gwalior',
-    registrationUrl: null,
-    isPlaceholder: false,
-    bannerTone: 'blue',
   },
 ];
 
