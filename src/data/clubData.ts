@@ -126,10 +126,10 @@ export const heroData = {
   ],
   highlightedWord: 'software.',
   supportingText:
-    'Learn web development, AI, mobile apps, security, and cloud tools by building real projects with students at MITS Gwalior.',
+    'Explore TechForge projects, workshops, and events across web development, AI, mobile apps, security, and cloud at MITS Gwalior.',
   primaryCta: {
-    label: 'Join TechForge',
-    href: '#join',
+    label: 'Explore Events',
+    href: '#events',
   },
   secondaryCta: {
     label: 'Explore domains',
@@ -143,16 +143,16 @@ export const aboutData = {
   storyLead:
     'TechForge is the official student technology club of Madhav Institute of Technology & Science, Gwalior — under the Centre for Computer Science & Technology.',
   storyBody:
-    'Founded in 2024, TechForge brings together students from all branches who are curious about technology. You do not need prior experience — pick a domain, learn alongside peers, and ship real projects that matter to the MITS community.',
+    'Founded in 2024, TechForge brings together students from all branches who are curious about technology. The club hosts workshops, builds campus tools, and shares its work through projects, events, and hackathons.',
   mission: {
     title: 'What we do',
     description:
       'We run workshops, build campus tools, compete in hackathons, and help every student at MITS find their place in tech — regardless of their branch or year.',
   },
   vision: {
-    title: 'Who can join',
+    title: 'Our community',
     description:
-      'Any student enrolled at MITS Gwalior who is curious about technology. First-year to final-year, CSE to Mechanical — all are welcome.',
+      'TechForge connects students across branches and years through shared interests in technology, engineering, and building practical projects.',
   },
   pillars: [
     {
@@ -480,7 +480,7 @@ export const teamData: TeamMember[] = [
     role: 'Faculty Coordinator',
     domain: 'Department of CST, MITS Gwalior',
     category: 'Faculty Coordinator',
-    imageUrl: '',
+    imageUrl: '/images/faculty-coordinator.png',
     linkedinUrl: null,
     githubUrl: null,
     isPlaceholder: false,
@@ -571,27 +571,27 @@ export const teamData: TeamMember[] = [
   },
   {
     id: 'tm-core-01',
-    name: 'Core Member 01 — TBA',
-    initials: '01',
-    role: 'Core Team Member',
-    domain: 'App Development & Integrations',
+    name: 'Aditya Ahamana',
+    initials: 'AA',
+    role: 'Core Developer',
+    domain: 'Computer Science and Business Systems, 2025-2029',
     category: 'Core Team',
-    imageUrl: '',
+    imageUrl: '/images/aditya-ahamana.png',
     linkedinUrl: null,
     githubUrl: null,
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'tm-core-02',
-    name: 'Core Member 02 — TBA',
-    initials: '02',
-    role: 'Core Team Member',
-    domain: 'Competitive Programming & DSA',
+    name: 'Ronak Gupta',
+    initials: 'RG',
+    role: 'Core Developer',
+    domain: 'Computer Science and Business Systems, 2025-2029',
     category: 'Core Team',
-    imageUrl: '',
+    imageUrl: '/images/ronak.jpeg',
     linkedinUrl: null,
     githubUrl: null,
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 ];
 
