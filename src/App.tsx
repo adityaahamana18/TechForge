@@ -8,9 +8,9 @@ import { PagePreloader } from './components/PagePreloader';
 import { ScrollProgress } from './components/ScrollProgress';
 import { AboutSection } from './sections/AboutSection';
 import { DomainsSection } from './sections/DomainsSection';
+import { EventsSection } from './sections/EventsSection';
 import { Footer } from './sections/Footer';
 import { HeroSection } from './sections/HeroSection';
-import { JoinSection } from './sections/JoinSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { TeamSection } from './sections/TeamSection';
 import { SiteContentProvider } from './lib/SiteContentContext';
@@ -44,9 +44,9 @@ export function App() {
             <HeroSection ready={ready} />
             <AboutSection />
             <DomainsSection />
+            <EventsSection />
             <ProjectsSection />
             <TeamSection />
-            <JoinSection />
           </main>
 
           <Footer />

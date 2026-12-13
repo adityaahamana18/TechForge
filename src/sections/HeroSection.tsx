@@ -75,11 +75,8 @@ export function HeroSection({ ready }: HeroSectionProps) {
           </p>
 
           <div className="hero-actions">
-            <MagneticButton
-              href={copy('home.hero.primary_href', heroData.primaryCta.href)}
-              variant="primary"
-            >
-              {copy('home.hero.primary_label', heroData.primaryCta.label)}<ArrowRight size={16} />
+            <MagneticButton href="#events" variant="primary">
+              Explore Events<ArrowRight size={16} />
             </MagneticButton>
             <MagneticButton
               href={copy('home.hero.secondary_href', heroData.secondaryCta.href)}

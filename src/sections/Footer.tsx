@@ -16,9 +16,9 @@ const footerSocialIcons = {
 const footerNavLinks = [
   { label: 'About', href: '#about', id: 'about' },
   { label: 'Domains', href: '#domains', id: 'domains' },
+  { label: 'Events', href: '#events', id: 'events' },
   { label: 'Projects', href: '#projects', id: 'projects' },
   { label: 'Team', href: '#team', id: 'team' },
-  { label: 'Join Us', href: '#join', id: 'join' },
 ];
 
 const developers = ['Aditya Ahamana', 'Ronak Gupta'];

@@ -2138,12 +2138,6 @@
   letter-spacing: 0.04em;
 }
 
-.nav-join-button {
-  min-height: 40px;
-  padding: 0 16px;
-  font-size: 14px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;

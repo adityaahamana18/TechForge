@@ -286,11 +286,11 @@ export function DomainsSection() {
                   Close
                 </button>
                 <a
-                  href="#join"
+                  href="#projects"
                   onClick={() => setSelectedDomain(null)}
                   className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-2 text-xs font-medium uppercase tracking-wider text-white hover:brightness-110"
                 >
-                  <span>Join This Domain</span>
+                  <span>View Projects</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>

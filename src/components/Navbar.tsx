@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { FORGE_EASE } from '../lib/animations';
 import { useModalBehavior } from '../lib/useModalBehavior';
 import { cn } from '../lib/utils';
 import { ForgeLogo } from './ForgeLogo';
-import { MagneticButton } from './MagneticButton';
 
 const primaryNavItems = [
   { label: 'About', href: '#about', id: 'about' },
   { label: 'Domains', href: '#domains', id: 'domains' },
+  { label: 'Events', href: '#events', id: 'events' },
   { label: 'Projects', href: '#projects', id: 'projects' },
+  { label: 'Team', href: '#team', id: 'team' },
 ];
 
 export function Navbar() {
@@ -33,8 +34,6 @@ export function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  const mobileLinks = [...primaryNavItems, { label: 'Join TechForge', href: '#join', id: 'join' }];
 
   return (
     <header className="fixed top-0 right-0 left-0 z-50 px-4 pt-3 sm:px-6 lg:px-8">
@@ -89,9 +88,6 @@ export function Navbar() {
             alt="Madhav Institute of Technology and Science"
             className="h-9 w-auto object-contain sm:h-11"
           />
-          <MagneticButton href="#join" variant="primary" className="nav-join-button">
-            Join <ArrowRight size={14} />
-          </MagneticButton>
 
           <button
             type="button"
@@ -126,7 +122,7 @@ export function Navbar() {
               className="mx-auto mt-2 max-w-7xl overflow-hidden rounded-2xl border border-white/12 bg-[#0a0d16]/95 p-4 shadow-2xl backdrop-blur-xl lg:hidden"
             >
               <ul className="flex flex-col gap-1">
-                {mobileLinks.map((item, idx) => {
+                {primaryNavItems.map((item, idx) => {
                   const isActive = activeId === item.id;
                   return (
                     <motion.li

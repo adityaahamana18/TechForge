@@ -377,7 +377,7 @@ export function EventsSection() {
                 >
                   Close
                 </button>
-                {selectedEvent.registrationUrl ? (
+                {selectedEvent.registrationUrl && (
                   <a
                     href={selectedEvent.registrationUrl}
                     target="_blank"
@@ -385,15 +385,6 @@ export function EventsSection() {
                     className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-2 text-xs font-medium uppercase tracking-wider text-white"
                   >
                     <span>Open Registration</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                ) : (
-                  <a
-                    href="/join"
-                    onClick={() => setSelectedEvent(null)}
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-2 text-xs font-medium uppercase tracking-wider text-white"
-                  >
-                    <span>Join Community for Updates</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 )}
