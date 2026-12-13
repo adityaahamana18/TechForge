@@ -1,24 +1,9 @@
 insert into public.events
   (title, event_date, status, category, description, venue, registration_url, is_placeholder, banner_tone, is_published, sort_order)
 values
-  ('Flagship Campus Hackathon — Title TBA', 'Date TBA • Upcoming Semester', 'upcoming', 'Hackathon',
-   'Multi-track engineering sprint inviting MITS Gwalior builders to prototype and ship working solutions. Finalized theme and registration window will be announced soon.',
-   'MITS Gwalior Campus (Venue TBA)', null, true, 'blue', true, 10),
-  ('Hands-On Engineering Workshop — Topic TBA', 'Date TBA • Monthly Cohort', 'upcoming', 'Workshop',
-   'Practical guided build session covering modern software architecture, collaborative Git workflows, and live cloud deployment.',
-   'Technical Lab / Seminar Hall (TBA)', null, true, 'violet', true, 20),
-  ('Algorithmic & Systems Challenge — Cycle TBA', 'Date TBA • Contest Window', 'upcoming', 'Competition',
-   'Timed technical problem-solving competition designed to test data structures, debugging speed, and systems thinking.',
-   'Hybrid / Campus Lab (TBA)', null, true, 'cyan', true, 30),
-  ('Builder Sync & Architecture Review — Session TBA', 'Date TBA • Community Meetup', 'upcoming', 'Community Session',
-   'Open peer meetup featuring live student project demos, code critiques, and multidisciplinary team formation.',
-   'MITS Campus (Venue TBA)', null, true, 'indigo', true, 40),
-  ('Technical Workshop Archive — Slot 01', 'Archive Date • Pending Record', 'past', 'Workshop',
-   'Archive slot reserved for completed TechForge technical workshops, speaker resources, and reference repositories.',
-   'MITS Gwalior', null, true, 'cyan', true, 50),
-  ('Community Session Archive — Slot 02', 'Archive Date • Pending Record', 'past', 'Community Session',
-   'Archive slot reserved for past community talks, open-source onboarding drives, and semester retrospectives.',
-   'MITS Gwalior', null, true, 'violet', true, 60);
+  ('Git & GitHub Workshop', 'Date not specified', 'past', 'Workshop',
+   'A workshop on Git and GitHub.',
+   'MITS Gwalior', null, false, 'cyan', true, 10);
 
 insert into public.projects
   (code, title, subtitle, description, domain, cover_image, stack, github_url, live_url, architecture_note, is_template, is_published, sort_order)
