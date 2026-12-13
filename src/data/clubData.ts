@@ -298,13 +298,12 @@ export const domainsData: DomainItem[] = [
 export const eventsData: ClubEvent[] = [
   {
     id: 'evt-git-bootcamp-sep24',
-    title: 'Git & GitHub Bootcamp',
-    date: 'September 12, 2024',
+    title: 'Git & GitHub Workshop',
+    date: 'Date not specified',
     status: 'past',
     category: 'Workshop',
-    description:
-      'Introductory workshop on version control with Git and GitHub. Covered branching, pull requests, merge conflicts, and open-source contribution workflows. Attended by 85 MITS students across all years.',
-    venue: 'Computer Lab 2, MITS Gwalior',
+    description: 'A workshop on Git and GitHub.',
+    venue: 'MITS Gwalior',
     registrationUrl: null,
     isPlaceholder: false,
     bannerTone: 'cyan',
