@@ -19,6 +19,14 @@ const teamCategories: TeamFilter[] = [
   'Core Team',
 ];
 
+const teamSections: { category: TeamCategory; title: string }[] = [
+  { category: 'Faculty Coordinator', title: 'Faculty Coordinator' },
+  { category: 'Core Team', title: 'Core Developers' },
+  { category: 'Club Leadership', title: 'Club Leadership' },
+  { category: 'Technical Leads', title: 'Technical Leads' },
+  { category: 'Domain Leads', title: 'Domain Leads' },
+];
+
 export function TeamSection() {
   const { copy } = useSiteContent();
   const [team, setTeam] = useState(teamData);
@@ -30,6 +38,13 @@ export function TeamSection() {
     activeCategory === 'All'
       ? publishedMembers
       : publishedMembers.filter((member) => member.category === activeCategory);
+  const memberGroups = teamSections
+    .filter((section) => activeCategory === 'All' || section.category === activeCategory)
+    .map((section) => ({
+      ...section,
+      members: members.filter((member) => member.category === section.category),
+    }))
+    .filter((section) => section.members.length > 0);
 
   useEffect(() => {
     if (!supabase) return;
@@ -150,12 +165,18 @@ export function TeamSection() {
           </div>
         )}
 
-        <motion.div
-          layout
-          className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          <AnimatePresence mode="popLayout">
-            {members.map((member) => {
+        <div className="mt-10 space-y-10">
+          {memberGroups.map((group) => (
+            <motion.div key={group.category} layout>
+              <h3 className="mb-5 font-display text-xl font-semibold text-white sm:text-2xl">
+                {group.title}
+              </h3>
+              <motion.div
+                layout
+                className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+              >
+                <AnimatePresence mode="popLayout">
+                  {group.members.map((member) => {
               return (
                 <motion.article
                   key={member.id}
@@ -173,7 +194,7 @@ export function TeamSection() {
                         alt={member.name}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
                       <div className="relative flex h-full w-full items-center justify-center">
@@ -254,9 +275,12 @@ export function TeamSection() {
                   </div>
                 </motion.article>
               );
-            })}
-          </AnimatePresence>
-        </motion.div>
+                  })}
+                </AnimatePresence>
+              </motion.div>
+            </motion.div>
+          ))}
+        </div>
         {!loadError && members.length === 0 && (
           <p role="status" className="forge-card mt-8 rounded-xl border px-5 py-4 text-sm text-slate-300">
             {publishedMembers.length === 0
